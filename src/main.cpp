@@ -41,7 +41,8 @@ const float COUNTER_Y = 1.08f;                                   // 매장 모�
 const float CUP_X = -1.95f, CUP_Z = -2.15f;                      // 만드는 컵을 놓는 자리
 const float SERVE_Z = -1.6f;                                     // 손님에게 내주는 자리 (카운터 앞쪽 끝)
 const float NEXT_CUSTOMER = 3.0f;                                // 줄에 자리가 난 뒤 다음 손님이 들어오기까지 (초)
-const float QUEUE_Z = 0.85f;                                     // 뒤에 줄 서는 자리 (카운터 앞 자리 SLOT_Z의 뒤쪽)
+const float LEAVE_SIDE = 0.5f;                                   // 나가는 손님이 들어오는 길에서 비켜 가는 정도 (m, 문 쪽으로)
+const float QUEUE_GAP = 1.2f;                                    // 줄 선 손님과 앞 손님 사이 (m). 걸어 들어오는 길 위에 선다
 const int NSLOT = 3;
 const float SLOT_X[NSLOT] = {-2.5f, -3.6f, -1.4f};
 const float SLOT_Z = -0.45f;
@@ -1102,9 +1103,12 @@ bool runShop(float dt) {
     if (!c.active) continue;
     c.phase += dt;
     if (c.st == 0) {
+      // 줄은 걸어 들어오는 길(통로에서 카운터 앞 자리로 가는 선) 위에, 앞 손님 바로 뒤에 선다
+      const float qx = DOOR_X - SLOT_X[0], qz = AISLE_Z - SLOT_Z, qd = sqrtf(qx * qx + qz * qz);
+      const float tx = c.queued ? SLOT_X[0] + qx / qd * QUEUE_GAP : SLOT_X[0], tz = c.queued ? SLOT_Z + qz / qd * QUEUE_GAP : SLOT_Z;
       if (c.leg == 0) {
-        if (walk(c, DOOR_X, c.queued ? QUEUE_Z : AISLE_Z, dt)) c.leg = 1;
-      } else if (walk(c, SLOT_X[0], c.queued ? QUEUE_Z : SLOT_Z, dt)) {
+        if (walk(c, DOOR_X, AISLE_Z, dt)) c.leg = 1;
+      } else if (walk(c, tx, tz, dt)) {
         if (c.queued) c.st = 3;
         else {
           c.st = 1;  // 카운터 앞에 서자마자 주문한다
@@ -1112,7 +1116,7 @@ bool runShop(float dt) {
         }
       }
     } else if (c.st == 3) {
-      c.yaw += wrapDeg(180 - c.yaw) * clampf(dt * 8, 0, 1);
+      // 걸어오던 쪽(앞 손님 쪽)을 본 채로 기다린다
     } else if (c.st == 1) {
       c.yaw += wrapDeg(180 - c.yaw) * clampf(dt * 8, 0, 1);
       // 정답 설명을 읽는 동안에는 기다려 준다
@@ -1132,8 +1136,9 @@ bool runShop(float dt) {
         }
       }
     } else {
+      // 나갈 때는 줄 선 손님과 겹치지 않게 조금 비켜서 간다
       if (c.leg == 0) {
-        if (walk(c, DOOR_X, AISLE_Z, dt)) c.leg = 1;
+        if (walk(c, DOOR_X, AISLE_Z + LEAVE_SIDE, dt)) c.leg = 1;
       } else if (walk(c, DOOR_X, DOOR_Z, dt)) {
         c.active = false;
         c.cup.setVisible(false);
