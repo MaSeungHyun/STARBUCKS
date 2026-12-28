@@ -1,0 +1,12 @@
+{
+  "format": "grapicar-project",
+  "version": 1,
+  "name": "STARBUCKS",
+  "created": "2026-12-28T16:20:37.890Z",
+  "startScene": "res/scenes/main.gcp",
+  "resolution": [
+    1920,
+    1080
+  ],
+  "screenFit": "fill"
+}

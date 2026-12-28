@@ -1,0 +1,13 @@
+{
+  "project": "STARBUCKS",
+  "title": "STARBUCKS",
+  "resolution": [
+    1920,
+    1080
+  ],
+  "screenFit": "fill",
+  "scene": "res/scenes/main.gcp",
+  "scripts": [
+    "main.cpp"
+  ]
+}

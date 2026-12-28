@@ -1,0 +1,1 @@
+var e=`/assets/engine_cpp--GHkWsae.wasm`;export{e as default};

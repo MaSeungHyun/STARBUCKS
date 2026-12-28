@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "type": "material",
+  "baseColor": "#e8f4f8",
+  "roughness": 0.08,
+  "alphaMode": "blend",
+  "opacity": 0.26
+}

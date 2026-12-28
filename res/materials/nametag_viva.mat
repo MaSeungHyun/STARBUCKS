@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "type": "material",
+  "baseColor": "#ffffff",
+  "baseColorTexture": "textures/nametag_viva.png",
+  "metallic": 0,
+  "roughness": 0.6
+}

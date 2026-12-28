@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "type": "material",
+  "baseColor": "#ffffff",
+  "baseColorTexture": "textures/starbucks-logo-png_seeklogo-168512.png",
+  "metallic": 0,
+  "metallicTexture": null,
+  "roughness": 1,
+  "roughnessTexture": null,
+  "normalTexture": null,
+  "normalScale": 1,
+  "occlusionTexture": null,
+  "occlusionStrength": 1,
+  "emissive": "#000000",
+  "emissiveIntensity": 1,
+  "emissiveTexture": null,
+  "tiling": [
+    1,
+    1
+  ],
+  "offset": [
+    0,
+    0
+  ],
+  "alphaMode": "blend",
+  "opacity": 1,
+  "alphaCutoff": 0.5,
+  "doubleSided": null
+}

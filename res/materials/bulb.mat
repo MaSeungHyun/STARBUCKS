@@ -1,0 +1,7 @@
+{
+  "version": 1,
+  "type": "material",
+  "baseColor": "#ffd9a0",
+  "emissive": "#ffc878",
+  "emissiveIntensity": 2.5
+}
