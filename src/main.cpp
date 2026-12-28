@@ -40,7 +40,8 @@ const float JUMP_TIME = 0.85f;
 const float COUNTER_Y = 1.08f;                                   // 매장 모델의 카운터 윗면
 const float CUP_X = -1.95f, CUP_Z = -2.15f;                      // 만드는 컵을 놓는 자리
 const float SERVE_Z = -1.6f;                                     // 손님에게 내주는 자리 (카운터 앞쪽 끝)
-const float NEXT_CUSTOMER = 1.5f;                                // 앞 손님이 떠난 뒤 다음 손님이 들어오기까지 (초)
+const float NEXT_CUSTOMER = 3.0f;                                // 줄에 자리가 난 뒤 다음 손님이 들어오기까지 (초)
+const float QUEUE_Z = 0.85f;                                     // 뒤에 줄 서는 자리 (카운터 앞 자리 SLOT_Z의 뒤쪽)
 const int NSLOT = 3;
 const float SLOT_X[NSLOT] = {-2.5f, -3.6f, -1.4f};
 const float SLOT_Z = -0.45f;
@@ -75,13 +76,14 @@ int arrivals = 0;
 struct Cust {
   Entity e, cup;
   bool active = false;
-  int st = 0;  // 0 들어오는 중, 1 기다리는 중, 2 나가는 중
+  int st = 0;  // 0 들어오는 중, 1 주문하고 기다리는 중, 2 나가는 중, 3 줄에서 기다리는 중
   int slot = -1, leg = 0, order = 0, anim = -1;  // anim: 0 Idle, 1 Run
   const Drink* d = nullptr;
   int size = 0;
   float patience = 0, maxPatience = 1;
   float x = 0, z = 0, yaw = 180, phase = 0;
   bool happy = false;
+  bool queued = false;  // 앞 손님 뒤에 줄을 서 있다 (st 3: 줄에서 기다리는 중). 카운터가 비면 앞으로 나와 주문한다
 };
 const int NCUST = 5;
 Cust cust[NCUST];
@@ -411,19 +413,20 @@ int pickDrink() {
 }
 
 void spawnCustomer() {
-  int free[NSLOT], nfree = 0;
-  for (int i = 0; i < NSLOT; i++)
-    if (slotOwner[i] < 0) free[nfree++] = i;
-  int id = -1;
+  // 카운터 앞에 한 명, 그 뒤에 줄 선 한 명까지만 받는다
+  int id = -1, here = 0;
+  for (int i = 0; i < NCUST; i++) here += cust[i].active && cust[i].st != 2;
   for (int i = 0; i < NCUST && id < 0; i++)
     if (!cust[i].active) id = i;
-  if (!nfree || id < 0) return;
+  if (here >= 2 || id < 0) return;
+  const bool queued = slotOwner[0] >= 0;
 
   Cust& c = cust[id];
   c.active = true;
   c.st = 0;
   c.leg = 0;
-  c.slot = free[0];  // 가운데 자리부터 채운다
+  c.queued = queued;
+  c.slot = queued ? -1 : 0;  // 주문은 가운데 자리에서만 받는다
   c.order = ++arrivals;
   c.d = &DRINKS[pickDrink()];
   c.size = rndInt(SIZE_COUNT[c.d->sizeSet]);
@@ -438,7 +441,7 @@ void spawnCustomer() {
   c.happy = false;
   c.anim = -1;
   c.cup.setVisible(false);
-  slotOwner[c.slot] = id;
+  if (!queued) slotOwner[0] = id;
 }
 
 void leave(Cust& c, bool happy) {
@@ -1071,10 +1074,22 @@ void endGame() {
 /// 손님이 오가고, 완성한 컵을 내주고, 다음 주문을 연다. 영업이 끝났으면 false.
 bool runShop(float dt) {
   // 손님이 온다
-  // 한 번에 한 명만: 앞 손님이 떠나기 시작하면 잠깐 뒤에 다음 손님이 들어온다
-  bool busy = false;
-  for (int i = 0; i < NCUST; i++) busy = busy || (cust[i].active && cust[i].st != 2);
-  if (!busy) {
+  // 카운터가 비면 줄 서 있던 손님이 바로 앞으로 나온다
+  for (int i = 0; i < NCUST && slotOwner[0] < 0; i++) {
+    Cust& c = cust[i];
+    if (!c.active || !c.queued) continue;
+    c.queued = false;
+    c.slot = 0;
+    slotOwner[0] = i;
+    if (c.st == 3) {
+      c.st = 0;
+      c.leg = 1;
+    }
+  }
+  // 주문은 한 명씩 받고, 다음 손님은 뒤에서 기다린다
+  int here = 0;
+  for (int i = 0; i < NCUST; i++) here += cust[i].active && cust[i].st != 2;
+  if (here < 2) {
     spawnTimer -= dt;
     if (spawnTimer <= 0) {
       spawnCustomer();
@@ -1088,11 +1103,16 @@ bool runShop(float dt) {
     c.phase += dt;
     if (c.st == 0) {
       if (c.leg == 0) {
-        if (walk(c, DOOR_X, AISLE_Z, dt)) c.leg = 1;
-      } else if (walk(c, SLOT_X[c.slot], SLOT_Z, dt)) {
-        c.st = 1;
-        sfxArrive.playSound();
+        if (walk(c, DOOR_X, c.queued ? QUEUE_Z : AISLE_Z, dt)) c.leg = 1;
+      } else if (walk(c, SLOT_X[0], c.queued ? QUEUE_Z : SLOT_Z, dt)) {
+        if (c.queued) c.st = 3;
+        else {
+          c.st = 1;  // 카운터 앞에 서자마자 주문한다
+          sfxArrive.playSound();
+        }
       }
+    } else if (c.st == 3) {
+      c.yaw += wrapDeg(180 - c.yaw) * clampf(dt * 8, 0, 1);
     } else if (c.st == 1) {
       c.yaw += wrapDeg(180 - c.yaw) * clampf(dt * 8, 0, 1);
       // 정답 설명을 읽는 동안에는 기다려 준다
@@ -1221,7 +1241,7 @@ void update3D(float dt) {
     c.e.setPosition({c.x, MODEL_FEET * CUST_SCALE + y, c.z});
     c.e.setRotation({0, c.yaw + 180, 0});  // 모델은 -Z를 바라보고 만들어졌다
     c.e.setScale({CUST_SCALE, CUST_SCALE, CUST_SCALE});
-    const int wantAnim = c.st == 1 || state != PLAY ? 0 : 1;
+    const int wantAnim = c.st == 1 || c.st == 3 || state != PLAY ? 0 : 1;
     if (wantAnim != c.anim) {
       c.anim = wantAnim;
       c.e.playAnimation(wantAnim ? "Run" : "Idle", true);
@@ -1300,9 +1320,17 @@ bool pillButton(float x, float y, float w, float h, const char* label, int size)
   return true;
 }
 
+/// 남은 기회 하나. 글꼴의 ♥가 세로로 길쭉해서 옆으로 조금 늘여 그린다.
+void heart(float cx, float cy, int size, bool on) {
+  ui::save();
+  ui::translate(cx, cy);
+  ui::scale(1.3f, 1);
+  text("♥", 0, 0, 700, size, on ? "#ff6b6b" : "rgba(255,255,255,.2)", ui::Align::Center);
+  ui::restore();
+}
+
 void drawHud() {
   const char* dark = "rgba(38,28,24,.88)";
-  char b[96];
   if (study) {
     if (portrait) {
       rrect(12, 12, 150, 50, 25, dark);
@@ -1319,11 +1347,9 @@ void drawHud() {
     }
     return;
   }
-  if (practice) snprintf(b, sizeof(b), "연습 · 남은 메뉴 %d종 · %d잔", drinksLeft(), served);
-  else snprintf(b, sizeof(b), "남은 메뉴 %d종 · %d잔", drinksLeft(), served);
 
   if (portrait) {
-    // 첫 줄: 번 돈, 마감. 둘째 줄: 남은 기회, 단계
+    // 첫 줄: 번 돈, 마감. 둘째 줄: 남은 기회 (연습 모드에서는 그 표시)
     rrect(12, 12, 220, 50, 25, dark);
     text(won(score).c_str(), 32, 38, 800, 24, "#ffffff");
     if (combo >= 2) {
@@ -1333,15 +1359,13 @@ void drawHud() {
     }
     if (pillButton(W - 12 - 104, 12, 104, 50, "마감하기", 17)) endGame();
     if (!practice) {
-      const float hw = 28.0f * MAX_HEARTS + 26;
-      rrect(12, 70, hw, 40, 20, dark);
-      for (int i = 0; i < MAX_HEARTS; i++)
-        text("♥", 12 + 27 + float(i) * 28, 91, 700, 22, i < hearts ? "#ff6b6b" : "rgba(255,255,255,.2)", ui::Align::Center);
+      const float hw = 34.0f * MAX_HEARTS + 24;
+      rrect(12, 70, hw, 36, 18, dark);
+      for (int i = 0; i < MAX_HEARTS; i++) heart(12 + 29 + float(i) * 34, 89, 18, i < hearts);
+    } else {
+      rrect(12, 70, 110, 36, 18, dark);
+      text("연습 모드", 67, 89, 700, 15, "#ffd9a0", ui::Align::Center);
     }
-    ui::font(font(700, 15));
-    const float tw = ui::textWidth(b) + 30;
-    rrect(W - 12 - tw, 70, tw, 40, 20, dark);
-    text(b, W - 12 - tw / 2, 91, 700, 15, "#ffd9a0", ui::Align::Center);
     return;
   }
 
@@ -1353,21 +1377,17 @@ void drawHud() {
     snprintf(cb, sizeof(cb), "%d 콤보", combo);
     text(cb, 340, 55, 800, 22, "#a8f0c0", ui::Align::Right);
   }
-  // 가운데 위: 단계
-  ui::font(font(700, 22));
-  const float tw = ui::textWidth(b) + 56;
-  rrect(W / 2 - tw / 2, 24, tw, 52, 26, dark);
-  text(b, W / 2, 51, 700, 22, "#ffd9a0", ui::Align::Center);
-
-  // 오른쪽 위: 남은 기회, 마감
+  // 오른쪽 위: 남은 기회 (연습 모드에서는 그 표시), 마감
   float right = W - 24;
   if (pillButton(right - 124, 28, 124, 52, "마감하기", 20)) endGame();
   right -= 124 + 12;
   if (!practice) {
-    const float hw = 46.0f * MAX_HEARTS + 40;
-    rrect(right - hw, 20, hw, 68, 34, dark);
-    for (int i = 0; i < MAX_HEARTS; i++)
-      text("♥", right - hw + 43 + float(i) * 46, 56, 700, 36, i < hearts ? "#ff6b6b" : "rgba(255,255,255,.2)", ui::Align::Center);
+    const float hw = 52.0f * MAX_HEARTS + 36;
+    rrect(right - hw, 28, hw, 52, 26, dark);
+    for (int i = 0; i < MAX_HEARTS; i++) heart(right - hw + 44 + float(i) * 52, 55, 28, i < hearts);
+  } else {
+    rrect(right - 150, 28, 150, 52, 26, dark);
+    text("연습 모드", right - 75, 55, 700, 20, "#ffd9a0", ui::Align::Center);
   }
 }
 
@@ -1600,6 +1620,11 @@ void drawQuestion(float x, float y, float w, float h) {
   else if (wk.stage == ST_BUILD) snprintf(b, sizeof(b), "%d. %s  %d/%d", no, STAGE_NAME[wk.stage], wk.next, stepCount(d));
   else snprintf(b, sizeof(b), "%d. %s", no, STAGE_NAME[wk.stage]);
   text(b, x, y + 24, 800, portrait ? 18 : 20, "#ffb37a");
+  if (!study && wk.mistakes) {  // 주문서가 없는 모드에서는 실수한 횟수를 여기에 적는다
+    char mb[32];
+    snprintf(mb, sizeof(mb), "실수 %d", wk.mistakes);
+    text(mb, x + w, y + 24, 700, portrait ? 14 : 17, "#ff9a8a", ui::Align::Right);
+  }
 
   // 답을 고른 뒤: 결과와 설명
   if (wk.fb > 0) {
@@ -1675,11 +1700,16 @@ void drawPanel() {
   const char* idle = flyT >= 0 ? "주문하신 음료 나왔습니다!" : (coming ? "손님이 오고 있어요…" : "손님을 기다리는 중…");
 
   if (portrait) {
-    const float ph = clampf(H * 0.56f, 500, 640), px = 10, py = H - ph - 10, pw = W - 20;
+    // 주문은 손님의 말풍선에 나온다. 손님이 없는 학습 모드에서만 주문서를 위에 둔다
+    const float ph = clampf(H * 0.56f, 500, 640) - (study ? 0.0f : 108.0f), px = 10, py = H - ph - 10, pw = W - 20;
     panelTop = py;
     rrect(px, py, pw, ph, 24, "rgba(38,28,24,.93)");
     if (!work.on) {
       text(idle, W / 2, py + ph / 2, 700, 22, "rgba(255,255,255,.75)", ui::Align::Center);
+      return;
+    }
+    if (!study) {
+      drawQuestion(px + 16, py + 10, pw - 32, ph - 22);
       return;
     }
     drawTicketStrip(px + 10, py + 10, pw - 20, 106);
@@ -1692,6 +1722,10 @@ void drawPanel() {
   rrect(px, py, pw, ph, 30, "rgba(38,28,24,.93)");
   if (!work.on) {
     text(idle, W / 2, py + ph / 2, 700, 30, "rgba(255,255,255,.75)", ui::Align::Center);
+    return;
+  }
+  if (!study) {
+    drawQuestion(px + 28, py + 14, pw - 56, ph - 28);
     return;
   }
   const float tw = 350;
@@ -1837,7 +1871,7 @@ void drawTitle() {
   snprintf(b, sizeof(b), "수록 메뉴 %d종 (RECIPES.md 기준)", NDRINK);
   const int NGUIDE = 5;
   const char* guide[NGUIDE] = {
-      "손님의 주문으로 음료를 만들어요.",
+      "손님의 주문으로 음료를 만들어요",
       "(1) 마킹 (2) 제조순서 (재료, 선, 수량, ml) (3) 유의사항 퀴즈",
       "틀리면 정답을 알려줘요",
       "손님이 떠나면 하트를 잃어요",
@@ -1884,11 +1918,10 @@ float smooth(float t) {
   return t * t * (3 - 2 * t);
 }
 
-/// 시작 인사를 한 프레임 진행한다. 누르면 건너뛰어 바로 카메라가 올라간다.
+/// 시작 인사를 한 프레임 진행한다. 건너뛸 수 없다.
 void intro(float dt) {
   if (openT < OPEN_END) {
     openT += dt;
-    if (openT < OPEN_FADE && (clicked || keyHit[K_ENTER] || keyHit[K_SPACE])) openT = OPEN_FADE;  // 누르면 바로 넘어간다
     const float k = clampf(openT / OPEN_END, 0, 1) * OPEN_PUSH;
     introCam.setPosition({introCamPos.x + (USAGI_X - introCamPos.x) * k, introCamPos.y + (USAGI_Y + 0.6f - introCamPos.y) * k,
                           introCamPos.z + (USAGI_Z - introCamPos.z) * k});
@@ -1897,10 +1930,9 @@ void intro(float dt) {
       return;
     }
     cam.setActiveCamera();
-    return;  // 이 프레임의 누름이 인사까지 건너뛰지 않게 한다
+    return;
   }
   introT += dt;
-  if (introT < INTRO_PULL && (clicked || keyHit[K_ENTER] || keyHit[K_SPACE])) introT = INTRO_PULL;
   if (!introHopped && introT >= INTRO_HOP && introT < INTRO_PULL) {
     introHopped = true;
     jumpT = JUMP_TIME;
@@ -1957,7 +1989,6 @@ void drawIntro() {
     text("바리스타 비바예요 ♪", x + w / 2, y + h * 0.72f, 700, portrait ? 19 : 26, "#00704a", ui::Align::Center);
     ui::alpha(1);
   }
-  if (introT < INTRO_PULL) text("화면을 누르면 건너뛰어요", W / 2, H - 40, 600, portrait ? 14 : 18, "rgba(255,255,255,.85)", ui::Align::Center);
 }
 
 void drawOver() {
