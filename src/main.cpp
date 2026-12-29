@@ -218,11 +218,13 @@ float toastT = 0;
 float S = 1, W = 1920, H = 1080, mx = 0, my = 0;
 bool portrait = false;  // 폰을 세워 든 것처럼 좁고 긴 화면
 // 화면 방향에 맞는 카메라 자리
-// 제조순서에서 재료를 담는 동안에는 컵을 가까이서 본다. 바리스타 옆 빈 통로에서 컵을 향하고, 그 너머로 기다리는 손님이 보인다.
-// 컵이 패널 위쪽 가운데에 오도록 화면 방향마다 거리와 각도를 따로 잡았다 (세로는 좌우가 좁아 더 물러난다)
+// 제조순서에서 재료를 담는 동안에는 컵에 집중한다: 컵을 비스듬히 위에서 내려다봐, 화면에 카운터 상판과 컵만 남는다.
+// 상판은 z -2.45 ~ -1.2에 있어, 화면 위쪽 끝이 그 안에 들어오도록 높이와 각도를 잡았다. 컵은 패널 위쪽 가운데에 온다
 const float CUP_CAM_X = -1.95f;
-const float CUP_CAM_Y = 1.45f, CUP_CAM_Z = -2.95f, CUP_CAM_PITCH = -22.7f;
-const float PORT_CUP_CAM_Y = 1.5f, PORT_CUP_CAM_Z = -3.5f, PORT_CUP_CAM_PITCH = -22.9f;
+const float CUP_CAM_Y = 1.9f, CUP_CAM_Z = -2.88f, CUP_CAM_PITCH = -45.0f;  // 45도쯤 숙인다: 화면 위쪽에 상판 너머 바닥이 조금 들어온다
+// 세로는 좌우가 좁아 컵이 크게 잡히므로 더 물러나고, 컵 전체가 위쪽 버튼과 패널 사이에 들어오게 각도를 덜 숙인다
+const float PORT_CUP_CAM_Y = 2.09f, PORT_CUP_CAM_Z = -3.36f, PORT_CUP_CAM_PITCH = -45.0f;
+float focus = 0;  // 컵에 집중한 정도 (0 ~ 1): 화면 가장자리를 어둡게 하는 데 쓴다
 bool closeUp() { return state == PLAY && work.on && work.stage == ST_BUILD && flyT < 0; }
 float camGoalX() { return closeUp() ? CUP_CAM_X : (portrait ? PORT_CAM_X : CAM_X); }
 float camGoalY() { return closeUp() ? (portrait ? PORT_CUP_CAM_Y : CUP_CAM_Y) : (portrait ? PORT_CAM_Y : CAM_Y); }
@@ -1824,8 +1826,18 @@ void drawDark() {
   if (dark <= 0.01f) return;
   char edge[40];
   snprintf(edge, sizeof(edge), "rgba(6,7,22,%.3f)", 0.92f * dark);
-  const float r = H * 0.26f;
-  ui::fillGradient(ui::radialGradient(darkX, darkY, r * 0.45f, darkX, darkY, r * 1.7f).stop(0, "rgba(6,7,22,0)").stop(1, edge));
+  const float r = H * 0.26f, r0 = r * 0.45f;
+  // 만들고 있는 컵도 보여야 한다. 컵 자리의 어둠이 CUP_DIM을 넘지 않을 만큼만 유령의 빛을 넓힌다 (한 번에 칠하므로 이음매가 없다)
+  const float CUP_DIM = 0.45f;
+  float want = r * 1.7f, cx = 0, cy = 0;
+  if (work.on && project({CUP_X, COUNTER_Y + 0.15f, CUP_Z}, cx, cy)) {
+    const float reach = r0 + (hypotf(cx - darkX, cy - darkY) - r0) / CUP_DIM;
+    if (reach > want) want = reach;
+  }
+  static float r1 = 0;
+  if (r1 <= 0) r1 = want;
+  r1 += (want - r1) * 0.08f;  // 손님을 받거나 음료를 내면 빛이 천천히 넓어졌다 좁아진다
+  ui::fillGradient(ui::radialGradient(darkX, darkY, r0, darkX, darkY, r1).stop(0, "rgba(6,7,22,0)").stop(1, edge));
   ui::fillRect(0, 0, W, H);
 }
 
@@ -2535,9 +2547,20 @@ void aimCamera(float dt) {
   camY += (camGoalY() - camY) * k;
   camZ += (camGoalZ() - camZ) * k;
   camPitch += (camGoalPitch() - camPitch) * k;
+  focus += ((closeUp() ? 1.0f : 0.0f) - focus) * clampf(dt * 4, 0, 1);
   camRig.setPosition({camX, 0, camZ});
   cam.setPosition({0, camY, 0});
   cam.setRotation({camPitch, 0, 0});
+}
+
+/// 재료를 담는 동안 컵 둘레만 밝게 남기고 가장자리를 어둡게 한다.
+void drawFocus() {
+  if (focus < 0.01f) return;
+  const float cx = W / 2, cy = portrait ? H * 0.22f : (H - 366) / 2, r = W < H ? W : H;
+  char edge[40];
+  snprintf(edge, sizeof(edge), "rgba(18,10,6,%.2f)", 0.72f * focus);
+  ui::fillGradient(ui::radialGradient(cx, cy, r * 0.24f, cx, cy, r * 0.85f).stop(0, "rgba(18,10,6,0)").stop(1, edge));
+  ui::fillRect(0, 0, W, H);
 }
 
 void drawIntro() {
@@ -2749,6 +2772,7 @@ void update(float dt) {
 
   if (state == PLAY || state == OVER) drawDark();
   if (state == PLAY) drawShock(dt);
+  if (state == PLAY) drawFocus();
   if (state == PLAY) {
     for (int i = 0; i < NCUST; i++)
       if (cust[i].active && cust[i].st == 1) drawBubble(cust[i], work.on && work.cust == i);

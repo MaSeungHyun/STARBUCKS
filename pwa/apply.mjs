@@ -22,6 +22,13 @@ const OG_VERSION = createHash("sha1").update(await readFile(join(here, "og.png")
 const player = JSON.parse(await readFile(join(dist, "player.json"), "utf8"));
 const scene = JSON.parse(await readFile(join(dist, "projects", player.project, player.scene), "utf8"));
 const MODELS = new Set(scene.entities.map((e) => (e.asset ?? "").split("?")[0].split("/").pop()).filter(Boolean)).size;
+// 플레이어는 모델을 하나씩 차례로 받는다. 처음부터 한꺼번에 받아 두게 해서, 차례가 왔을 때는 이미 받은 것을 쓰게 한다.
+const ASSETS = [...new Set(scene.entities.map((e) => (e.asset ?? "").split("?")[0]).filter(Boolean))];
+// 스크립트(scripts.wasm)는 넣지 않는다: 로딩 화면이 그것을 받는 때를 보고 걷히므로, 미리 받으면 곧바로 걷혀 버린다.
+const PRELOAD = ASSETS.map((asset) => `/projects/${player.project}/res/${asset}`)
+  .map((href) => `    <link rel="preload" as="fetch" crossorigin="anonymous" href="${encodeURI(href)}" />
+`)
+  .join("");
 const LOADING = `    <style>
       #loading { position: fixed; inset: 0; z-index: 9999; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px;
         background: #1c120d; color: #f3e6d8; font: 600 16px system-ui, sans-serif; transition: opacity 0.35s; }
@@ -68,7 +75,7 @@ const LOADING = `    <style>
 `;
 const START = "    <!-- pwa:start -->\n";
 const END = "    <!-- pwa:end -->\n";
-const HEAD = `${START}    <link rel="icon" type="image/png" href="/icon-192.png" />
+const HEAD = `${START}${PRELOAD}    <link rel="icon" type="image/png" href="/icon-192.png" />
     <link rel="manifest" href="/manifest.webmanifest" />
     <meta name="theme-color" content="#ffffff" />
     <meta name="mobile-web-app-capable" content="yes" />

@@ -3232,7 +3232,6 @@
       ],
       "kind": "cylinder",
       "color": "#bfe6f5",
-      "material": "materials/fill_water.mat",
       "visible": false,
       "detail": {
         "segments": 32
@@ -3259,7 +3258,6 @@
       ],
       "kind": "cylinder",
       "color": "#fbf6ea",
-      "material": "materials/fill_milk.mat",
       "visible": false,
       "detail": {
         "segments": 32
@@ -3286,7 +3284,6 @@
       ],
       "kind": "cylinder",
       "color": "#3b2216",
-      "material": "materials/fill_coffee.mat",
       "visible": false,
       "detail": {
         "segments": 32
@@ -3313,7 +3310,6 @@
       ],
       "kind": "cylinder",
       "color": "#9a5a2c",
-      "material": "materials/fill_tea.mat",
       "visible": false,
       "detail": {
         "segments": 32
@@ -3340,7 +3336,6 @@
       ],
       "kind": "cylinder",
       "color": "#4a2a1c",
-      "material": "materials/fill_choco.mat",
       "visible": false,
       "detail": {
         "segments": 32
@@ -3367,7 +3362,6 @@
       ],
       "kind": "cylinder",
       "color": "#d9952f",
-      "material": "materials/fill_caramel.mat",
       "visible": false,
       "detail": {
         "segments": 32
@@ -3394,7 +3388,6 @@
       ],
       "kind": "cylinder",
       "color": "#7fae4a",
-      "material": "materials/fill_green.mat",
       "visible": false,
       "detail": {
         "segments": 32
@@ -3421,7 +3414,6 @@
       ],
       "kind": "cylinder",
       "color": "#f08a9b",
-      "material": "materials/fill_pink.mat",
       "visible": false,
       "detail": {
         "segments": 32
@@ -3448,7 +3440,6 @@
       ],
       "kind": "cylinder",
       "color": "#f6c443",
-      "material": "materials/fill_yellow.mat",
       "visible": false,
       "detail": {
         "segments": 32
@@ -3475,7 +3466,6 @@
       ],
       "kind": "cylinder",
       "color": "#7b2f5e",
-      "material": "materials/fill_purple.mat",
       "visible": false,
       "detail": {
         "segments": 32
@@ -3502,7 +3492,6 @@
       ],
       "kind": "cylinder",
       "color": "#f3e3c4",
-      "material": "materials/fill_foam.mat",
       "visible": false,
       "detail": {
         "segments": 32
@@ -3529,7 +3518,6 @@
       ],
       "kind": "cylinder",
       "color": "#f3e3c4",
-      "material": "materials/fill_foam.mat",
       "visible": false,
       "detail": {
         "segments": 32
@@ -3556,7 +3544,6 @@
       ],
       "kind": "cylinder",
       "color": "#f3e3c4",
-      "material": "materials/fill_foam.mat",
       "visible": false,
       "detail": {
         "segments": 32
@@ -3727,7 +3714,6 @@
       ],
       "kind": "sphere",
       "color": "#fffdf6",
-      "material": "materials/fill_whip.mat",
       "visible": false
     },
     {
@@ -3751,7 +3737,6 @@
       ],
       "kind": "sphere",
       "color": "#4a2a1c",
-      "material": "materials/fill_choco.mat",
       "visible": false,
       "detail": {
         "segments": 12,
@@ -3779,7 +3764,6 @@
       ],
       "kind": "sphere",
       "color": "#4a2a1c",
-      "material": "materials/fill_choco.mat",
       "visible": false,
       "detail": {
         "segments": 12,
@@ -3807,7 +3791,6 @@
       ],
       "kind": "sphere",
       "color": "#4a2a1c",
-      "material": "materials/fill_choco.mat",
       "visible": false,
       "detail": {
         "segments": 12,
@@ -3835,7 +3818,6 @@
       ],
       "kind": "sphere",
       "color": "#4a2a1c",
-      "material": "materials/fill_choco.mat",
       "visible": false,
       "detail": {
         "segments": 12,
@@ -3863,7 +3845,6 @@
       ],
       "kind": "sphere",
       "color": "#d9952f",
-      "material": "materials/fill_caramel.mat",
       "visible": false,
       "detail": {
         "segments": 12,
@@ -3891,7 +3872,6 @@
       ],
       "kind": "sphere",
       "color": "#d9952f",
-      "material": "materials/fill_caramel.mat",
       "visible": false,
       "detail": {
         "segments": 12,
@@ -3919,7 +3899,6 @@
       ],
       "kind": "sphere",
       "color": "#d9952f",
-      "material": "materials/fill_caramel.mat",
       "visible": false,
       "detail": {
         "segments": 12,
@@ -3947,7 +3926,6 @@
       ],
       "kind": "sphere",
       "color": "#d9952f",
-      "material": "materials/fill_caramel.mat",
       "visible": false,
       "detail": {
         "segments": 12,
@@ -3975,7 +3953,6 @@
       ],
       "kind": "sphere",
       "color": "#f08a9b",
-      "material": "materials/fill_pink.mat",
       "visible": false,
       "detail": {
         "segments": 12,
@@ -4003,7 +3980,6 @@
       ],
       "kind": "sphere",
       "color": "#f08a9b",
-      "material": "materials/fill_pink.mat",
       "visible": false,
       "detail": {
         "segments": 12,
@@ -4031,7 +4007,6 @@
       ],
       "kind": "sphere",
       "color": "#f08a9b",
-      "material": "materials/fill_pink.mat",
       "visible": false,
       "detail": {
         "segments": 12,
@@ -4059,7 +4034,6 @@
       ],
       "kind": "sphere",
       "color": "#f08a9b",
-      "material": "materials/fill_pink.mat",
       "visible": false,
       "detail": {
         "segments": 12,
@@ -4087,7 +4061,6 @@
       ],
       "kind": "sphere",
       "color": "#7fae4a",
-      "material": "materials/fill_green.mat",
       "visible": false,
       "detail": {
         "segments": 12,
@@ -4115,7 +4088,6 @@
       ],
       "kind": "sphere",
       "color": "#7fae4a",
-      "material": "materials/fill_green.mat",
       "visible": false,
       "detail": {
         "segments": 12,
@@ -4143,7 +4115,6 @@
       ],
       "kind": "sphere",
       "color": "#7fae4a",
-      "material": "materials/fill_green.mat",
       "visible": false,
       "detail": {
         "segments": 12,
@@ -4171,7 +4142,6 @@
       ],
       "kind": "sphere",
       "color": "#7fae4a",
-      "material": "materials/fill_green.mat",
       "visible": false,
       "detail": {
         "segments": 12,
@@ -4199,7 +4169,6 @@
       ],
       "kind": "cylinder",
       "color": "#3c2316",
-      "material": "materials/mix_0.mat",
       "visible": false,
       "detail": {
         "segments": 32
@@ -4226,7 +4195,6 @@
       ],
       "kind": "cylinder",
       "color": "#fbf6ea",
-      "material": "materials/mix_1.mat",
       "visible": false,
       "detail": {
         "segments": 32
@@ -4253,7 +4221,6 @@
       ],
       "kind": "cylinder",
       "color": "#d99631",
-      "material": "materials/mix_2.mat",
       "visible": false,
       "detail": {
         "segments": 32
@@ -4280,7 +4247,6 @@
       ],
       "kind": "cylinder",
       "color": "#8a989c",
-      "material": "materials/mix_3.mat",
       "visible": false,
       "detail": {
         "segments": 32
@@ -4307,7 +4273,6 @@
       ],
       "kind": "cylinder",
       "color": "#ef8b9b",
-      "material": "materials/mix_4.mat",
       "visible": false,
       "detail": {
         "segments": 32
@@ -4334,7 +4299,6 @@
       ],
       "kind": "cylinder",
       "color": "#735e50",
-      "material": "materials/mix_5.mat",
       "visible": false,
       "detail": {
         "segments": 32
@@ -4361,7 +4325,6 @@
       ],
       "kind": "cylinder",
       "color": "#f7d276",
-      "material": "materials/mix_6.mat",
       "visible": false,
       "detail": {
         "segments": 32
@@ -4388,7 +4351,6 @@
       ],
       "kind": "cylinder",
       "color": "#b7c7c8",
-      "material": "materials/mix_7.mat",
       "visible": false,
       "detail": {
         "segments": 32
@@ -4415,7 +4377,6 @@
       ],
       "kind": "cylinder",
       "color": "#82ae4a",
-      "material": "materials/mix_8.mat",
       "visible": false,
       "detail": {
         "segments": 32
@@ -4442,7 +4403,6 @@
       ],
       "kind": "cylinder",
       "color": "#c4a37b",
-      "material": "materials/mix_9.mat",
       "visible": false,
       "detail": {
         "segments": 32
@@ -4469,7 +4429,6 @@
       ],
       "kind": "cylinder",
       "color": "#ab6541",
-      "material": "materials/mix_10.mat",
       "visible": false,
       "detail": {
         "segments": 32
@@ -4496,7 +4455,6 @@
       ],
       "kind": "cylinder",
       "color": "#f5c3c0",
-      "material": "materials/mix_11.mat",
       "visible": false,
       "detail": {
         "segments": 32
@@ -4523,7 +4481,6 @@
       ],
       "kind": "cylinder",
       "color": "#917e6f",
-      "material": "materials/mix_12.mat",
       "visible": false,
       "detail": {
         "segments": 32
@@ -4550,7 +4507,6 @@
       ],
       "kind": "cylinder",
       "color": "#f5c343",
-      "material": "materials/mix_13.mat",
       "visible": false,
       "detail": {
         "segments": 32
@@ -4577,7 +4533,6 @@
       ],
       "kind": "cylinder",
       "color": "#9ec99d",
-      "material": "materials/mix_14.mat",
       "visible": false,
       "detail": {
         "segments": 32
@@ -4604,7 +4559,6 @@
       ],
       "kind": "cylinder",
       "color": "#bfe6f5",
-      "material": "materials/mix_15.mat",
       "visible": false,
       "detail": {
         "segments": 32
@@ -4631,7 +4585,6 @@
       ],
       "kind": "cylinder",
       "color": "#bf979f",
-      "material": "materials/mix_16.mat",
       "visible": false,
       "detail": {
         "segments": 32
@@ -4658,7 +4611,6 @@
       ],
       "kind": "cylinder",
       "color": "#7a4824",
-      "material": "materials/mix_17.mat",
       "visible": false,
       "detail": {
         "segments": 32
@@ -4685,7 +4637,6 @@
       ],
       "kind": "cylinder",
       "color": "#d9cfa7",
-      "material": "materials/mix_18.mat",
       "visible": false,
       "detail": {
         "segments": 32
@@ -4712,7 +4663,6 @@
       ],
       "kind": "cylinder",
       "color": "#7b2f5e",
-      "material": "materials/mix_19.mat",
       "visible": false,
       "detail": {
         "segments": 32
@@ -4739,7 +4689,6 @@
       ],
       "kind": "cylinder",
       "color": "#c87564",
-      "material": "materials/mix_20.mat",
       "visible": false,
       "detail": {
         "segments": 32
@@ -4766,7 +4715,6 @@
       ],
       "kind": "cylinder",
       "color": "#aeb647",
-      "material": "materials/mix_21.mat",
       "visible": false,
       "detail": {
         "segments": 32
@@ -4793,7 +4741,6 @@
       ],
       "kind": "cylinder",
       "color": "#e2dfc8",
-      "material": "materials/mix_22.mat",
       "visible": false,
       "detail": {
         "segments": 32
@@ -4820,7 +4767,6 @@
       ],
       "kind": "cylinder",
       "color": "#f0ac6d",
-      "material": "materials/mix_23.mat",
       "visible": false,
       "detail": {
         "segments": 32
@@ -4847,7 +4793,6 @@
       ],
       "kind": "cylinder",
       "color": "#523c30",
-      "material": "materials/mix_24.mat",
       "visible": false,
       "detail": {
         "segments": 32
@@ -4874,7 +4819,6 @@
       ],
       "kind": "cylinder",
       "color": "#9b5b2c",
-      "material": "materials/mix_25.mat",
       "visible": false,
       "detail": {
         "segments": 32
@@ -4901,7 +4845,6 @@
       ],
       "kind": "cylinder",
       "color": "#e997a8",
-      "material": "materials/mix_26.mat",
       "visible": false,
       "detail": {
         "segments": 32
@@ -4928,7 +4871,6 @@
       ],
       "kind": "cylinder",
       "color": "#a19082",
-      "material": "materials/mix_27.mat",
       "visible": false,
       "detail": {
         "segments": 32
@@ -4955,7 +4897,6 @@
       ],
       "kind": "cylinder",
       "color": "#b9aea1",
-      "material": "materials/mix_28.mat",
       "visible": false,
       "detail": {
         "segments": 32
@@ -4982,7 +4923,6 @@
       ],
       "kind": "cylinder",
       "color": "#4a2d1b",
-      "material": "materials/mix_29.mat",
       "visible": false,
       "detail": {
         "segments": 32
@@ -5009,7 +4949,6 @@
       ],
       "kind": "cylinder",
       "color": "#d9cbc0",
-      "material": "materials/mix_30.mat",
       "visible": false,
       "detail": {
         "segments": 32
@@ -5036,7 +4975,6 @@
       ],
       "kind": "cylinder",
       "color": "#96c286",
-      "material": "materials/mix_31.mat",
       "visible": false,
       "detail": {
         "segments": 32
@@ -5063,7 +5001,6 @@
       ],
       "kind": "cylinder",
       "color": "#b47752",
-      "material": "materials/mix_32.mat",
       "visible": false,
       "detail": {
         "segments": 32
@@ -5090,7 +5027,6 @@
       ],
       "kind": "cylinder",
       "color": "#747676",
-      "material": "materials/mix_33.mat",
       "visible": false,
       "detail": {
         "segments": 32
@@ -5117,7 +5053,6 @@
       ],
       "kind": "cylinder",
       "color": "#eca68d",
-      "material": "materials/mix_34.mat",
       "visible": false,
       "detail": {
         "segments": 32
@@ -5144,7 +5079,6 @@
       ],
       "kind": "cylinder",
       "color": "#cf8d84",
-      "material": "materials/mix_35.mat",
       "visible": false,
       "detail": {
         "segments": 32
@@ -5171,7 +5105,6 @@
       ],
       "kind": "cylinder",
       "color": "#cda963",
-      "material": "materials/mix_36.mat",
       "visible": false,
       "detail": {
         "segments": 32
@@ -5198,7 +5131,6 @@
       ],
       "kind": "cylinder",
       "color": "#f5e8d3",
-      "material": "materials/mix_37.mat",
       "visible": false,
       "detail": {
         "segments": 32
@@ -5225,7 +5157,6 @@
       ],
       "kind": "cylinder",
       "color": "#f6d78c",
-      "material": "materials/mix_38.mat",
       "visible": false,
       "detail": {
         "segments": 32
@@ -5252,7 +5183,6 @@
       ],
       "kind": "cylinder",
       "color": "#c38d6a",
-      "material": "materials/mix_39.mat",
       "visible": false,
       "detail": {
         "segments": 32
@@ -5279,7 +5209,6 @@
       ],
       "kind": "cylinder",
       "color": "#eedbb7",
-      "material": "materials/mix_40.mat",
       "visible": false,
       "detail": {
         "segments": 32
@@ -5306,7 +5235,6 @@
       ],
       "kind": "cylinder",
       "color": "#7f6b5e",
-      "material": "materials/mix_41.mat",
       "visible": false,
       "detail": {
         "segments": 32
@@ -5333,7 +5261,6 @@
       ],
       "kind": "cylinder",
       "color": "#afa192",
-      "material": "materials/mix_42.mat",
       "visible": false,
       "detail": {
         "segments": 32
@@ -5360,7 +5287,6 @@
       ],
       "kind": "cylinder",
       "color": "#86b45c",
-      "material": "materials/mix_43.mat",
       "visible": false,
       "detail": {
         "segments": 32
@@ -5387,7 +5313,6 @@
       ],
       "kind": "cylinder",
       "color": "#f4bc54",
-      "material": "materials/mix_44.mat",
       "visible": false,
       "detail": {
         "segments": 32
@@ -5414,7 +5339,6 @@
       ],
       "kind": "cylinder",
       "color": "#634f43",
-      "material": "materials/mix_45.mat",
       "visible": false,
       "detail": {
         "segments": 32
@@ -5441,7 +5365,6 @@
       ],
       "kind": "cylinder",
       "color": "#cabeb1",
-      "material": "materials/mix_46.mat",
       "visible": false,
       "detail": {
         "segments": 32
@@ -5468,7 +5391,6 @@
       ],
       "kind": "cylinder",
       "color": "#a9d3ba",
-      "material": "materials/mix_47.mat",
       "visible": false,
       "detail": {
         "segments": 32
@@ -5636,7 +5558,6 @@
       ],
       "kind": "cylinder",
       "color": "#cfd3d8",
-      "material": "materials/fill_steel.mat",
       "detail": {
         "segments": 10
       }
@@ -5662,8 +5583,7 @@
         0.012
       ],
       "kind": "cube",
-      "color": "#b98a4e",
-      "material": "materials/fill_teabag.mat"
+      "color": "#b98a4e"
     }
   ]
 }
