@@ -177,6 +177,18 @@ const char* SHOP_LIGHTS[] = {"Sun", "SkyLight", "ShopLight1", "ShopLight2", "Sho
 const int NSHOP_LIGHT = int(sizeof(SHOP_LIGHTS) / sizeof(SHOP_LIGHTS[0]));
 Entity ghostLight, ghostDome, shopLight[NSHOP_LIGHT];
 bool shopLit = true;
+// 조명을 숨기거나 보이면 조명 개수가 바뀌어 그 순간 화면이 멈칫한다. 그래서 점 조명은 숨기지 않고 빛이 닿지 않는 먼 곳에 치워 둔다
+// (해와 하늘빛은 자리와 상관없이 비추므로 숨긴다). 장면에서 꺼 둔 조명은 건드리지 않는다
+const float LIGHT_AWAY = -500;
+bool shopOn[NSHOP_LIGHT] = {};
+Vec3 shopAt[NSHOP_LIGHT];
+void lightShop(bool lit) {
+  for (int i = 0; i < NSHOP_LIGHT; i++) {
+    if (!shopOn[i]) continue;
+    if (i < 2) shopLight[i].setVisible(lit);
+    else shopLight[i].setPosition({shopAt[i].x, shopAt[i].y + (lit ? 0 : LIGHT_AWAY), shopAt[i].z});
+  }
+}
 float faceYaw = 180, jumpT = 0;  // faceYaw: 바라보는 쪽 (도, +Z가 0)
 int anim = -1;                   // 0 Idle, 2 Jump
 
@@ -678,10 +690,14 @@ int qtyOptions(const Drink& d, const Qty& q, std::string* out, int& answer) {
 // 투명 컵(MakeGlass)은 음료보다 조금 가늘다: 투명한 것이 안의 것을 가리는 엔진에서도 음료의 색이 그대로 보인다.
 enum { LIQ_WATER, LIQ_MILK, LIQ_COFFEE, LIQ_TEA, LIQ_CHOCO, LIQ_CARAMEL, LIQ_GREEN, LIQ_PINK, LIQ_YELLOW, LIQ_PURPLE, LIQ_FOAM, NLIQ };
 enum { DOT_CHOCO, DOT_CARAMEL, DOT_PINK, DOT_GREEN, NDOTC };
-enum { FORM_LIQUID, FORM_ICE, FORM_WHIP, FORM_DOTS, FORM_ACT, FORM_GONE, FORM_BANANA, FORM_GRAIN, FORM_SLICE };
+enum { FORM_LIQUID, FORM_ICE, FORM_WHIP, FORM_DOTS, FORM_ACT, FORM_GONE, FORM_BANANA, FORM_GRAIN, FORM_SLICE, FORM_DRIZZLE };
+// 드리즐(FORM_DRIZZLE): 소스가 가는 줄로, 음료 위를 좌우로 오가며 지그재그로 뿌려진다. 줄은 짧은 토막을 이어서 만든다
+enum { DZ_CHOCO, DZ_CARAMEL, NDZ };
+const int NDRIZ = 44;
+const float DRIZ_TIME = 0.9f, DRIZ_ROWS = 5.0f, DRIZ_R = 0.07f;  // 다 뿌리는 데 걸리는 시간, 좌우로 오가는 횟수, 뿌려지는 원의 반지름
 // 알갱이(FORM_GRAIN): 파우더는 고운 가루, 칩은 그보다 조금 굵은 조각. 색마다 한 벌씩 놓아 두고 뿌려지듯 떨어뜨린다
 enum { GR_CHOCO, GR_CARAMEL, GR_GREEN, GR_WHITE, GR_PINK, NGC };
-enum { SL_BERRY, SL_BANANA, NSL };  // 슬라이스(FORM_SLICE): 딸기, 바나나
+enum { SL_BERRY, SL_BANANA, SL_LIME, NSL };  // 슬라이스(FORM_SLICE): 딸기, 바나나, 건 라임
 const int NGRAIN = 24, NSLICE = 5;
 const float GRAIN_FINE = 0.006f, GRAIN_CHIP = 0.013f;       // 가루와 칩 알갱이의 크기
 const float GRAIN_SPREAD = 0.6f, GRAIN_FALL = 0.35f;        // 뿌리는 데 걸리는 시간, 알갱이 하나가 떨어지는 시간
@@ -718,8 +734,14 @@ float actT = 0, swirl = 0;  // 지금 동작과 흐른 시간, 얼음이 저어�
 float steamWait = 0;        // 스팀은 다 부은 뒤에 한다: 붓기가 끝나기를 기다리는 남은 시간 (0이면 기다리지 않는다)
 Entity puffE[NPUFF], stickE, bagE;  // 김 · 기포, 머들러(스팀 노즐로도 쓴다), 티백
 Entity bananaE, stringE, tagE;      // 통바나나, 티백의 줄과 컵 밖에 걸린 꼬리표
-Entity grainE[NGC][NGRAIN], sliceE[NSL][NSLICE];
-bool grainUsed[NGC] = {}, sliceUsed[NSL] = {};
+Entity grainE[NGC][NGRAIN], sliceE[NSL][NSLICE], drizE[NDZ][NDRIZ];
+bool grainUsed[NGC] = {}, sliceUsed[NSL] = {}, drizUsed[NDZ] = {};
+/// 드리즐 줄 위의 한 점 (u: 0 처음 ~ 1 끝). 앞에서 뒤로 가며 좌우로 오가고, 원 밖으로 나가지 않게 가장자리에서 폭이 줄어든다.
+void drizAt(float u, float& x, float& z) {
+  z = DRIZ_R * 0.86f * (2 * u - 1);
+  const float half = sqrtf(DRIZ_R * DRIZ_R - z * z) * 0.92f, w = sinf(u * DRIZ_ROWS * PI);
+  x = half * clampf(1.5f * w, -1, 1);  // 사인을 눌러, 가로줄은 길게 곧고 양 끝에서 짧게 돌아선다
+}
 /// 0 ~ 1의 고른 값: 알갱이마다 다른 자리와 때를 주는 데 쓴다.
 float scatter(int j, float seed) {
   const float v = sinf(float(j) * 12.9898f + seed * 78.233f) * 43758.547f;
@@ -728,6 +750,7 @@ float scatter(int j, float seed) {
 int grainOfLiquid(int liquid);
 bool bananaUsed = false, teabag = false, hot = false;  // 바나나가 담겼다, 티백이 담겼다, 뜨거운 음료라 김이 오른다
 float teabagAge = 0;
+float brew = 0;  // 티백이 우러난 정도 (0 ~ 1): 티백은 액체를 더하지 않고, 담겨 있는 물을 차 색으로 물들인다
 
 int actOf(const std::string& b) {
   if ((has(b, "블렌딩") || has(b, "버튼")) && !has(b, "붓기")) return ACT_BLEND;
@@ -758,7 +781,12 @@ void fillKind(const std::string& b, int& form, int& color, float& weight) {
   switch (g) {
     case ING_ACT:
       // 피처에 붓고 스팀하는 단계("… 일반우유 스팀")는 그 음료가 담기는 것으로 보여 준다. 나머지 동작은 컵만 흔들린다
-      if (has(b, "스팀") && !has(b, "스팀한")) color = tint >= 0 ? tint : (has(b, "우유") ? LIQ_MILK : LIQ_TEA);
+      if (has(b, "스팀") && !has(b, "스팀한") && has(b, "토핑")) {
+        // "건 라임 토핑 1개 넣고 스팀": 토핑만 담기고 스팀한다
+        form = FORM_SLICE;
+        color = SL_LIME;
+        weight = 0;
+      } else if (has(b, "스팀") && !has(b, "스팀한")) color = tint >= 0 ? tint : (has(b, "우유") ? LIQ_MILK : LIQ_TEA);
       else {
         form = FORM_ACT;
         weight = 0;
@@ -783,8 +811,8 @@ void fillKind(const std::string& b, int& form, int& color, float& weight) {
       break;
     case ING_SAUCE:
       if (has(b, "드리즐")) {
-        form = FORM_DOTS;
-        color = dots;
+        form = FORM_DRIZZLE;
+        color = dots == DOT_CHOCO ? DZ_CHOCO : DZ_CARAMEL;
         weight = 0;
       } else {
         color = tint >= 0 ? tint : LIQ_CARAMEL;
@@ -797,13 +825,21 @@ void fillKind(const std::string& b, int& form, int& color, float& weight) {
       break;
     case ING_BASE:
       color = tint >= 0 ? tint : (has(b, "커피") ? LIQ_COFFEE : (has(b, "크림") ? LIQ_MILK : LIQ_TEA));
-      weight = has(b, "티백") ? 0.4f : 3.0f;
+      if (has(b, "티백")) {
+        // 티백은 티백만 담긴다 (액체는 들어가지 않는다)
+        form = FORM_ACT;
+        weight = 0;
+      }
       break;
     default:  // 폼 · 토핑
       if (has(b, "바나나")) {
         // "바나나 1개"는 통째로 꽂히고, 그 밖의 바나나는 슬라이스로 얹힌다
         form = has(b, "1개") || has(b, "통") ? FORM_BANANA : FORM_SLICE;
         color = SL_BANANA;
+        weight = 0;
+      } else if (has(b, "라임") && has(b, "건")) {
+        form = FORM_SLICE;
+        color = SL_LIME;
         weight = 0;
       } else if (has(b, "슬라이스")) {
         form = FORM_SLICE;
@@ -831,10 +867,11 @@ void fillKind(const std::string& b, int& form, int& color, float& weight) {
 void fillReset() {
   nfill = foamUsed = 0;
   actKind = ACT_NONE;
-  actT = swirl = teabagAge = steamWait = 0;
+  actT = swirl = teabagAge = steamWait = brew = 0;
   bananaUsed = teabag = hot = false;
   for (int c = 0; c < NGC; c++) grainUsed[c] = false;
   for (int c = 0; c < NSL; c++) sliceUsed[c] = false;
+  for (int c = 0; c < NDZ; c++) drizUsed[c] = false;
   iceUsed = whipUsed = false;
   for (int c = 0; c < NDOTC; c++) dotUsed[c] = false;
   float total = 0;
@@ -875,9 +912,9 @@ void fillAdd(const std::string& base) {
   // 스팀한 것을 담으면 김이 피어오르고, 그 뒤로도 뜨거운 음료에서는 김이 가늘게 오른다
   steamWait = 0;
   // 스팀하는 것은 먼저 붓고, 다 차오른 뒤에 노즐을 꽂아 스팀한다
-  if (f.form == FORM_LIQUID && has(base, "스팀") && !has(base, "스팀한")) {
+  if ((f.form == FORM_LIQUID || f.form == FORM_SLICE) && has(base, "스팀") && !has(base, "스팀한")) {
     actKind = ACT_NONE;
-    steamWait = FILL_TIME + 0.15f;
+    steamWait = (f.form == FORM_LIQUID ? FILL_TIME : DROP_TIME) + 0.15f;
   }
   if (has(base, "스팀") || has(base, "온수")) hot = steamWait <= 0;  // 스팀할 것은 스팀을 시작할 때부터 김이 오른다
   if (f.form == FORM_ICE) hot = false;  // 얼음을 넣으면 식는다
@@ -890,7 +927,7 @@ void fillAdd(const std::string& base) {
     // 블렌딩은 갈아서 섞는 것이다: 담겨 있던 얼음과, 위에 얹힌 토핑 · 휘핑까지 가운데를 돌며 작아져 사라진다
     if (actKind == ACT_BLEND) {
       for (int i = 0; i < nfill; i++)
-        if ((fills[i].form == FORM_ICE || fills[i].form == FORM_DOTS || fills[i].form == FORM_WHIP || fills[i].form == FORM_BANANA || fills[i].form == FORM_GRAIN ||
+        if ((fills[i].form == FORM_ICE || fills[i].form == FORM_DOTS || fills[i].form == FORM_WHIP || fills[i].form == FORM_BANANA || fills[i].form == FORM_GRAIN || fills[i].form == FORM_DRIZZLE ||
              fills[i].form == FORM_SLICE) && fills[i].blend < 0)
           fills[i].blend = 0;
     }
@@ -918,6 +955,10 @@ void fillAdd(const std::string& base) {
   } else if (f.form == FORM_SLICE) {
     if (sliceUsed[f.color]) return;
     sliceUsed[f.color] = true;
+    f.slot = has(base, "1개") ? 1 : (f.color == SL_LIME ? 3 : NSLICE);  // 담기는 장수 (건 라임은 커서 석 장까지)
+  } else if (f.form == FORM_DRIZZLE) {
+    if (drizUsed[f.color]) return;
+    drizUsed[f.color] = true;
   }
   nfill++;
   // 파우더는 음료에 섞이는 색과 함께, 고운 가루가 뿌려진다. 음료 위라면 녹아 사라지고, 폼이나 휘핑 위라면 그대로 남는다
@@ -958,6 +999,7 @@ void fillUpdate(float dt, bool show) {
         else if (f.form == FORM_BANANA) bananaUsed = false;
         else if (f.form == FORM_GRAIN) grainUsed[f.color] = false;
         else if (f.form == FORM_SLICE) sliceUsed[f.color] = false;
+        else if (f.form == FORM_DRIZZLE) drizUsed[f.color] = false;
         else dotUsed[f.color] = false;
         f.form = FORM_GONE;
         f.blend = -1;
@@ -970,9 +1012,12 @@ void fillUpdate(float dt, bool show) {
     if (f.form == FORM_GONE) level += f.h;
     if (f.form == FORM_ICE) level += f.h * easeOut(f.age / DROP_TIME);
     if (f.form != FORM_LIQUID || f.color == LIQ_FOAM) continue;
-    const float k = clampf(f.age / FILL_TIME, 0, 1), e = k * k * (3 - 2 * k), w = f.h * e * LIQ_STRENGTH[f.color];
+    const float k = clampf(f.age / FILL_TIME, 0, 1), e = k * k * (3 - 2 * k);
+    // 티백이 담겨 있으면 물이 차 색으로 우러난다
+    const float tea = f.color == LIQ_WATER ? brew : 0;
+    const float w = f.h * e * (LIQ_STRENGTH[f.color] + (LIQ_STRENGTH[LIQ_TEA] - LIQ_STRENGTH[f.color]) * tea);
     level += f.h * e;
-    for (int c = 0; c < 3; c++) rgb[c] += float(LIQ_RGB[f.color][c]) * w;
+    for (int c = 0; c < 3; c++) rgb[c] += (float(LIQ_RGB[f.color][c]) + float(LIQ_RGB[LIQ_TEA][c] - LIQ_RGB[f.color][c]) * tea) * w;
     strength += w;
     if (k < 1) pouring = f.color;
     if (w > mainW) {
@@ -986,6 +1031,10 @@ void fillUpdate(float dt, bool show) {
     if (ph >= 0.35f && ph < 0.95f && pouring < 0) pouring = mainColor;
   }
   if (show && actKind == ACT_STIR) swirl += dt * 9 * env;
+  // 탄산 주입: 노즐을 꽂고 있는 동안 음료가 부풀어 올랐다가 가라앉는다
+  if (show && actKind == ACT_FIZZ) level *= 1 + 0.16f * env * (1 + 0.08f * sinf(clock_ * 40));
+  // 티백은 음료에 잠겨 있는 동안 천천히, 침출하는 동안에는 빨리 우러난다
+  if (show && teabag && strength > 0) brew = clampf(brew + dt * (actKind == ACT_STEEP ? 0.7f : 0.3f), 0, 1);
   int mix = -1;
   if (strength > 0) {
     float best = 1e9f;
@@ -1021,7 +1070,7 @@ void fillUpdate(float dt, bool show) {
   const bool steam = show && actKind == ACT_STEAM, fizz = show && actKind == ACT_FIZZ;
   const bool wisp = show && hot && !steam && !fizz;  // 뜨거운 음료에서 가늘게 오르는 김
   for (int j = 0; j < NPUFF; j++) puffE[j].setVisible(steam || fizz || (wisp && j < 3));
-  stickE.setVisible(show && (actKind == ACT_STIR || actKind == ACT_STEAM));
+  stickE.setVisible(show && (actKind == ACT_STIR || actKind == ACT_STEAM || actKind == ACT_FIZZ));
   bagE.setVisible(show && teabag);
   stringE.setVisible(show && teabag);
   tagE.setVisible(show && teabag);
@@ -1030,6 +1079,8 @@ void fillUpdate(float dt, bool show) {
     for (int j = 0; j < NGRAIN; j++) grainE[c][j].setVisible(show && grainUsed[c]);
   for (int c = 0; c < NSL; c++)
     for (int j = 0; j < NSLICE; j++) sliceE[c][j].setVisible(show && sliceUsed[c]);
+  for (int c = 0; c < NDZ; c++)
+    for (int j = 0; j < NDRIZ; j++) drizE[c][j].setVisible(show && drizUsed[c]);
   if (show && teabag) teabagAge += dt;
   if (!show) return;
 
@@ -1074,18 +1125,40 @@ void fillUpdate(float dt, bool show) {
       const float b = f.blend < 0 ? 0 : clampf(f.blend / BLEND_TIME, 0, 1), keep = 1 - b * b;
       const float e = easeOut(f.age / DROP_TIME), k = (0.4f + 0.6f * e) * keep;
       whipE.setVisible(keep > 0.03f);
-      whipE.setPosition({0, top + 0.025f - 0.04f * b + (1 - e) * DROP_FROM, 0});
+      // 휘핑은 컵을 꽉 채운 바닥 위에 몽글몽글한 덩이가 쌓인 모양이다 (원점이 음료 표면). 얹힌 뒤에 한 번 출렁인다
+      const float wob = f.age < DROP_TIME ? 0 : 0.08f * expf(-(f.age - DROP_TIME) * 6) * sinf((f.age - DROP_TIME) * 18);
+      whipE.setPosition({0, top - 0.04f * b + (1 - e) * DROP_FROM, 0});
       whipE.setRotation({0, b * b * BLEND_TURNS * 360, 0});
-      whipE.setScale({0.15f * k, 0.09f * k, 0.15f * k});
+      whipE.setScale({k * (1 + wob * 0.5f), k * (1 - wob), k * (1 + wob * 0.5f)});
     } else if (f.form == FORM_DOTS) {
       const float b = f.blend < 0 ? 0 : clampf(f.blend / BLEND_TIME, 0, 1), spin = b * b * BLEND_TURNS * 2 * PI, keep = 1 - b * b;
       for (int j = 0; j < NDOT; j++) {
         const float wait = 0.06f * float(j), e = easeOut((f.age - wait) / DROP_TIME), a = float(j) * 1.571f + 0.8f + float(f.color) + spin;
-        const float y = top + (whipUsed ? 0.072f : 0.012f);
+        const float y = top + (whipUsed ? 0.095f : 0.012f);
         dotE[f.color][j].setVisible(f.age >= wait && keep > 0.03f);
         dotE[f.color][j].setPosition({0.035f * keep * cosf(a), y - 0.03f * b + (1 - e) * DROP_FROM, 0.035f * keep * sinf(a)});
         dotE[f.color][j].setScale({0.024f * keep, 0.02f * keep, 0.024f * keep});
       }
+    }
+  }
+
+  // 드리즐: 줄이 앞에서부터 그려지듯 이어진다. 휘핑 위라면 그 둥근 등을 따라 얹힌다. 초콜릿과 카라멜을 함께 뿌리면 서로 엇갈린다
+  for (int i = 0; i < nfill; i++) {
+    const Fill& f = fills[i];
+    if (f.form != FORM_DRIZZLE) continue;
+    const float b = f.blend < 0 ? 0 : clampf(f.blend / BLEND_TIME, 0, 1), spin = b * b * BLEND_TURNS * 2 * PI, keep = 1 - b * b;
+    const float turn = (f.color == DZ_CHOCO ? 0.0f : 1.2f) + spin, co = cosf(turn), si = sinf(turn);
+    for (int j = 0; j < NDRIZ; j++) {
+      const float u0 = float(j) / NDRIZ, u1 = float(j + 1) / NDRIZ;
+      float x0, z0, x1, z1;
+      drizAt(u0, x0, z0);
+      drizAt(u1, x1, z1);
+      const float mx = (x0 + x1) / 2 * keep, mz = (z0 + z1) / 2 * keep, len = hypotf(x1 - x0, z1 - z0) * keep;
+      const float r2 = mx * mx + mz * mz, y = top + (whipUsed ? 0.112f - 11.0f * r2 : 0.003f) - 0.03f * b;
+      drizE[f.color][j].setVisible(f.age >= u0 * DRIZ_TIME && keep > 0.03f);
+      drizE[f.color][j].setPosition({mx * co + mz * si, y, -mx * si + mz * co});
+      drizE[f.color][j].setRotation({0, (atan2f(-(z1 - z0), x1 - x0) + turn) * 180 / PI, 0});
+      drizE[f.color][j].setScale({len + 0.004f, 0.004f * keep, 0.006f * keep});  // 토막끼리 살짝 겹쳐 줄이 끊기지 않는다
     }
   }
 
@@ -1095,14 +1168,15 @@ void fillUpdate(float dt, bool show) {
     if (f.form != FORM_GRAIN && f.form != FORM_SLICE) continue;
     const float b = f.blend < 0 ? 0 : clampf(f.blend / BLEND_TIME, 0, 1), spin = b * b * BLEND_TURNS * 2 * PI, keep = 1 - b * b;
     const bool grain = f.form == FORM_GRAIN, fine = grain && (f.slot & 1), melt = grain && (f.slot & 2);
-    const int n = grain ? NGRAIN : NSLICE;
+    const int n = grain ? NGRAIN : f.slot;
+    for (int j = n; !grain && j < NSLICE; j++) sliceE[f.color][j].setVisible(false);
     const float seed = float(f.color) + (grain ? 0.0f : 7.0f), reach = grain ? 0.066f : 0.042f;
     for (int j = 0; j < n; j++) {
       Entity& e = grain ? grainE[f.color][j] : sliceE[f.color][j];
       const float wait = scatter(j, seed + 1) * (grain ? GRAIN_SPREAD : 0.35f), t = (f.age - wait) / (grain ? GRAIN_FALL : DROP_TIME);
       const float a = float(j) * 2.39996f + seed + spin, r = reach * sqrtf((float(j) + 0.5f) / float(n)) * keep;
       // 휘핑은 가운데가 솟아 있다
-      const float rest = top + (whipUsed ? 0.068f - 9.0f * r * r : (grain ? 0.004f : 0.007f)) - 0.03f * b;
+      const float rest = top + (whipUsed ? 0.108f - 11.0f * r * r : (grain ? 0.004f : 0.007f)) - 0.03f * b;
       const float fall = clampf(t, 0, 1), y = rest + (1 - fall * fall) * DROP_FROM;
       float size = keep;
       if (melt) size *= 1 - clampf((f.age - wait - GRAIN_FALL - GRAIN_REST) / GRAIN_MELT, 0, 1);  // 음료에 녹아 사라진다
@@ -1156,6 +1230,11 @@ void fillUpdate(float dt, bool show) {
     stickE.setPosition({0.045f + 0.002f * sinf(clock_ * 80), top + 0.1f + away, 0});
     stickE.setRotation({0, 0, -20});
     stickE.setScale({0.016f, 0.3f, 0.016f});
+  } else if (actKind == ACT_FIZZ) {
+    // 탄산 주입 노즐: 가운데에 곧게 꽂혀 잘게 떤다
+    stickE.setPosition({0.002f * sinf(clock_ * 70), FILL_BOTTOM + 0.17f + away, 0.002f * cosf(clock_ * 55)});
+    stickE.setRotation({0, 0, 0});
+    stickE.setScale({0.02f, 0.3f, 0.02f});
   }
   if (teabag) {
     // 티백: 떨어져 음료에 반쯤 잠긴다. 침출하는 동안에는 세 번 잠겼다 올라온다. 줄은 컵 테두리를 넘어 밖의 꼬리표로 이어진다
@@ -1869,7 +1948,7 @@ void update3D(float dt) {
   const bool lit = dark < 0.5f;
   if (lit != shopLit) {
     shopLit = lit;
-    for (int i = 0; i < NSHOP_LIGHT; i++) shopLight[i].setVisible(lit);
+    lightShop(lit);
   }
   float ghostSize = 0;  // 0 안 보임 ~ 1 다 나타남
   if (ghost >= 0) {
@@ -1877,13 +1956,13 @@ void update3D(float dt) {
     if (g.st == 0) ghostSize = clampf((g.ghostT - GHOST_APPEAR) / 0.7f, 0, 1);  // 캄캄해지고 조금 뒤에 문 앞에서
     else if (g.st == 2) ghostSize = clampf(1 - g.ghostT / GHOST_FADE, 0, 1);
     else ghostSize = 1;
-    ghostLight.setPosition({g.x, 1.85f, g.z - 1.0f});
+    if (ghostSize > 0.01f) ghostLight.setPosition({g.x, 1.85f, g.z - 1.0f});
     ghostDome.setPosition({g.x, 0.02f, g.z});
     const float r = 3.7f * (0.15f + 0.85f * ghostSize) * (1 + 0.03f * sinf(clock_ * 2.2f));
     ghostDome.setScale({r, r, r});
     project({g.x, 1.1f, g.z}, darkX, darkY);
   }
-  ghostLight.setVisible(ghostSize > 0.01f);
+  if (ghostSize <= 0.01f) ghostLight.setPosition({0, LIGHT_AWAY, 0});
   ghostDome.setVisible(ghostSize > 0.01f);
 
   for (int i = 0; i < NCUST; i++) {
@@ -2815,6 +2894,12 @@ void start() {
   whipE = scene::find("FillWhip");
   stickE = scene::find("FillStick");
   bananaE = scene::find("FillBanana");
+  for (int c = 0; c < NDZ; c++)
+    for (int j = 0; j < NDRIZ; j++) {
+      char part[24];
+      snprintf(part, sizeof(part), "FillDriz%d_%d", c, j);
+      drizE[c][j] = scene::find(part);
+    }
   for (int c = 0; c < NGC; c++)
     for (int j = 0; j < NGRAIN; j++) {
       char part[24];
@@ -2874,9 +2959,15 @@ void start() {
   }
   ghostLight = scene::find("GhostLight");
   ghostDome = scene::find("GhostDome");
-  ghostLight.setVisible(false);
+  ghostLight.setVisible(true);  // 늘 켜 두고, 쓰지 않을 때는 멀리 치워 둔다
+  ghostLight.setPosition({0, LIGHT_AWAY, 0});
   ghostDome.setVisible(false);
-  for (int i = 0; i < NSHOP_LIGHT; i++) shopLight[i] = scene::find(SHOP_LIGHTS[i]);
+  for (int i = 0; i < NSHOP_LIGHT; i++) {
+    shopLight[i] = scene::find(SHOP_LIGHTS[i]);
+    shopOn[i] = shopLight[i] && shopLight[i].visible();
+    if (shopOn[i]) shopAt[i] = shopLight[i].position();
+  }
+  shopLit = true;
   makeCup.setVisible(false);
   if (!player) hyreal::log("Usagi 오브젝트를 찾지 못했습니다");
 
