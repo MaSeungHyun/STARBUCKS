@@ -5584,6 +5584,206 @@
       ],
       "kind": "cube",
       "color": "#b98a4e"
+    },
+    {
+      "id": 3302,
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "name": "FillBanana",
+      "parent": 2542,
+      "position": [
+        0,
+        0.25,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "kind": "empty",
+      "visible": false
+    },
+    {
+      "id": 3303,
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "name": "BananaMid",
+      "parent": 3302,
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.038,
+        0.032,
+        0.038
+      ],
+      "kind": "capsule",
+      "color": "#f2cf3a",
+      "detail": {
+        "segments": 14,
+        "rings": 5
+      }
+    },
+    {
+      "id": 3304,
+      "rotation": [
+        0,
+        0,
+        -28
+      ],
+      "name": "BananaTop",
+      "parent": 3302,
+      "position": [
+        0.014,
+        0.05,
+        0
+      ],
+      "scale": [
+        0.034,
+        0.03,
+        0.034
+      ],
+      "kind": "capsule",
+      "color": "#f2cf3a",
+      "detail": {
+        "segments": 14,
+        "rings": 5
+      }
+    },
+    {
+      "id": 3305,
+      "rotation": [
+        0,
+        0,
+        28
+      ],
+      "name": "BananaLow",
+      "parent": 3302,
+      "position": [
+        0.014,
+        -0.05,
+        0
+      ],
+      "scale": [
+        0.034,
+        0.03,
+        0.034
+      ],
+      "kind": "capsule",
+      "color": "#f2cf3a",
+      "detail": {
+        "segments": 14,
+        "rings": 5
+      }
+    },
+    {
+      "id": 3306,
+      "rotation": [
+        0,
+        0,
+        -45
+      ],
+      "name": "BananaStem",
+      "parent": 3302,
+      "position": [
+        0.036,
+        0.086,
+        0
+      ],
+      "scale": [
+        0.011,
+        0.02,
+        0.011
+      ],
+      "kind": "cylinder",
+      "color": "#5b3f1f",
+      "detail": {
+        "segments": 8
+      }
+    },
+    {
+      "id": 3307,
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "name": "BananaTip",
+      "parent": 3302,
+      "position": [
+        0.033,
+        -0.08,
+        0
+      ],
+      "scale": [
+        0.012,
+        0.012,
+        0.012
+      ],
+      "kind": "sphere",
+      "color": "#5b3f1f",
+      "detail": {
+        "segments": 8,
+        "rings": 6
+      }
+    },
+    {
+      "id": 3308,
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "name": "FillString",
+      "parent": 2542,
+      "position": [
+        0.05,
+        0.24,
+        0
+      ],
+      "scale": [
+        0.003,
+        0.1,
+        0.003
+      ],
+      "kind": "cylinder",
+      "color": "#f4efe4",
+      "detail": {
+        "segments": 6
+      },
+      "visible": false
+    },
+    {
+      "id": 3309,
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "name": "FillTag",
+      "parent": 2542,
+      "position": [
+        0.1,
+        0.23,
+        0
+      ],
+      "scale": [
+        0.004,
+        0.034,
+        0.03
+      ],
+      "kind": "cube",
+      "color": "#2f7d4f",
+      "visible": false
     }
   ]
 }

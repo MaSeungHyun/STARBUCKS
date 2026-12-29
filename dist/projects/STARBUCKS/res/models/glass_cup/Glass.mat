@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "type": "material",
+  "baseColor": "#f7fdff",
+  "baseColorTexture": null,
+  "metallic": 0.276,
+  "metallicTexture": null,
+  "roughness": 0.942,
+  "roughnessTexture": null,
+  "normalTexture": null,
+  "normalScale": 1,
+  "occlusionTexture": null,
+  "occlusionStrength": 1,
+  "emissive": "#000000",
+  "emissiveIntensity": 1,
+  "emissiveTexture": null,
+  "tiling": [
+    1,
+    1
+  ],
+  "offset": [
+    0,
+    0
+  ],
+  "alphaMode": "blend",
+  "opacity": 0.22,
+  "alphaCutoff": 0.5,
+  "doubleSided": true
+}

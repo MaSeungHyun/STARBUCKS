@@ -678,7 +678,7 @@ int qtyOptions(const Drink& d, const Qty& q, std::string* out, int& answer) {
 // 투명 컵(MakeGlass)은 음료보다 조금 가늘다: 투명한 것이 안의 것을 가리는 엔진에서도 음료의 색이 그대로 보인다.
 enum { LIQ_WATER, LIQ_MILK, LIQ_COFFEE, LIQ_TEA, LIQ_CHOCO, LIQ_CARAMEL, LIQ_GREEN, LIQ_PINK, LIQ_YELLOW, LIQ_PURPLE, LIQ_FOAM, NLIQ };
 enum { DOT_CHOCO, DOT_CARAMEL, DOT_PINK, DOT_GREEN, NDOTC };
-enum { FORM_LIQUID, FORM_ICE, FORM_WHIP, FORM_DOTS, FORM_ACT, FORM_GONE };  // FORM_GONE: 갈려서 음료에 섞였다 (양만 남는다)
+enum { FORM_LIQUID, FORM_ICE, FORM_WHIP, FORM_DOTS, FORM_ACT, FORM_GONE, FORM_BANANA };  // FORM_GONE: 갈려서 음료에 섞였다 (양만 남는다)
 const int NFOAM = 3, NICE = 6, NDOT = 4, MAXFILL = 10;
 const float FILL_BOTTOM = 0.008f, FILL_HEIGHT = 0.2f, FILL_WIDTH = 0.16f;  // 컵 안에서 음료가 차는 자리 (MakeCup 기준, m)
 const float FILL_TIME = 0.55f, DROP_TIME = 0.4f, DROP_FROM = 0.3f;         // 차오르며 섞이는 시간, 떨어지는 시간과 높이
@@ -708,7 +708,10 @@ const float ACT_TIME[] = {0, 1.4f, 1.2f, BLEND_TIME, 1.6f, 1.1f, 1.8f, 1.6f, 0.6
 const int NPUFF = 5;
 int actKind = ACT_NONE;
 float actT = 0, swirl = 0;  // 지금 동작과 흐른 시간, 얼음이 저어져 돌아간 각도
-Entity puffE[NPUFF], stickE, bagE;  // 김 · 기포, 머들러(티백의 줄로도 쓴다), 티백
+Entity puffE[NPUFF], stickE, bagE;  // 김 · 기포, 머들러(스팀 노즐로도 쓴다), 티백
+Entity bananaE, stringE, tagE;      // 통바나나, 티백의 줄과 컵 밖에 걸린 꼬리표
+bool bananaUsed = false, teabag = false, hot = false;  // 바나나가 담겼다, 티백이 담겼다, 뜨거운 음료라 김이 오른다
+float teabagAge = 0;
 
 int actOf(const std::string& b) {
   if ((has(b, "블렌딩") || has(b, "버튼")) && !has(b, "붓기")) return ACT_BLEND;
@@ -781,7 +784,10 @@ void fillKind(const std::string& b, int& form, int& color, float& weight) {
       weight = has(b, "티백") ? 0.4f : 3.0f;
       break;
     default:  // 폼 · 토핑
-      if (has(b, "휘핑")) {
+      if (has(b, "바나나")) {
+        form = FORM_BANANA;
+        weight = 0;
+      } else if (has(b, "휘핑")) {
         form = FORM_WHIP;
         weight = 0;
       } else if (has(b, "폼") || has(b, "크림")) {
@@ -799,7 +805,8 @@ void fillKind(const std::string& b, int& form, int& color, float& weight) {
 void fillReset() {
   nfill = foamUsed = 0;
   actKind = ACT_NONE;
-  actT = swirl = 0;
+  actT = swirl = teabagAge = 0;
+  bananaUsed = teabag = hot = false;
   iceUsed = whipUsed = false;
   for (int c = 0; c < NDOTC; c++) dotUsed[c] = false;
   float total = 0;
@@ -826,11 +833,23 @@ void fillAdd(const std::string& base) {
     actKind = f.form == FORM_ACT ? actOf(base) : ACT_STEAM;  // 동작인데 담기는 것은 "… 붓고 스팀"이다
     actT = 0;
   }
+  // 스팀한 것을 담으면 김이 피어오르고, 그 뒤로도 뜨거운 음료에서는 김이 가늘게 오른다
+  if (f.form == FORM_LIQUID && has(base, "스팀") && !has(base, "스팀한")) {
+    actKind = ACT_STEAM;
+    actT = 0;
+  }
+  if (actKind == ACT_STEAM || has(base, "스팀") || has(base, "온수")) hot = true;
+  if (f.form == FORM_ICE) hot = false;  // 얼음을 넣으면 식는다
+  // 티백은 음료에 담기고 줄과 꼬리표가 컵 밖으로 걸린다. 침출은 그 티백을 담갔다 올리는 것이다
+  if (has(base, "티백") || (f.form == FORM_ACT && actKind == ACT_STEEP)) {
+    if (!teabag) teabagAge = 0;
+    teabag = true;
+  }
   if (f.form == FORM_ACT) {
     // 블렌딩은 갈아서 섞는 것이다: 담겨 있던 얼음과, 위에 얹힌 토핑 · 휘핑까지 가운데를 돌며 작아져 사라진다
     if (actKind == ACT_BLEND) {
       for (int i = 0; i < nfill; i++)
-        if ((fills[i].form == FORM_ICE || fills[i].form == FORM_DOTS || fills[i].form == FORM_WHIP) && fills[i].blend < 0) fills[i].blend = 0;
+        if ((fills[i].form == FORM_ICE || fills[i].form == FORM_DOTS || fills[i].form == FORM_WHIP || fills[i].form == FORM_BANANA) && fills[i].blend < 0) fills[i].blend = 0;
     }
     return;
   }
@@ -843,6 +862,9 @@ void fillAdd(const std::string& base) {
   } else if (f.form == FORM_WHIP) {
     if (whipUsed) return;
     whipUsed = true;
+  } else if (f.form == FORM_BANANA) {
+    if (bananaUsed) return;
+    bananaUsed = true;
   } else if (f.form == FORM_DOTS) {
     if (dotUsed[f.color]) return;
     dotUsed[f.color] = true;
@@ -870,6 +892,7 @@ void fillUpdate(float dt, bool show) {
         // 다 갈렸다. 다음에 올리는 토핑이 다시 보이도록 자리를 비운다
         if (f.form == FORM_ICE) iceUsed = false;
         else if (f.form == FORM_WHIP) whipUsed = false;
+        else if (f.form == FORM_BANANA) bananaUsed = false;
         else dotUsed[f.color] = false;
         f.form = FORM_GONE;
         f.blend = -1;
@@ -927,9 +950,14 @@ void fillUpdate(float dt, bool show) {
   for (int c = 0; c < NDOTC; c++)
     for (int k = 0; k < NDOT; k++) dotE[c][k].setVisible(show && dotUsed[c]);
   const bool steam = show && actKind == ACT_STEAM, fizz = show && actKind == ACT_FIZZ;
-  for (int j = 0; j < NPUFF; j++) puffE[j].setVisible(steam || fizz);
-  stickE.setVisible(show && (actKind == ACT_STIR || actKind == ACT_STEEP));
-  bagE.setVisible(show && actKind == ACT_STEEP);
+  const bool wisp = show && hot && !steam && !fizz;  // 뜨거운 음료에서 가늘게 오르는 김
+  for (int j = 0; j < NPUFF; j++) puffE[j].setVisible(steam || fizz || (wisp && j < 3));
+  stickE.setVisible(show && (actKind == ACT_STIR || actKind == ACT_STEAM));
+  bagE.setVisible(show && teabag);
+  stringE.setVisible(show && teabag);
+  tagE.setVisible(show && teabag);
+  bananaE.setVisible(show && bananaUsed);
+  if (show && teabag) teabagAge += dt;
   if (!show) return;
 
   // 얼음은 수면 가까이에 떠 있다 (음료가 없으면 바닥에)
@@ -961,7 +989,15 @@ void fillUpdate(float dt, bool show) {
   }
   for (int i = 0; i < nfill; i++) {
     const Fill& f = fills[i];
-    if (f.form == FORM_WHIP) {
+    if (f.form == FORM_BANANA) {
+      // 통바나나: 위에서 떨어져 컵에 비스듬히 꽂힌다 (아래쪽은 음료에 잠긴다). 갈리면 돌면서 작아져 사라진다
+      const float b = f.blend < 0 ? 0 : clampf(f.blend / BLEND_TIME, 0, 1), keep = 1 - b * b, e = easeOut(f.age / DROP_TIME);
+      const float bounce = f.age < DROP_TIME ? 0 : 0.012f * expf(-(f.age - DROP_TIME) * 7) * fabsf(sinf((f.age - DROP_TIME) * 16));
+      bananaE.setVisible(keep > 0.03f);
+      bananaE.setPosition({-0.012f * keep, top + 0.045f - 0.05f * b + bounce + (1 - e) * DROP_FROM, 0});
+      bananaE.setRotation({(1 - e) * 120, b * b * BLEND_TURNS * 360, 24 + (1 - e) * 60});
+      bananaE.setScale({keep, keep, keep});
+    } else if (f.form == FORM_WHIP) {
       const float b = f.blend < 0 ? 0 : clampf(f.blend / BLEND_TIME, 0, 1), keep = 1 - b * b;
       const float e = easeOut(f.age / DROP_TIME), k = (0.4f + 0.6f * e) * keep;
       whipE.setVisible(keep > 0.03f);
@@ -981,13 +1017,20 @@ void fillUpdate(float dt, bool show) {
   }
 
   // 동작의 소품
-  for (int j = 0; j < NPUFF && (steam || fizz); j++) {
+  for (int j = 0; j < NPUFF && (steam || fizz || wisp); j++) {
+    if (wisp && j >= 3) break;
     // 저마다 엇갈려 떠오르기를 되풀이한다 (u: 한 번 떠오르는 동안 0 → 1)
-    const float u = fmodf(ph * (steam ? 2.0f : 4.0f) + float(j) / NPUFF, 1.0f), a = float(j) * 2.4f;
-    if (steam) {
-      // 김: 수면에서 퍼지며 올라가다 옅어진다
-      const float r = 0.025f + 0.03f * u, size = (0.025f + 0.045f * u) * env * (1 - u * u);
-      puffE[j].setPosition({r * cosf(a), top + 0.03f + 0.2f * u, r * sinf(a)});
+    const float u = wisp ? fmodf(clock_ * 0.3f + float(j) / 3, 1.0f) : fmodf(ph * (steam ? 3.0f : 4.0f) + float(j) / NPUFF, 1.0f);
+    const float a = float(j) * 2.4f;
+    if (wisp) {
+      // 가는 김: 천천히 흔들리며 올라가다 옅어진다
+      const float size = (0.018f + 0.03f * u) * (1 - u) * clampf(u * 6, 0, 1);
+      puffE[j].setPosition({0.02f * cosf(a) + 0.012f * sinf(clock_ * 1.7f + a), top + 0.03f + 0.17f * u, 0.02f * sinf(a)});
+      puffE[j].setScale({size, size * 1.5f, size});
+    } else if (steam) {
+      // 스팀: 노즐 둘레에서 굵은 김이 세차게 피어오른다
+      const float r = 0.02f + 0.045f * u, size = (0.035f + 0.07f * u) * env * (1 - u * u);
+      puffE[j].setPosition({r * cosf(a), top + 0.02f + 0.26f * u, r * sinf(a)});
       puffE[j].setScale({size, size, size});
     } else {
       // 기포: 수면에서 톡톡 튀어 올랐다가 꺼진다
@@ -1004,14 +1047,24 @@ void fillUpdate(float dt, bool show) {
     stickE.setPosition({0.022f * cosf(a), FILL_BOTTOM + 0.165f + away, 0.022f * sinf(a)});
     stickE.setRotation({tilt * sinf(a), 0, -tilt * cosf(a)});
     stickE.setScale({0.012f, 0.3f, 0.012f});
-  } else if (actKind == ACT_STEEP) {
-    // 티백: 세 번 잠겼다 올라온다. 줄은 티백 위로 곧게 선다
-    const float y = top + 0.012f + 0.045f * cosf(ph * 3 * 2 * PI) + away;
-    bagE.setPosition({0.03f, y, 0});
-    bagE.setRotation({0, 20, 6 * sinf(clock_ * 5)});
-    stickE.setPosition({0.03f, y + 0.023f + 0.11f, 0});
-    stickE.setRotation({0, 0, 0});
-    stickE.setScale({0.004f, 0.22f, 0.004f});
+  } else if (actKind == ACT_STEAM) {
+    // 스팀 노즐: 비스듬히 음료에 꽂혀 잘게 떤다
+    stickE.setPosition({0.045f + 0.002f * sinf(clock_ * 80), top + 0.1f + away, 0});
+    stickE.setRotation({0, 0, -20});
+    stickE.setScale({0.016f, 0.3f, 0.016f});
+  }
+  if (teabag) {
+    // 티백: 떨어져 음료에 반쯤 잠긴다. 침출하는 동안에는 세 번 잠겼다 올라온다. 줄은 컵 테두리를 넘어 밖의 꼬리표로 이어진다
+    const float e = easeOut(teabagAge / DROP_TIME), dip = actKind == ACT_STEEP ? 0.03f + 0.045f * cosf(ph * 3 * 2 * PI) * (1 - in) : 0;
+    const float bx = 0.025f, by = top + 0.006f + dip + (1 - e) * DROP_FROM, rimX = 0.09f, rimY = 0.262f;
+    bagE.setPosition({bx, by, 0});
+    bagE.setRotation({0, 20, 5 * sinf(clock_ * 2.5f)});
+    const float dx = rimX - bx, dy = rimY - (by + 0.02f), len = hypotf(dx, dy);
+    stringE.setPosition({bx + dx / 2, by + 0.02f + dy / 2, 0});
+    stringE.setRotation({0, 0, -atan2f(dx, dy) * 180 / PI});
+    stringE.setScale({0.003f, len, 0.003f});
+    tagE.setPosition({rimX + 0.012f, rimY - 0.03f + 0.003f * sinf(clock_ * 2.5f), 0});
+    tagE.setRotation({0, 0, -6 + 4 * sinf(clock_ * 2.5f)});
   }
 }
 
@@ -2649,6 +2702,9 @@ void start() {
   glassE = scene::find("MakeGlass");
   whipE = scene::find("FillWhip");
   stickE = scene::find("FillStick");
+  bananaE = scene::find("FillBanana");
+  stringE = scene::find("FillString");
+  tagE = scene::find("FillTag");
   bagE = scene::find("FillBag");
   for (int j = 0; j < NPUFF; j++) {
     char part[24];
