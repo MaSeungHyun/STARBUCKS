@@ -8,6 +8,7 @@ import { fileURLToPath } from "node:url";
 /** 배포한 주소. 카카오톡 같은 메신저는 썸네일(og:image)을 온전한 주소로 적어야 읽는다. */
 const SITE = "https://starbucks-dist.vercel.app";
 const TITLE = "비바 바리스타";
+const APP_NAME = "바리스타 시험";
 const DESCRIPTION = "손님의 주문으로 음료를 만들어요";
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -22,11 +23,11 @@ const HEAD = `${START}    <link rel="icon" type="image/png" href="/icon-192.png"
     <meta name="theme-color" content="#ffffff" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-title" content="STARBUCKS" />
+    <meta name="apple-mobile-web-app-title" content="${APP_NAME}" />
     <link rel="apple-touch-icon" href="/icon-192.png" />
     <meta name="description" content="${DESCRIPTION}" />
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="STARBUCKS" />
+    <meta property="og:site_name" content="${APP_NAME}" />
     <meta property="og:title" content="${TITLE}" />
     <meta property="og:description" content="${DESCRIPTION}" />
     <meta property="og:url" content="${SITE}/" />

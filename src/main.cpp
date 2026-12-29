@@ -185,6 +185,12 @@ bool portrait = false;  // 폰을 세워 든 것처럼 좁고 긴 화면
 float panelTop = 700;   // 아래 패널의 윗변 (알림을 그 위에 띄운다)
 int menuPage = 0;
 bool clicked = false;
+// 문제가 바뀐 직후에는 보기를 누를 수 없다: 앞 화면이 사라지는 순간에 누른 것이 새 문제의 답이 되지 않게 한다
+const float ANSWER_HOLD = 0.35f;
+float answerHold = 0;
+// 누르고 뗀 자리는 포인터가 다시 움직일 때까지 '올려 둔 것'으로 치지 않는다 (그 자리에 온 새 보기가 칠해지지 않게)
+bool pointerStale = false;
+float staleX = 0, staleY = 0;
 
 const char* KEYS[] = {"Digit1", "Digit2", "Digit3", "Digit4", "Digit5", "Digit6", "Digit7", "Digit8", "Digit9", "Digit0",
                       "KeyO",   "KeyX",   "Space",  "Enter", "ArrowLeft", "ArrowRight"};
@@ -474,6 +480,9 @@ bool walk(Cust& c, float tx, float tz, float dt) {
 // 재료 이름을 보고 분류한다. 위에서부터 먼저 맞는 것이 이긴다 ("우유 폼"은 우유가 아니라 폼).
 bool has(const std::string& s, const char* k) { return s.find(k) != std::string::npos; }
 int groupOf(const std::string& b) {
+  // "일반우유 스팀", "블랙 베이스 붓고 스팀"처럼 스팀으로 끝나는 단계는 재료가 아니라 동작이다
+  const std::string steam = "스팀";
+  if (b.size() >= steam.size() && b.compare(b.size() - steam.size(), steam.size(), steam) == 0) return ING_ACT;
   if (has(b, "샷") || has(b, "콜드브루") || has(b, "프라푸치노 로스트") || has(b, "오늘의 커피") || has(b, "아이스 커피")) return ING_SHOT;
   if (has(b, "스팀한") || has(b, "쉐이킹") || has(b, "블렌딩") || has(b, "블렌더") || has(b, "붓기") || has(b, "탄산주입") || has(b, "침출") || has(b, "머들러"))
     return ING_ACT;
@@ -749,6 +758,7 @@ void setupQuestion() {
   w.next = 0;
   w.pick = -1;
   w.subIdx = 0;
+  answerHold = ANSWER_HOLD;
   int perm[MAXOPT];
   for (int i = 0; i < MAXOPT; i++) perm[i] = i;
   // 마킹 때부터 나눠 둔다: 주문서가 수량 단계가 있는지를 처음부터 안다
@@ -792,6 +802,7 @@ void setupQuestion() {
       const std::string decoy = DECOYS[order[i]], key = nospace(decoy);
       const int g = groupOf(decoy);
       if (count[g] >= GROUP_ITEMS) continue;
+      if (decoy == "스팀" && !d.iced) continue;  // 따뜻한 음료는 우유를 데우는 것이 당연해서, 가짜로 내면 헷갈린다
       bool clash = false;
       for (int k = 0; k < ns; k++) {
         const std::string real = nospace(w.step[k].base);
@@ -1177,11 +1188,13 @@ void play(float dt) {
     for (int i = 0; i < 6; i++)
       if (w.subFlash[i] > 0) w.subFlash[i] -= dt;
     if (w.fb > 0) {
-      w.fb -= dt;
+      // 정답은 잠깐 보여 주고 넘어가고, 오답은 설명을 다 읽고 누를 때까지 기다린다
+      if (w.fbOk) w.fb -= dt;
       w.fbAge += dt;
-      if (w.fbAge > 0.3f && (clicked || keyHit[K_SPACE] || keyHit[K_ENTER])) w.fb = 0;
+      if (w.fbAge > (w.fbOk ? 0.3f : 0.6f) && (clicked || keyHit[K_SPACE] || keyHit[K_ENTER])) w.fb = 0;
       if (w.fb <= 0) {
         w.fb = 0;
+        clicked = false;  // 넘기려고 누른 것이 새 문제의 보기까지 누르지 않게 한다
         advance();
       }
     } else {
@@ -1641,7 +1654,7 @@ void drawQuestion(float x, float y, float w, float h) {
     const int n = paragraph(wk.fbText, x + pad, y + 152, w - pad * 2, lineH, 700, fs, "#ffffff", ui::Align::Left, portrait ? 6 : 3);
     if (wk.stage == ST_NOTE && !wk.noteTruth)
       text("(문제의 설명은 틀린 설명이었어요)", x + pad, y + 152 + lineH * float(n) + 4, 600, portrait ? 15 : 19, "rgba(255,255,255,.75)");
-    if (wk.fb > 1.2f)
+    if (!wk.fbOk || wk.fb > 1.2f)
       text(portrait ? "누르면 넘어가요" : "클릭 · Space로 넘기기", x + w - pad, y + h - 34, 600, portrait ? 15 : 17, "rgba(255,255,255,.7)", ui::Align::Right);
     return;
   }
@@ -2102,6 +2115,16 @@ void update(float dt) {
   mx = p.x / S;
   my = p.y / S;
   clicked = p.pressed;
+  if (p.released) {
+    pointerStale = true;
+    staleX = p.x;
+    staleY = p.y;
+  }
+  if (pointerStale && !p.down && !p.pressed) {
+    if (fabsf(p.x - staleX) > 3 || fabsf(p.y - staleY) > 3) pointerStale = false;
+    else mx = my = -100000;  // 어느 버튼 위에도 없다
+  }
+  if (answerHold > 0) answerHold -= dt;
   for (int i = 0; i < NKEY; i++) {
     const bool down = key(KEYS[i]);
     keyHit[i] = down && !keyWas[i];
@@ -2117,7 +2140,10 @@ void update(float dt) {
   if (state == PLAY) {
     for (int i = 0; i < NCUST; i++)
       if (cust[i].active && cust[i].st == 1) drawBubble(cust[i], work.on && work.cust == i);
+    const bool wasClicked = clicked, held = answerHold > 0;
+    if (held) clicked = false;  // 보기만 막는다. 위쪽 버튼(마감하기 …)은 그대로 눌린다
     drawPanel();
+    if (held) clicked = wasClicked;
     drawHud();
   }
   if (state == PLAY || state == OVER) drawPopups(dt);

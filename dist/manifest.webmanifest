@@ -1,6 +1,6 @@
 {
-  "name": "STARBUCKS",
-  "short_name": "STARBUCKS",
+  "name": "바리스타 시험",
+  "short_name": "바리스타 시험",
   "description": "스타벅스 음료 레시피를 익히는 바리스타 연습 게임",
   "lang": "ko",
   "start_url": "/",
