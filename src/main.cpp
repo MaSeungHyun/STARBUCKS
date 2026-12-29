@@ -708,6 +708,7 @@ const float ACT_TIME[] = {0, 1.4f, 1.2f, BLEND_TIME, 1.6f, 1.1f, 1.8f, 1.6f, 0.6
 const int NPUFF = 5;
 int actKind = ACT_NONE;
 float actT = 0, swirl = 0;  // 지금 동작과 흐른 시간, 얼음이 저어져 돌아간 각도
+float steamWait = 0;        // 스팀은 다 부은 뒤에 한다: 붓기가 끝나기를 기다리는 남은 시간 (0이면 기다리지 않는다)
 Entity puffE[NPUFF], stickE, bagE;  // 김 · 기포, 머들러(스팀 노즐로도 쓴다), 티백
 Entity bananaE, stringE, tagE;      // 통바나나, 티백의 줄과 컵 밖에 걸린 꼬리표
 bool bananaUsed = false, teabag = false, hot = false;  // 바나나가 담겼다, 티백이 담겼다, 뜨거운 음료라 김이 오른다
@@ -805,7 +806,7 @@ void fillKind(const std::string& b, int& form, int& color, float& weight) {
 void fillReset() {
   nfill = foamUsed = 0;
   actKind = ACT_NONE;
-  actT = swirl = teabagAge = 0;
+  actT = swirl = teabagAge = steamWait = 0;
   bananaUsed = teabag = hot = false;
   iceUsed = whipUsed = false;
   for (int c = 0; c < NDOTC; c++) dotUsed[c] = false;
@@ -830,15 +831,17 @@ void fillAdd(const std::string& base) {
   f.slot = 0;
   f.blend = -1;
   if (groupOf(base) == ING_ACT) {
-    actKind = f.form == FORM_ACT ? actOf(base) : ACT_STEAM;  // 동작인데 담기는 것은 "… 붓고 스팀"이다
+    actKind = f.form == FORM_ACT ? actOf(base) : ACT_NONE;  // 동작인데 담기는 것은 "… 붓고 스팀"이다 (아래에서 스팀을 건다)
     actT = 0;
   }
   // 스팀한 것을 담으면 김이 피어오르고, 그 뒤로도 뜨거운 음료에서는 김이 가늘게 오른다
+  steamWait = 0;
+  // 스팀하는 것은 먼저 붓고, 다 차오른 뒤에 노즐을 꽂아 스팀한다
   if (f.form == FORM_LIQUID && has(base, "스팀") && !has(base, "스팀한")) {
-    actKind = ACT_STEAM;
-    actT = 0;
+    actKind = ACT_NONE;
+    steamWait = FILL_TIME + 0.15f;
   }
-  if (actKind == ACT_STEAM || has(base, "스팀") || has(base, "온수")) hot = true;
+  if (has(base, "스팀") || has(base, "온수")) hot = steamWait <= 0;  // 스팀할 것은 스팀을 시작할 때부터 김이 오른다
   if (f.form == FORM_ICE) hot = false;  // 얼음을 넣으면 식는다
   // 티백은 음료에 담기고 줄과 꼬리표가 컵 밖으로 걸린다. 침출은 그 티백을 담갔다 올리는 것이다
   if (has(base, "티백") || (f.form == FORM_ACT && actKind == ACT_STEEP)) {
@@ -1827,6 +1830,14 @@ void update3D(float dt) {
   if (cupOn) {
     const float wantScale = flyT < 0 && work.stage == ST_BUILD ? CUP_BUILD_SCALE : CUP_SCALE;
     cupScale += (wantScale - cupScale) * clampf(dt * 6, 0, 1);
+    if (steamWait > 0) {
+      steamWait -= dt;
+      if (steamWait <= 0) {
+        actKind = ACT_STEAM;
+        actT = 0;
+        hot = true;
+      }
+    }
     if (actKind) {
       actT += dt;
       if (actT >= ACT_TIME[actKind]) actKind = ACT_NONE;
