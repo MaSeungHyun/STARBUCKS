@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "type": "material",
+  "baseColor": "#ffc27a",
+  "metallic": 0,
+  "roughness": 1,
+  "emissive": "#ffb060",
+  "emissiveIntensity": 1.2,
+  "alphaMode": "blend",
+  "opacity": 0.16,
+  "doubleSided": true
+}

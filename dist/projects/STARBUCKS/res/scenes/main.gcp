@@ -16,10 +16,10 @@
     "showSky": true,
     "shadowQuality": "low"
   },
-  "defaultCamera": 859,
+  "defaultCamera": 3187,
   "entities": [
     {
-      "id": 432,
+      "id": 2379,
       "name": "Shop",
       "parent": null,
       "position": [
@@ -41,7 +41,7 @@
       "asset": "models/starbucks_coffee_shop.glb"
     },
     {
-      "id": 539,
+      "id": 2486,
       "name": "Usagi",
       "parent": null,
       "position": [
@@ -76,7 +76,7 @@
       ]
     },
     {
-      "id": 582,
+      "id": 2529,
       "name": "CamRig",
       "parent": null,
       "position": [
@@ -98,9 +98,9 @@
       "color": "#cccccc"
     },
     {
-      "id": 583,
+      "id": 2530,
       "name": "MainCamera",
-      "parent": 582,
+      "parent": 2529,
       "position": [
         0,
         3.5,
@@ -126,7 +126,7 @@
       "aspect": 0
     },
     {
-      "id": 584,
+      "id": 2531,
       "name": "Sun",
       "parent": null,
       "position": [
@@ -153,7 +153,7 @@
       "shadow": true
     },
     {
-      "id": 585,
+      "id": 2532,
       "name": "SkyLight",
       "parent": null,
       "position": [
@@ -177,7 +177,7 @@
       "groundColor": "#8a7460"
     },
     {
-      "id": 586,
+      "id": 2533,
       "name": "ShopLight1",
       "parent": null,
       "position": [
@@ -195,20 +195,20 @@
         1,
         1
       ],
+      "visible": false,
       "kind": "pointLight",
       "color": "#ffe2b8",
       "intensity": 9,
       "range": 9,
-      "shadow": false,
-      "visible": false
+      "shadow": false
     },
     {
-      "id": 587,
+      "id": 2534,
       "name": "ShopLight2",
       "parent": null,
       "position": [
-        -0.6,
-        3.1,
+        -0.6000000238418579,
+        3.0999999046325684,
         -6
       ],
       "rotation": [
@@ -228,7 +228,7 @@
       "shadow": false
     },
     {
-      "id": 588,
+      "id": 2535,
       "name": "ShopLight3",
       "parent": null,
       "position": [
@@ -246,21 +246,21 @@
         1,
         1
       ],
+      "visible": false,
       "kind": "pointLight",
       "color": "#ffe2b8",
       "intensity": 0,
       "range": 9,
-      "shadow": false,
-      "visible": false
+      "shadow": false
     },
     {
-      "id": 589,
+      "id": 2536,
       "name": "ShopLight4",
       "parent": null,
       "position": [
-        -0.4,
-        3.1,
-        4.2
+        -0.4000000059604645,
+        3.0999999046325684,
+        4.199999809265137
       ],
       "rotation": [
         0,
@@ -279,7 +279,7 @@
       "shadow": false
     },
     {
-      "id": 590,
+      "id": 2537,
       "name": "ShopLight5",
       "parent": null,
       "position": [
@@ -297,15 +297,15 @@
         1,
         1
       ],
+      "visible": false,
       "kind": "pointLight",
       "color": "#ffe2b8",
       "intensity": 9,
       "range": 9,
-      "shadow": false,
-      "visible": false
+      "shadow": false
     },
     {
-      "id": 591,
+      "id": 2538,
       "name": "ShopLight6",
       "parent": null,
       "position": [
@@ -323,15 +323,15 @@
         1,
         1
       ],
+      "visible": false,
       "kind": "pointLight",
       "color": "#ffe2b8",
       "intensity": 9,
       "range": 9,
-      "shadow": false,
-      "visible": false
+      "shadow": false
     },
     {
-      "id": 592,
+      "id": 2539,
       "name": "Stool",
       "parent": null,
       "position": [
@@ -353,7 +353,7 @@
       "color": "#8a5a3c"
     },
     {
-      "id": 593,
+      "id": 2540,
       "name": "CounterLight",
       "parent": null,
       "position": [
@@ -378,7 +378,7 @@
       "shadow": false
     },
     {
-      "id": 594,
+      "id": 2541,
       "name": "BarLight",
       "parent": null,
       "position": [
@@ -396,15 +396,15 @@
         1,
         1
       ],
+      "visible": false,
       "kind": "pointLight",
       "color": "#ffe2b8",
       "intensity": 0,
       "range": 7,
-      "shadow": false,
-      "visible": false
+      "shadow": false
     },
     {
-      "id": 595,
+      "id": 2542,
       "name": "MakeCup",
       "parent": null,
       "position": [
@@ -426,9 +426,9 @@
       "color": "#cccccc"
     },
     {
-      "id": 596,
+      "id": 2543,
       "name": "MakeCupBody",
-      "parent": 595,
+      "parent": 2542,
       "position": [
         0,
         0.11999999731779099,
@@ -449,9 +449,9 @@
       "material": "materials/cup_body.mat"
     },
     {
-      "id": 597,
+      "id": 2544,
       "name": "MakeCupBand",
-      "parent": 595,
+      "parent": 2542,
       "position": [
         0,
         0.11999999731779099,
@@ -472,9 +472,9 @@
       "material": "materials/cup_band.mat"
     },
     {
-      "id": 598,
+      "id": 2545,
       "name": "MakeCupLid",
-      "parent": 595,
+      "parent": 2542,
       "position": [
         0,
         0.2549999952316284,
@@ -495,7 +495,7 @@
       "material": "materials/cup_lid.mat"
     },
     {
-      "id": 599,
+      "id": 2546,
       "name": "Music",
       "parent": null,
       "position": [
@@ -530,7 +530,7 @@
       ]
     },
     {
-      "id": 600,
+      "id": 2547,
       "name": "SfxArrive",
       "parent": null,
       "position": [
@@ -565,7 +565,7 @@
       ]
     },
     {
-      "id": 601,
+      "id": 2548,
       "name": "SfxWrong",
       "parent": null,
       "position": [
@@ -600,7 +600,7 @@
       ]
     },
     {
-      "id": 602,
+      "id": 2549,
       "name": "SfxLeave",
       "parent": null,
       "position": [
@@ -635,7 +635,7 @@
       ]
     },
     {
-      "id": 603,
+      "id": 2550,
       "name": "SfxOver",
       "parent": null,
       "position": [
@@ -670,7 +670,7 @@
       ]
     },
     {
-      "id": 604,
+      "id": 2551,
       "name": "Cust1",
       "parent": null,
       "position": [
@@ -705,7 +705,7 @@
       ]
     },
     {
-      "id": 647,
+      "id": 2594,
       "name": "Cust1Cup",
       "parent": null,
       "position": [
@@ -723,13 +723,14 @@
         0.699999988079071,
         0.699999988079071
       ],
+      "visible": false,
       "kind": "empty",
       "color": "#cccccc"
     },
     {
-      "id": 648,
+      "id": 2595,
       "name": "Cust1CupBody",
-      "parent": 647,
+      "parent": 2594,
       "position": [
         0,
         0.11999999731779099,
@@ -750,9 +751,9 @@
       "material": "materials/cup_body.mat"
     },
     {
-      "id": 649,
+      "id": 2596,
       "name": "Cust1CupBand",
-      "parent": 647,
+      "parent": 2594,
       "position": [
         0,
         0.11999999731779099,
@@ -773,9 +774,9 @@
       "material": "materials/cup_band.mat"
     },
     {
-      "id": 650,
+      "id": 2597,
       "name": "Cust1CupLid",
-      "parent": 647,
+      "parent": 2594,
       "position": [
         0,
         0.2549999952316284,
@@ -796,7 +797,7 @@
       "material": "materials/cup_lid.mat"
     },
     {
-      "id": 651,
+      "id": 2598,
       "name": "Cust2",
       "parent": null,
       "position": [
@@ -815,7 +816,7 @@
         0.6000000238418579
       ],
       "kind": "import",
-      "asset": "models/usagi_rigged.glb",
+      "asset": "models/kuri_rigged.glb",
       "components": [
         {
           "type": "animator",
@@ -831,7 +832,7 @@
       ]
     },
     {
-      "id": 694,
+      "id": 2640,
       "name": "Cust2Cup",
       "parent": null,
       "position": [
@@ -849,13 +850,14 @@
         0.699999988079071,
         0.699999988079071
       ],
+      "visible": false,
       "kind": "empty",
       "color": "#cccccc"
     },
     {
-      "id": 695,
+      "id": 2641,
       "name": "Cust2CupBody",
-      "parent": 694,
+      "parent": 2640,
       "position": [
         0,
         0.11999999731779099,
@@ -876,9 +878,9 @@
       "material": "materials/cup_body.mat"
     },
     {
-      "id": 696,
+      "id": 2642,
       "name": "Cust2CupBand",
-      "parent": 694,
+      "parent": 2640,
       "position": [
         0,
         0.11999999731779099,
@@ -899,9 +901,9 @@
       "material": "materials/cup_band.mat"
     },
     {
-      "id": 697,
+      "id": 2643,
       "name": "Cust2CupLid",
-      "parent": 694,
+      "parent": 2640,
       "position": [
         0,
         0.2549999952316284,
@@ -922,7 +924,7 @@
       "material": "materials/cup_lid.mat"
     },
     {
-      "id": 698,
+      "id": 2644,
       "name": "Cust3",
       "parent": null,
       "position": [
@@ -957,7 +959,7 @@
       ]
     },
     {
-      "id": 741,
+      "id": 2687,
       "name": "Cust3Cup",
       "parent": null,
       "position": [
@@ -975,13 +977,14 @@
         0.699999988079071,
         0.699999988079071
       ],
+      "visible": false,
       "kind": "empty",
       "color": "#cccccc"
     },
     {
-      "id": 742,
+      "id": 2688,
       "name": "Cust3CupBody",
-      "parent": 741,
+      "parent": 2687,
       "position": [
         0,
         0.11999999731779099,
@@ -1002,9 +1005,9 @@
       "material": "materials/cup_body.mat"
     },
     {
-      "id": 743,
+      "id": 2689,
       "name": "Cust3CupBand",
-      "parent": 741,
+      "parent": 2687,
       "position": [
         0,
         0.11999999731779099,
@@ -1025,9 +1028,9 @@
       "material": "materials/cup_band.mat"
     },
     {
-      "id": 744,
+      "id": 2690,
       "name": "Cust3CupLid",
-      "parent": 741,
+      "parent": 2687,
       "position": [
         0,
         0.2549999952316284,
@@ -1048,7 +1051,7 @@
       "material": "materials/cup_lid.mat"
     },
     {
-      "id": 745,
+      "id": 2691,
       "name": "Cust4",
       "parent": null,
       "position": [
@@ -1067,7 +1070,7 @@
         0.6000000238418579
       ],
       "kind": "import",
-      "asset": "models/usagi_rigged.glb",
+      "asset": "models/kuri_rigged.glb",
       "components": [
         {
           "type": "animator",
@@ -1083,7 +1086,7 @@
       ]
     },
     {
-      "id": 788,
+      "id": 2733,
       "name": "Cust4Cup",
       "parent": null,
       "position": [
@@ -1101,13 +1104,14 @@
         0.699999988079071,
         0.699999988079071
       ],
+      "visible": false,
       "kind": "empty",
       "color": "#cccccc"
     },
     {
-      "id": 789,
+      "id": 2734,
       "name": "Cust4CupBody",
-      "parent": 788,
+      "parent": 2733,
       "position": [
         0,
         0.11999999731779099,
@@ -1128,9 +1132,9 @@
       "material": "materials/cup_body.mat"
     },
     {
-      "id": 790,
+      "id": 2735,
       "name": "Cust4CupBand",
-      "parent": 788,
+      "parent": 2733,
       "position": [
         0,
         0.11999999731779099,
@@ -1151,9 +1155,9 @@
       "material": "materials/cup_band.mat"
     },
     {
-      "id": 791,
+      "id": 2736,
       "name": "Cust4CupLid",
-      "parent": 788,
+      "parent": 2733,
       "position": [
         0,
         0.2549999952316284,
@@ -1174,7 +1178,7 @@
       "material": "materials/cup_lid.mat"
     },
     {
-      "id": 792,
+      "id": 2737,
       "name": "Cust5",
       "parent": null,
       "position": [
@@ -1193,7 +1197,7 @@
         0.6000000238418579
       ],
       "kind": "import",
-      "asset": "models/usagi_rigged.glb",
+      "asset": "models/friend_rigged.glb",
       "components": [
         {
           "type": "animator",
@@ -1209,7 +1213,7 @@
       ]
     },
     {
-      "id": 835,
+      "id": 2774,
       "name": "Cust5Cup",
       "parent": null,
       "position": [
@@ -1227,13 +1231,14 @@
         0.699999988079071,
         0.699999988079071
       ],
+      "visible": false,
       "kind": "empty",
       "color": "#cccccc"
     },
     {
-      "id": 836,
+      "id": 2775,
       "name": "Cust5CupBody",
-      "parent": 835,
+      "parent": 2774,
       "position": [
         0,
         0.11999999731779099,
@@ -1254,9 +1259,9 @@
       "material": "materials/cup_body.mat"
     },
     {
-      "id": 837,
+      "id": 2776,
       "name": "Cust5CupBand",
-      "parent": 835,
+      "parent": 2774,
       "position": [
         0,
         0.11999999731779099,
@@ -1277,9 +1282,9 @@
       "material": "materials/cup_band.mat"
     },
     {
-      "id": 838,
+      "id": 2777,
       "name": "Cust5CupLid",
-      "parent": 835,
+      "parent": 2774,
       "position": [
         0,
         0.2549999952316284,
@@ -1300,7 +1305,896 @@
       "material": "materials/cup_lid.mat"
     },
     {
-      "id": 839,
+      "id": 2778,
+      "name": "Cust6",
+      "parent": null,
+      "position": [
+        0.800000011920929,
+        0.29100000858306885,
+        5.199999809265137
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.6000000238418579,
+        0.6000000238418579,
+        0.6000000238418579
+      ],
+      "kind": "import",
+      "asset": "models/friend_rigged.glb",
+      "components": [
+        {
+          "type": "animator",
+          "play": "Idle",
+          "autoplay": true,
+          "loop": true,
+          "speed": 1,
+          "blend": 0.15,
+          "clips": [],
+          "clipFiles": [],
+          "controller": null
+        }
+      ]
+    },
+    {
+      "id": 2815,
+      "name": "Cust6Cup",
+      "parent": null,
+      "position": [
+        0.9399999976158142,
+        0.550000011920929,
+        4.900000095367432
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.699999988079071,
+        0.699999988079071,
+        0.699999988079071
+      ],
+      "visible": false,
+      "kind": "empty",
+      "color": "#cccccc"
+    },
+    {
+      "id": 2816,
+      "name": "Cust6CupBody",
+      "parent": 2815,
+      "position": [
+        0,
+        0.11999999731779099,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.17000000178813934,
+        0.23999999463558197,
+        0.17000000178813934
+      ],
+      "kind": "cylinder",
+      "color": "#fffdf8",
+      "material": "materials/cup_body.mat"
+    },
+    {
+      "id": 2817,
+      "name": "Cust6CupBand",
+      "parent": 2815,
+      "position": [
+        0,
+        0.11999999731779099,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.18000000715255737,
+        0.10000000149011612,
+        0.18000000715255737
+      ],
+      "kind": "cylinder",
+      "color": "#e2703a",
+      "material": "materials/cup_band.mat"
+    },
+    {
+      "id": 2818,
+      "name": "Cust6CupLid",
+      "parent": 2815,
+      "position": [
+        0,
+        0.2549999952316284,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.1899999976158142,
+        0.029999999329447746,
+        0.1899999976158142
+      ],
+      "kind": "cylinder",
+      "color": "#5a3a28",
+      "material": "materials/cup_lid.mat"
+    },
+    {
+      "id": 2819,
+      "name": "Cust7",
+      "parent": null,
+      "position": [
+        0.800000011920929,
+        0,
+        7
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.6000000238418579,
+        0.6000000238418579,
+        0.6000000238418579
+      ],
+      "kind": "import",
+      "asset": "models/chiikawa_rigged.glb",
+      "components": [
+        {
+          "type": "animator",
+          "play": "Idle",
+          "autoplay": true,
+          "loop": true,
+          "speed": 1,
+          "blend": 0.15,
+          "clips": [],
+          "clipFiles": [],
+          "controller": null
+        }
+      ]
+    },
+    {
+      "id": 2853,
+      "name": "Cust7Cup",
+      "parent": null,
+      "position": [
+        0.9399999976158142,
+        0.550000011920929,
+        6.699999809265137
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.699999988079071,
+        0.699999988079071,
+        0.699999988079071
+      ],
+      "visible": false,
+      "kind": "empty",
+      "color": "#cccccc"
+    },
+    {
+      "id": 2854,
+      "name": "Cust7CupBody",
+      "parent": 2853,
+      "position": [
+        0,
+        0.11999999731779099,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.17000000178813934,
+        0.23999999463558197,
+        0.17000000178813934
+      ],
+      "kind": "cylinder",
+      "color": "#fffdf8",
+      "material": "materials/cup_body.mat"
+    },
+    {
+      "id": 2855,
+      "name": "Cust7CupBand",
+      "parent": 2853,
+      "position": [
+        0,
+        0.11999999731779099,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.18000000715255737,
+        0.10000000149011612,
+        0.18000000715255737
+      ],
+      "kind": "cylinder",
+      "color": "#e2703a",
+      "material": "materials/cup_band.mat"
+    },
+    {
+      "id": 2856,
+      "name": "Cust7CupLid",
+      "parent": 2853,
+      "position": [
+        0,
+        0.2549999952316284,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.1899999976158142,
+        0.029999999329447746,
+        0.1899999976158142
+      ],
+      "kind": "cylinder",
+      "color": "#5a3a28",
+      "material": "materials/cup_lid.mat"
+    },
+    {
+      "id": 2857,
+      "name": "Cust8",
+      "parent": null,
+      "position": [
+        0.800000011920929,
+        0,
+        8.800000190734863
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.6000000238418579,
+        0.6000000238418579,
+        0.6000000238418579
+      ],
+      "kind": "import",
+      "asset": "models/chiikawa_rigged.glb",
+      "components": [
+        {
+          "type": "animator",
+          "play": "Idle",
+          "autoplay": true,
+          "loop": true,
+          "speed": 1,
+          "blend": 0.15,
+          "clips": [],
+          "clipFiles": [],
+          "controller": null
+        }
+      ]
+    },
+    {
+      "id": 2891,
+      "name": "Cust8Cup",
+      "parent": null,
+      "position": [
+        0.9399999976158142,
+        0.550000011920929,
+        8.5
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.699999988079071,
+        0.699999988079071,
+        0.699999988079071
+      ],
+      "visible": false,
+      "kind": "empty",
+      "color": "#cccccc"
+    },
+    {
+      "id": 2892,
+      "name": "Cust8CupBody",
+      "parent": 2891,
+      "position": [
+        0,
+        0.11999999731779099,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.17000000178813934,
+        0.23999999463558197,
+        0.17000000178813934
+      ],
+      "kind": "cylinder",
+      "color": "#fffdf8",
+      "material": "materials/cup_body.mat"
+    },
+    {
+      "id": 2893,
+      "name": "Cust8CupBand",
+      "parent": 2891,
+      "position": [
+        0,
+        0.11999999731779099,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.18000000715255737,
+        0.10000000149011612,
+        0.18000000715255737
+      ],
+      "kind": "cylinder",
+      "color": "#e2703a",
+      "material": "materials/cup_band.mat"
+    },
+    {
+      "id": 2894,
+      "name": "Cust8CupLid",
+      "parent": 2891,
+      "position": [
+        0,
+        0.2549999952316284,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.1899999976158142,
+        0.029999999329447746,
+        0.1899999976158142
+      ],
+      "kind": "cylinder",
+      "color": "#5a3a28",
+      "material": "materials/cup_lid.mat"
+    },
+    {
+      "id": 2895,
+      "name": "Cust9",
+      "parent": null,
+      "position": [
+        0.800000011920929,
+        0,
+        10.600000381469727
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.6000000238418579,
+        0.6000000238418579,
+        0.6000000238418579
+      ],
+      "kind": "import",
+      "asset": "models/rakko_rigged.glb",
+      "components": [
+        {
+          "type": "animator",
+          "play": "Idle",
+          "autoplay": true,
+          "loop": true,
+          "speed": 1,
+          "blend": 0.15,
+          "clips": [],
+          "clipFiles": [],
+          "controller": null
+        }
+      ]
+    },
+    {
+      "id": 2929,
+      "name": "Cust9Cup",
+      "parent": null,
+      "position": [
+        0.9399999976158142,
+        0.550000011920929,
+        10.300000190734863
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.699999988079071,
+        0.699999988079071,
+        0.699999988079071
+      ],
+      "visible": false,
+      "kind": "empty",
+      "color": "#cccccc"
+    },
+    {
+      "id": 2930,
+      "name": "Cust9CupBody",
+      "parent": 2929,
+      "position": [
+        0,
+        0.11999999731779099,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.17000000178813934,
+        0.23999999463558197,
+        0.17000000178813934
+      ],
+      "kind": "cylinder",
+      "color": "#fffdf8",
+      "material": "materials/cup_body.mat"
+    },
+    {
+      "id": 2931,
+      "name": "Cust9CupBand",
+      "parent": 2929,
+      "position": [
+        0,
+        0.11999999731779099,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.18000000715255737,
+        0.10000000149011612,
+        0.18000000715255737
+      ],
+      "kind": "cylinder",
+      "color": "#e2703a",
+      "material": "materials/cup_band.mat"
+    },
+    {
+      "id": 2932,
+      "name": "Cust9CupLid",
+      "parent": 2929,
+      "position": [
+        0,
+        0.2549999952316284,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.1899999976158142,
+        0.029999999329447746,
+        0.1899999976158142
+      ],
+      "kind": "cylinder",
+      "color": "#5a3a28",
+      "material": "materials/cup_lid.mat"
+    },
+    {
+      "id": 2933,
+      "name": "Cust10",
+      "parent": null,
+      "position": [
+        0.800000011920929,
+        0,
+        12.399999618530273
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.6000000238418579,
+        0.6000000238418579,
+        0.6000000238418579
+      ],
+      "kind": "import",
+      "asset": "models/rakko_rigged.glb",
+      "components": [
+        {
+          "type": "animator",
+          "play": "Idle",
+          "autoplay": true,
+          "loop": true,
+          "speed": 1,
+          "blend": 0.15,
+          "clips": [],
+          "clipFiles": [],
+          "controller": null
+        }
+      ]
+    },
+    {
+      "id": 2967,
+      "name": "Cust10Cup",
+      "parent": null,
+      "position": [
+        0.9399999976158142,
+        0.550000011920929,
+        12.100000381469727
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.699999988079071,
+        0.699999988079071,
+        0.699999988079071
+      ],
+      "visible": false,
+      "kind": "empty",
+      "color": "#cccccc"
+    },
+    {
+      "id": 2968,
+      "name": "Cust10CupBody",
+      "parent": 2967,
+      "position": [
+        0,
+        0.11999999731779099,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.17000000178813934,
+        0.23999999463558197,
+        0.17000000178813934
+      ],
+      "kind": "cylinder",
+      "color": "#fffdf8",
+      "material": "materials/cup_body.mat"
+    },
+    {
+      "id": 2969,
+      "name": "Cust10CupBand",
+      "parent": 2967,
+      "position": [
+        0,
+        0.11999999731779099,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.18000000715255737,
+        0.10000000149011612,
+        0.18000000715255737
+      ],
+      "kind": "cylinder",
+      "color": "#e2703a",
+      "material": "materials/cup_band.mat"
+    },
+    {
+      "id": 2970,
+      "name": "Cust10CupLid",
+      "parent": 2967,
+      "position": [
+        0,
+        0.2549999952316284,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.1899999976158142,
+        0.029999999329447746,
+        0.1899999976158142
+      ],
+      "kind": "cylinder",
+      "color": "#5a3a28",
+      "material": "materials/cup_lid.mat"
+    },
+    {
+      "id": 2971,
+      "name": "Cust11",
+      "parent": null,
+      "position": [
+        0.800000011920929,
+        0,
+        14.199999809265137
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.6000000238418579,
+        0.6000000238418579,
+        0.6000000238418579
+      ],
+      "kind": "import",
+      "asset": "models/tree_usagi_rigged.glb",
+      "components": [
+        {
+          "type": "animator",
+          "play": "Idle",
+          "autoplay": true,
+          "loop": true,
+          "speed": 1,
+          "blend": 0.15,
+          "clips": [],
+          "clipFiles": [],
+          "controller": null
+        }
+      ]
+    },
+    {
+      "id": 3022,
+      "name": "Cust11Cup",
+      "parent": null,
+      "position": [
+        0.9399999976158142,
+        0.550000011920929,
+        13.899999618530273
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.699999988079071,
+        0.699999988079071,
+        0.699999988079071
+      ],
+      "visible": false,
+      "kind": "empty",
+      "color": "#cccccc"
+    },
+    {
+      "id": 3023,
+      "name": "Cust11CupBody",
+      "parent": 3022,
+      "position": [
+        0,
+        0.11999999731779099,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.17000000178813934,
+        0.23999999463558197,
+        0.17000000178813934
+      ],
+      "kind": "cylinder",
+      "color": "#fffdf8",
+      "material": "materials/cup_body.mat"
+    },
+    {
+      "id": 3024,
+      "name": "Cust11CupBand",
+      "parent": 3022,
+      "position": [
+        0,
+        0.11999999731779099,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.18000000715255737,
+        0.10000000149011612,
+        0.18000000715255737
+      ],
+      "kind": "cylinder",
+      "color": "#e2703a",
+      "material": "materials/cup_band.mat"
+    },
+    {
+      "id": 3025,
+      "name": "Cust11CupLid",
+      "parent": 3022,
+      "position": [
+        0,
+        0.2549999952316284,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.1899999976158142,
+        0.029999999329447746,
+        0.1899999976158142
+      ],
+      "kind": "cylinder",
+      "color": "#5a3a28",
+      "material": "materials/cup_lid.mat"
+    },
+    {
+      "id": 3026,
+      "name": "Cust12",
+      "parent": null,
+      "position": [
+        0.800000011920929,
+        0,
+        16
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.6000000238418579,
+        0.6000000238418579,
+        0.6000000238418579
+      ],
+      "kind": "import",
+      "asset": "models/tree_usagi_rigged.glb",
+      "components": [
+        {
+          "type": "animator",
+          "play": "Idle",
+          "autoplay": true,
+          "loop": true,
+          "speed": 1,
+          "blend": 0.15,
+          "clips": [],
+          "clipFiles": [],
+          "controller": null
+        }
+      ]
+    },
+    {
+      "id": 3077,
+      "name": "Cust12Cup",
+      "parent": null,
+      "position": [
+        0.9399999976158142,
+        0.550000011920929,
+        15.699999809265137
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.699999988079071,
+        0.699999988079071,
+        0.699999988079071
+      ],
+      "visible": false,
+      "kind": "empty",
+      "color": "#cccccc"
+    },
+    {
+      "id": 3078,
+      "name": "Cust12CupBody",
+      "parent": 3077,
+      "position": [
+        0,
+        0.11999999731779099,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.17000000178813934,
+        0.23999999463558197,
+        0.17000000178813934
+      ],
+      "kind": "cylinder",
+      "color": "#fffdf8",
+      "material": "materials/cup_body.mat"
+    },
+    {
+      "id": 3079,
+      "name": "Cust12CupBand",
+      "parent": 3077,
+      "position": [
+        0,
+        0.11999999731779099,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.18000000715255737,
+        0.10000000149011612,
+        0.18000000715255737
+      ],
+      "kind": "cylinder",
+      "color": "#e2703a",
+      "material": "materials/cup_band.mat"
+    },
+    {
+      "id": 3080,
+      "name": "Cust12CupLid",
+      "parent": 3077,
+      "position": [
+        0,
+        0.2549999952316284,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.1899999976158142,
+        0.029999999329447746,
+        0.1899999976158142
+      ],
+      "kind": "cylinder",
+      "color": "#5a3a28",
+      "material": "materials/cup_lid.mat"
+    },
+    {
+      "id": 3081,
       "name": "UsagiOutfit",
       "parent": null,
       "position": [
@@ -1322,9 +2216,9 @@
       "color": "#cccccc"
     },
     {
-      "id": 840,
+      "id": 3082,
       "name": "UsagiOutfitTilt",
-      "parent": 839,
+      "parent": 3081,
       "position": [
         0,
         0,
@@ -1344,9 +2238,9 @@
       "color": "#cccccc"
     },
     {
-      "id": 841,
+      "id": 3083,
       "name": "Apron",
-      "parent": 840,
+      "parent": 3082,
       "position": [
         4.76837158203125e-7,
         -0.07225102186203003,
@@ -1366,9 +2260,9 @@
       "color": "#cccccc"
     },
     {
-      "id": 842,
+      "id": 3084,
       "name": "ApronFront",
-      "parent": 841,
+      "parent": 3083,
       "position": [
         0,
         0,
@@ -1388,9 +2282,9 @@
       "color": "#00704a"
     },
     {
-      "id": 843,
+      "id": 3085,
       "name": "ApronSideL",
-      "parent": 841,
+      "parent": 3083,
       "position": [
         0.28700000047683716,
         0,
@@ -1410,9 +2304,9 @@
       "color": "#00704a"
     },
     {
-      "id": 844,
+      "id": 3086,
       "name": "ApronSideR",
-      "parent": 841,
+      "parent": 3083,
       "position": [
         -0.28700000047683716,
         0,
@@ -1432,11 +2326,11 @@
       "color": "#00704a"
     },
     {
-      "id": 860,
+      "id": 3087,
       "name": "ApronSideLBody",
-      "parent": 843,
+      "parent": 3085,
       "position": [
-        -0.035,
+        -0.03500000014901161,
         0,
         0
       ],
@@ -1446,19 +2340,19 @@
         0
       ],
       "scale": [
-        0.155,
-        0.38,
-        0.03
+        0.1550000011920929,
+        0.3799999952316284,
+        0.029999999329447746
       ],
       "kind": "cube",
       "color": "#00704a"
     },
     {
-      "id": 861,
+      "id": 3088,
       "name": "ApronSideLEdge",
-      "parent": 843,
+      "parent": 3085,
       "position": [
-        0.0775,
+        0.07750000059604645,
         0,
         0
       ],
@@ -1468,20 +2362,20 @@
         0
       ],
       "scale": [
-        0.07,
-        0.24,
-        0.03
+        0.07000000029802322,
+        0.23999999463558197,
+        0.029999999329447746
       ],
       "kind": "cube",
       "color": "#00704a"
     },
     {
-      "id": 862,
+      "id": 3089,
       "name": "ApronSideLCornerTop",
-      "parent": 843,
+      "parent": 3085,
       "position": [
-        0.042499999999999996,
-        0.12,
+        0.042500000447034836,
+        0.11999999731779099,
         0
       ],
       "rotation": [
@@ -1490,20 +2384,20 @@
         0
       ],
       "scale": [
-        0.14,
-        0.03,
-        0.14
+        0.14000000059604645,
+        0.029999999329447746,
+        0.14000000059604645
       ],
       "kind": "cylinder",
       "color": "#00704a"
     },
     {
-      "id": 863,
+      "id": 3090,
       "name": "ApronSideLCornerBottom",
-      "parent": 843,
+      "parent": 3085,
       "position": [
-        0.042499999999999996,
-        -0.12,
+        0.042500000447034836,
+        -0.11999999731779099,
         0
       ],
       "rotation": [
@@ -1512,19 +2406,19 @@
         0
       ],
       "scale": [
-        0.14,
-        0.03,
-        0.14
+        0.14000000059604645,
+        0.029999999329447746,
+        0.14000000059604645
       ],
       "kind": "cylinder",
       "color": "#00704a"
     },
     {
-      "id": 864,
+      "id": 3091,
       "name": "ApronFoldL",
-      "parent": 841,
+      "parent": 3083,
       "position": [
-        0.2,
+        0.20000000298023224,
         0,
         0
       ],
@@ -1534,19 +2428,19 @@
         0
       ],
       "scale": [
-        0.03,
-        0.38,
-        0.03
+        0.029999999329447746,
+        0.3799999952316284,
+        0.029999999329447746
       ],
       "kind": "cylinder",
       "color": "#00704a"
     },
     {
-      "id": 865,
+      "id": 3092,
       "name": "ApronSideRBody",
-      "parent": 844,
+      "parent": 3086,
       "position": [
-        0.035,
+        0.03500000014901161,
         0,
         0
       ],
@@ -1556,19 +2450,19 @@
         0
       ],
       "scale": [
-        0.155,
-        0.38,
-        0.03
+        0.1550000011920929,
+        0.3799999952316284,
+        0.029999999329447746
       ],
       "kind": "cube",
       "color": "#00704a"
     },
     {
-      "id": 866,
+      "id": 3093,
       "name": "ApronSideREdge",
-      "parent": 844,
+      "parent": 3086,
       "position": [
-        -0.0775,
+        -0.07750000059604645,
         0,
         0
       ],
@@ -1578,20 +2472,20 @@
         0
       ],
       "scale": [
-        0.07,
-        0.24,
-        0.03
+        0.07000000029802322,
+        0.23999999463558197,
+        0.029999999329447746
       ],
       "kind": "cube",
       "color": "#00704a"
     },
     {
-      "id": 867,
+      "id": 3094,
       "name": "ApronSideRCornerTop",
-      "parent": 844,
+      "parent": 3086,
       "position": [
-        -0.042499999999999996,
-        0.12,
+        -0.042500000447034836,
+        0.11999999731779099,
         0
       ],
       "rotation": [
@@ -1600,20 +2494,20 @@
         0
       ],
       "scale": [
-        0.14,
-        0.03,
-        0.14
+        0.14000000059604645,
+        0.029999999329447746,
+        0.14000000059604645
       ],
       "kind": "cylinder",
       "color": "#00704a"
     },
     {
-      "id": 868,
+      "id": 3095,
       "name": "ApronSideRCornerBottom",
-      "parent": 844,
+      "parent": 3086,
       "position": [
-        -0.042499999999999996,
-        -0.12,
+        -0.042500000447034836,
+        -0.11999999731779099,
         0
       ],
       "rotation": [
@@ -1622,19 +2516,19 @@
         0
       ],
       "scale": [
-        0.14,
-        0.03,
-        0.14
+        0.14000000059604645,
+        0.029999999329447746,
+        0.14000000059604645
       ],
       "kind": "cylinder",
       "color": "#00704a"
     },
     {
-      "id": 869,
+      "id": 3096,
       "name": "ApronFoldR",
-      "parent": 841,
+      "parent": 3083,
       "position": [
-        -0.2,
+        -0.20000000298023224,
         0,
         0
       ],
@@ -1644,17 +2538,17 @@
         0
       ],
       "scale": [
-        0.03,
-        0.38,
-        0.03
+        0.029999999329447746,
+        0.3799999952316284,
+        0.029999999329447746
       ],
       "kind": "cylinder",
       "color": "#00704a"
     },
     {
-      "id": 845,
+      "id": 3097,
       "name": "ApronLogo",
-      "parent": 841,
+      "parent": 3083,
       "position": [
         0,
         -0.029999999329447746,
@@ -1674,9 +2568,9 @@
       "color": "#ffffff"
     },
     {
-      "id": 846,
+      "id": 3098,
       "name": "ApronLogoCenter",
-      "parent": 841,
+      "parent": 3083,
       "position": [
         0,
         -0.029999999329447746,
@@ -1697,9 +2591,9 @@
       "material": "materials/logo.mat"
     },
     {
-      "id": 847,
+      "id": 3099,
       "name": "ApronNeckStrap",
-      "parent": 840,
+      "parent": 3082,
       "position": [
         4.76837158203125e-7,
         0.1227489709854126,
@@ -1719,9 +2613,9 @@
       "color": "#005c3d"
     },
     {
-      "id": 848,
+      "id": 3100,
       "name": "ApronWaistTie",
-      "parent": 840,
+      "parent": 3082,
       "position": [
         4.76837158203125e-7,
         -0.10725098848342896,
@@ -1741,9 +2635,9 @@
       "color": "#005c3d"
     },
     {
-      "id": 849,
+      "id": 3101,
       "name": "ApronBowL",
-      "parent": 840,
+      "parent": 3082,
       "position": [
         0.09000015258789062,
         -0.10725098848342896,
@@ -1763,9 +2657,9 @@
       "color": "#005c3d"
     },
     {
-      "id": 850,
+      "id": 3102,
       "name": "ApronBowR",
-      "parent": 840,
+      "parent": 3082,
       "position": [
         -0.08999967575073242,
         -0.10725098848342896,
@@ -1785,9 +2679,9 @@
       "color": "#005c3d"
     },
     {
-      "id": 851,
+      "id": 3103,
       "name": "ApronBowKnot",
-      "parent": 840,
+      "parent": 3082,
       "position": [
         4.76837158203125e-7,
         -0.10725098848342896,
@@ -1807,9 +2701,9 @@
       "color": "#00704a"
     },
     {
-      "id": 852,
+      "id": 3104,
       "name": "CapDome",
-      "parent": 840,
+      "parent": 3082,
       "position": [
         0,
         0.9800000190734863,
@@ -1829,9 +2723,9 @@
       "color": "#00704a"
     },
     {
-      "id": 853,
+      "id": 3105,
       "name": "CapBrim",
-      "parent": 840,
+      "parent": 3082,
       "position": [
         0,
         1,
@@ -1851,9 +2745,9 @@
       "color": "#005c3d"
     },
     {
-      "id": 854,
+      "id": 3106,
       "name": "CapButton",
-      "parent": 840,
+      "parent": 3082,
       "position": [
         0,
         1.340000033378601,
@@ -1873,9 +2767,9 @@
       "color": "#005c3d"
     },
     {
-      "id": 855,
+      "id": 3107,
       "name": "CapLogo",
-      "parent": 840,
+      "parent": 3082,
       "position": [
         0,
         1.149999976158142,
@@ -1895,9 +2789,9 @@
       "color": "#ffffff"
     },
     {
-      "id": 856,
+      "id": 3108,
       "name": "CapLogoCenter",
-      "parent": 840,
+      "parent": 3082,
       "position": [
         0,
         1.152999997138977,
@@ -1918,9 +2812,9 @@
       "material": "materials/logo.mat"
     },
     {
-      "id": 857,
+      "id": 3109,
       "name": "NameTagBack",
-      "parent": 841,
+      "parent": 3083,
       "position": [
         -0.09000000357627869,
         0.13500000536441803,
@@ -1940,9 +2834,9 @@
       "color": "#ffffff"
     },
     {
-      "id": 858,
+      "id": 3110,
       "name": "NameTag",
-      "parent": 841,
+      "parent": 3083,
       "position": [
         -0.09000000357627869,
         0.13500000536441803,
@@ -1963,7 +2857,261 @@
       "material": "materials/nametag_viva.mat"
     },
     {
-      "id": 859,
+      "id": 3111,
+      "name": "Cust13",
+      "parent": null,
+      "position": [
+        0.800000011920929,
+        0,
+        17.799999237060547
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.6000000238418579,
+        0.6000000238418579,
+        0.6000000238418579
+      ],
+      "kind": "import",
+      "asset": "models/ghost_usagi_rigged.glb",
+      "components": [
+        {
+          "type": "animator",
+          "play": "Idle",
+          "autoplay": true,
+          "loop": true,
+          "speed": 1,
+          "blend": 0.15,
+          "clips": [],
+          "clipFiles": [],
+          "controller": null
+        }
+      ]
+    },
+    {
+      "id": 3145,
+      "name": "Cust13Cup",
+      "parent": null,
+      "position": [
+        0.9399999976158142,
+        0.550000011920929,
+        17.5
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.699999988079071,
+        0.699999988079071,
+        0.699999988079071
+      ],
+      "visible": false,
+      "kind": "empty",
+      "color": "#cccccc"
+    },
+    {
+      "id": 3146,
+      "name": "Cust13CupBody",
+      "parent": 3145,
+      "position": [
+        0,
+        0.11999999731779099,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.17000000178813934,
+        0.23999999463558197,
+        0.17000000178813934
+      ],
+      "kind": "cylinder",
+      "color": "#fffdf8",
+      "material": "materials/cup_body.mat"
+    },
+    {
+      "id": 3147,
+      "name": "Cust13CupBand",
+      "parent": 3145,
+      "position": [
+        0,
+        0.11999999731779099,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.18000000715255737,
+        0.10000000149011612,
+        0.18000000715255737
+      ],
+      "kind": "cylinder",
+      "color": "#e2703a",
+      "material": "materials/cup_band.mat"
+    },
+    {
+      "id": 3148,
+      "name": "Cust13CupLid",
+      "parent": 3145,
+      "position": [
+        0,
+        0.2549999952316284,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.1899999976158142,
+        0.029999999329447746,
+        0.1899999976158142
+      ],
+      "kind": "cylinder",
+      "color": "#5a3a28",
+      "material": "materials/cup_lid.mat"
+    },
+    {
+      "id": 3149,
+      "name": "Cust14",
+      "parent": null,
+      "position": [
+        0.800000011920929,
+        0,
+        19.600000381469727
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.6000000238418579,
+        0.6000000238418579,
+        0.6000000238418579
+      ],
+      "kind": "import",
+      "asset": "models/ghost_usagi_rigged.glb",
+      "components": [
+        {
+          "type": "animator",
+          "play": "Idle",
+          "autoplay": true,
+          "loop": true,
+          "speed": 1,
+          "blend": 0.15,
+          "clips": [],
+          "clipFiles": [],
+          "controller": null
+        }
+      ]
+    },
+    {
+      "id": 3183,
+      "name": "Cust14Cup",
+      "parent": null,
+      "position": [
+        0.9399999976158142,
+        0.550000011920929,
+        19.299999237060547
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.699999988079071,
+        0.699999988079071,
+        0.699999988079071
+      ],
+      "visible": false,
+      "kind": "empty",
+      "color": "#cccccc"
+    },
+    {
+      "id": 3184,
+      "name": "Cust14CupBody",
+      "parent": 3183,
+      "position": [
+        0,
+        0.11999999731779099,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.17000000178813934,
+        0.23999999463558197,
+        0.17000000178813934
+      ],
+      "kind": "cylinder",
+      "color": "#fffdf8",
+      "material": "materials/cup_body.mat"
+    },
+    {
+      "id": 3185,
+      "name": "Cust14CupBand",
+      "parent": 3183,
+      "position": [
+        0,
+        0.11999999731779099,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.18000000715255737,
+        0.10000000149011612,
+        0.18000000715255737
+      ],
+      "kind": "cylinder",
+      "color": "#e2703a",
+      "material": "materials/cup_band.mat"
+    },
+    {
+      "id": 3186,
+      "name": "Cust14CupLid",
+      "parent": 3183,
+      "position": [
+        0,
+        0.2549999952316284,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.1899999976158142,
+        0.029999999329447746,
+        0.1899999976158142
+      ],
+      "kind": "cylinder",
+      "color": "#5a3a28",
+      "material": "materials/cup_lid.mat"
+    },
+    {
+      "id": 3187,
       "name": "intro",
       "parent": null,
       "position": [
@@ -1989,6 +3137,56 @@
       "orthographic": false,
       "size": 5,
       "aspect": 0
+    },
+    {
+      "id": 3188,
+      "name": "GhostLight",
+      "parent": null,
+      "position": [
+        -2.5,
+        1.2999999523162842,
+        -1.100000023841858
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "visible": false,
+      "kind": "pointLight",
+      "color": "#ffb060",
+      "intensity": 14,
+      "range": 6,
+      "shadow": false
+    },
+    {
+      "id": 3189,
+      "name": "GhostDome",
+      "parent": null,
+      "position": [
+        -2.5,
+        0.019999999552965164,
+        -0.44999998807907104
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        2.4000000953674316,
+        2.4000000953674316,
+        2.4000000953674316
+      ],
+      "visible": false,
+      "kind": "sphere",
+      "color": "#ffc27a",
+      "material": "materials/ghost_dome.mat"
     }
   ]
 }
