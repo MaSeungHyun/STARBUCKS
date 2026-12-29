@@ -678,8 +678,15 @@ int qtyOptions(const Drink& d, const Qty& q, std::string* out, int& answer) {
 // 투명 컵(MakeGlass)은 음료보다 조금 가늘다: 투명한 것이 안의 것을 가리는 엔진에서도 음료의 색이 그대로 보인다.
 enum { LIQ_WATER, LIQ_MILK, LIQ_COFFEE, LIQ_TEA, LIQ_CHOCO, LIQ_CARAMEL, LIQ_GREEN, LIQ_PINK, LIQ_YELLOW, LIQ_PURPLE, LIQ_FOAM, NLIQ };
 enum { DOT_CHOCO, DOT_CARAMEL, DOT_PINK, DOT_GREEN, NDOTC };
-enum { FORM_LIQUID, FORM_ICE, FORM_WHIP, FORM_DOTS, FORM_ACT, FORM_GONE, FORM_BANANA };  // FORM_GONE: 갈려서 음료에 섞였다 (양만 남는다)
-const int NFOAM = 3, NICE = 6, NDOT = 4, MAXFILL = 10;
+enum { FORM_LIQUID, FORM_ICE, FORM_WHIP, FORM_DOTS, FORM_ACT, FORM_GONE, FORM_BANANA, FORM_GRAIN, FORM_SLICE };
+// 알갱이(FORM_GRAIN): 파우더는 고운 가루, 칩은 그보다 조금 굵은 조각. 색마다 한 벌씩 놓아 두고 뿌려지듯 떨어뜨린다
+enum { GR_CHOCO, GR_CARAMEL, GR_GREEN, GR_WHITE, GR_PINK, NGC };
+enum { SL_BERRY, SL_BANANA, NSL };  // 슬라이스(FORM_SLICE): 딸기, 바나나
+const int NGRAIN = 24, NSLICE = 5;
+const float GRAIN_FINE = 0.006f, GRAIN_CHIP = 0.013f;       // 가루와 칩 알갱이의 크기
+const float GRAIN_SPREAD = 0.6f, GRAIN_FALL = 0.35f;        // 뿌리는 데 걸리는 시간, 알갱이 하나가 떨어지는 시간
+const float GRAIN_REST = 0.4f, GRAIN_MELT = 0.5f;           // 가루가 음료에 녹기 전에 머무는 시간, 녹아 사라지는 시간  // FORM_GONE: 갈려서 음료에 섞였다 (양만 남는다)
+const int NFOAM = 3, NICE = 6, NDOT = 4, MAXFILL = 18;
 const float FILL_BOTTOM = 0.008f, FILL_HEIGHT = 0.2f, FILL_WIDTH = 0.16f;  // 컵 안에서 음료가 차는 자리 (MakeCup 기준, m)
 const float FILL_TIME = 0.55f, DROP_TIME = 0.4f, DROP_FROM = 0.3f;         // 차오르며 섞이는 시간, 떨어지는 시간과 높이
 const float CUP_SCALE = 1.3f, CUP_BUILD_SCALE = 1.3f;                      // 컵의 크기: 평소와, 재료를 담는 동안 (그때는 카메라가 다가간다)
@@ -711,6 +718,14 @@ float actT = 0, swirl = 0;  // 지금 동작과 흐른 시간, 얼음이 저어�
 float steamWait = 0;        // 스팀은 다 부은 뒤에 한다: 붓기가 끝나기를 기다리는 남은 시간 (0이면 기다리지 않는다)
 Entity puffE[NPUFF], stickE, bagE;  // 김 · 기포, 머들러(스팀 노즐로도 쓴다), 티백
 Entity bananaE, stringE, tagE;      // 통바나나, 티백의 줄과 컵 밖에 걸린 꼬리표
+Entity grainE[NGC][NGRAIN], sliceE[NSL][NSLICE];
+bool grainUsed[NGC] = {}, sliceUsed[NSL] = {};
+/// 0 ~ 1의 고른 값: 알갱이마다 다른 자리와 때를 주는 데 쓴다.
+float scatter(int j, float seed) {
+  const float v = sinf(float(j) * 12.9898f + seed * 78.233f) * 43758.547f;
+  return v - floorf(v);
+}
+int grainOfLiquid(int liquid);
 bool bananaUsed = false, teabag = false, hot = false;  // 바나나가 담겼다, 티백이 담겼다, 뜨거운 음료라 김이 오른다
 float teabagAge = 0;
 
@@ -786,7 +801,17 @@ void fillKind(const std::string& b, int& form, int& color, float& weight) {
       break;
     default:  // 폼 · 토핑
       if (has(b, "바나나")) {
-        form = FORM_BANANA;
+        // "바나나 1개"는 통째로 꽂히고, 그 밖의 바나나는 슬라이스로 얹힌다
+        form = has(b, "1개") || has(b, "통") ? FORM_BANANA : FORM_SLICE;
+        color = SL_BANANA;
+        weight = 0;
+      } else if (has(b, "슬라이스")) {
+        form = FORM_SLICE;
+        color = has(b, "바나나") ? SL_BANANA : SL_BERRY;
+        weight = 0;
+      } else if (has(b, "칩")) {
+        form = FORM_GRAIN;
+        color = tint >= 0 ? grainOfLiquid(tint) : GR_CHOCO;
         weight = 0;
       } else if (has(b, "휘핑")) {
         form = FORM_WHIP;
@@ -808,6 +833,8 @@ void fillReset() {
   actKind = ACT_NONE;
   actT = swirl = teabagAge = steamWait = 0;
   bananaUsed = teabag = hot = false;
+  for (int c = 0; c < NGC; c++) grainUsed[c] = false;
+  for (int c = 0; c < NSL; c++) sliceUsed[c] = false;
   iceUsed = whipUsed = false;
   for (int c = 0; c < NDOTC; c++) dotUsed[c] = false;
   float total = 0;
@@ -818,6 +845,17 @@ void fillReset() {
     total += weight;
   }
   fillUnit = FILL_HEIGHT / (total < 3 ? 3 : total);
+}
+
+int grainOfLiquid(int liquid) {
+  switch (liquid) {
+    case LIQ_CHOCO:
+    case LIQ_COFFEE: return GR_CHOCO;
+    case LIQ_GREEN: return GR_GREEN;
+    case LIQ_PINK: return GR_PINK;
+    case LIQ_MILK: return GR_WHITE;
+    default: return GR_CARAMEL;
+  }
 }
 
 /// 재료 하나를 컵에 담기 시작한다.
@@ -852,7 +890,9 @@ void fillAdd(const std::string& base) {
     // 블렌딩은 갈아서 섞는 것이다: 담겨 있던 얼음과, 위에 얹힌 토핑 · 휘핑까지 가운데를 돌며 작아져 사라진다
     if (actKind == ACT_BLEND) {
       for (int i = 0; i < nfill; i++)
-        if ((fills[i].form == FORM_ICE || fills[i].form == FORM_DOTS || fills[i].form == FORM_WHIP || fills[i].form == FORM_BANANA) && fills[i].blend < 0) fills[i].blend = 0;
+        if ((fills[i].form == FORM_ICE || fills[i].form == FORM_DOTS || fills[i].form == FORM_WHIP || fills[i].form == FORM_BANANA || fills[i].form == FORM_GRAIN ||
+             fills[i].form == FORM_SLICE) && fills[i].blend < 0)
+          fills[i].blend = 0;
     }
     return;
   }
@@ -871,8 +911,28 @@ void fillAdd(const std::string& base) {
   } else if (f.form == FORM_DOTS) {
     if (dotUsed[f.color]) return;
     dotUsed[f.color] = true;
+  } else if (f.form == FORM_GRAIN) {
+    if (grainUsed[f.color]) return;
+    grainUsed[f.color] = true;
+    f.slot = 0;  // 칩: 굵고, 녹지 않는다
+  } else if (f.form == FORM_SLICE) {
+    if (sliceUsed[f.color]) return;
+    sliceUsed[f.color] = true;
   }
   nfill++;
+  // 파우더는 음료에 섞이는 색과 함께, 고운 가루가 뿌려진다. 음료 위라면 녹아 사라지고, 폼이나 휘핑 위라면 그대로 남는다
+  if (groupOf(base) == ING_POWDER && f.form == FORM_LIQUID && nfill < MAXFILL) {
+    const int c = grainOfLiquid(f.color);
+    if (!grainUsed[c]) {
+      grainUsed[c] = true;
+      Fill& g = fills[nfill++];
+      g.form = FORM_GRAIN;
+      g.color = c;
+      g.slot = 1 | (foamUsed || whipUsed ? 0 : 2);  // 1: 곱다, 2: 녹는다
+      g.h = g.age = 0;
+      g.blend = -1;
+    }
+  }
 }
 
 float easeOut(float t) {
@@ -896,10 +956,16 @@ void fillUpdate(float dt, bool show) {
         if (f.form == FORM_ICE) iceUsed = false;
         else if (f.form == FORM_WHIP) whipUsed = false;
         else if (f.form == FORM_BANANA) bananaUsed = false;
+        else if (f.form == FORM_GRAIN) grainUsed[f.color] = false;
+        else if (f.form == FORM_SLICE) sliceUsed[f.color] = false;
         else dotUsed[f.color] = false;
         f.form = FORM_GONE;
         f.blend = -1;
       }
+    }
+    if (f.form == FORM_GRAIN && (f.slot & 2) && f.age > GRAIN_SPREAD + GRAIN_FALL + GRAIN_REST + GRAIN_MELT) {
+      grainUsed[f.color] = false;  // 다 녹았다
+      f.form = FORM_GONE;
     }
     if (f.form == FORM_GONE) level += f.h;
     if (f.form == FORM_ICE) level += f.h * easeOut(f.age / DROP_TIME);
@@ -960,6 +1026,10 @@ void fillUpdate(float dt, bool show) {
   stringE.setVisible(show && teabag);
   tagE.setVisible(show && teabag);
   bananaE.setVisible(show && bananaUsed);
+  for (int c = 0; c < NGC; c++)
+    for (int j = 0; j < NGRAIN; j++) grainE[c][j].setVisible(show && grainUsed[c]);
+  for (int c = 0; c < NSL; c++)
+    for (int j = 0; j < NSLICE; j++) sliceE[c][j].setVisible(show && sliceUsed[c]);
   if (show && teabag) teabagAge += dt;
   if (!show) return;
 
@@ -1015,6 +1085,37 @@ void fillUpdate(float dt, bool show) {
         dotE[f.color][j].setVisible(f.age >= wait && keep > 0.03f);
         dotE[f.color][j].setPosition({0.035f * keep * cosf(a), y - 0.03f * b + (1 - e) * DROP_FROM, 0.035f * keep * sinf(a)});
         dotE[f.color][j].setScale({0.024f * keep, 0.02f * keep, 0.024f * keep});
+      }
+    }
+  }
+
+  // 알갱이와 슬라이스: 저마다 다른 때에 떨어져 다른 자리에 내려앉는다. 휘핑 위라면 그 둥근 등을 따라 얹힌다
+  for (int i = 0; i < nfill; i++) {
+    const Fill& f = fills[i];
+    if (f.form != FORM_GRAIN && f.form != FORM_SLICE) continue;
+    const float b = f.blend < 0 ? 0 : clampf(f.blend / BLEND_TIME, 0, 1), spin = b * b * BLEND_TURNS * 2 * PI, keep = 1 - b * b;
+    const bool grain = f.form == FORM_GRAIN, fine = grain && (f.slot & 1), melt = grain && (f.slot & 2);
+    const int n = grain ? NGRAIN : NSLICE;
+    const float seed = float(f.color) + (grain ? 0.0f : 7.0f), reach = grain ? 0.066f : 0.042f;
+    for (int j = 0; j < n; j++) {
+      Entity& e = grain ? grainE[f.color][j] : sliceE[f.color][j];
+      const float wait = scatter(j, seed + 1) * (grain ? GRAIN_SPREAD : 0.35f), t = (f.age - wait) / (grain ? GRAIN_FALL : DROP_TIME);
+      const float a = float(j) * 2.39996f + seed + spin, r = reach * sqrtf((float(j) + 0.5f) / float(n)) * keep;
+      // 휘핑은 가운데가 솟아 있다
+      const float rest = top + (whipUsed ? 0.068f - 9.0f * r * r : (grain ? 0.004f : 0.007f)) - 0.03f * b;
+      const float fall = clampf(t, 0, 1), y = rest + (1 - fall * fall) * DROP_FROM;
+      float size = keep;
+      if (melt) size *= 1 - clampf((f.age - wait - GRAIN_FALL - GRAIN_REST) / GRAIN_MELT, 0, 1);  // 음료에 녹아 사라진다
+      e.setVisible(t >= 0 && size > 0.03f);
+      e.setPosition({r * cosf(a) + (1 - fall) * 0.02f * sinf(float(j) * 1.7f), y, r * sinf(a)});
+      if (grain) {
+        const float s = (fine ? GRAIN_FINE : GRAIN_CHIP) * (0.7f + 0.6f * scatter(j, seed + 2)) * size;
+        e.setRotation({scatter(j, seed + 3) * 360 + (1 - fall) * 300, scatter(j, seed + 4) * 360, scatter(j, seed + 5) * 360});
+        e.setScale({s, s * (fine ? 1.0f : 0.6f), s});
+      } else {
+        // 슬라이스: 팔랑이며 떨어져, 살짝 기운 채 눕는다
+        e.setRotation({(scatter(j, seed + 3) - 0.5f) * 28 + (1 - fall) * 200, scatter(j, seed + 4) * 360 + b * 500, (scatter(j, seed + 5) - 0.5f) * 28});
+        e.setScale({size, size, size});
       }
     }
   }
@@ -2714,6 +2815,18 @@ void start() {
   whipE = scene::find("FillWhip");
   stickE = scene::find("FillStick");
   bananaE = scene::find("FillBanana");
+  for (int c = 0; c < NGC; c++)
+    for (int j = 0; j < NGRAIN; j++) {
+      char part[24];
+      snprintf(part, sizeof(part), "FillGrain%d_%d", c, j);
+      grainE[c][j] = scene::find(part);
+    }
+  for (int c = 0; c < NSL; c++)
+    for (int j = 0; j < NSLICE; j++) {
+      char part[24];
+      snprintf(part, sizeof(part), "FillSlice%d_%d", c, j);
+      sliceE[c][j] = scene::find(part);
+    }
   stringE = scene::find("FillString");
   tagE = scene::find("FillTag");
   bagE = scene::find("FillBag");

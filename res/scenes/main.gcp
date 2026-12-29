@@ -5784,6 +5784,3611 @@
       "kind": "cube",
       "color": "#2f7d4f",
       "visible": false
+    },
+    {
+      "id": 3310,
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "name": "FillGrain0_0",
+      "parent": 2542,
+      "position": [
+        0,
+        0.3,
+        0
+      ],
+      "scale": [
+        0.01,
+        0.01,
+        0.01
+      ],
+      "kind": "cube",
+      "color": "#4a2a1c",
+      "visible": false
+    },
+    {
+      "id": 3311,
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "name": "FillGrain0_1",
+      "parent": 2542,
+      "position": [
+        0,
+        0.3,
+        0
+      ],
+      "scale": [
+        0.01,
+        0.01,
+        0.01
+      ],
+      "kind": "cube",
+      "color": "#4a2a1c",
+      "visible": false
+    },
+    {
+      "id": 3312,
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "name": "FillGrain0_2",
+      "parent": 2542,
+      "position": [
+        0,
+        0.3,
+        0
+      ],
+      "scale": [
+        0.01,
+        0.01,
+        0.01
+      ],
+      "kind": "cube",
+      "color": "#4a2a1c",
+      "visible": false
+    },
+    {
+      "id": 3313,
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "name": "FillGrain0_3",
+      "parent": 2542,
+      "position": [
+        0,
+        0.3,
+        0
+      ],
+      "scale": [
+        0.01,
+        0.01,
+        0.01
+      ],
+      "kind": "cube",
+      "color": "#4a2a1c",
+      "visible": false
+    },
+    {
+      "id": 3314,
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "name": "FillGrain0_4",
+      "parent": 2542,
+      "position": [
+        0,
+        0.3,
+        0
+      ],
+      "scale": [
+        0.01,
+        0.01,
+        0.01
+      ],
+      "kind": "cube",
+      "color": "#4a2a1c",
+      "visible": false
+    },
+    {
+      "id": 3315,
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "name": "FillGrain0_5",
+      "parent": 2542,
+      "position": [
+        0,
+        0.3,
+        0
+      ],
+      "scale": [
+        0.01,
+        0.01,
+        0.01
+      ],
+      "kind": "cube",
+      "color": "#4a2a1c",
+      "visible": false
+    },
+    {
+      "id": 3316,
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "name": "FillGrain0_6",
+      "parent": 2542,
+      "position": [
+        0,
+        0.3,
+        0
+      ],
+      "scale": [
+        0.01,
+        0.01,
+        0.01
+      ],
+      "kind": "cube",
+      "color": "#4a2a1c",
+      "visible": false
+    },
+    {
+      "id": 3317,
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "name": "FillGrain0_7",
+      "parent": 2542,
+      "position": [
+        0,
+        0.3,
+        0
+      ],
+      "scale": [
+        0.01,
+        0.01,
+        0.01
+      ],
+      "kind": "cube",
+      "color": "#4a2a1c",
+      "visible": false
+    },
+    {
+      "id": 3318,
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "name": "FillGrain0_8",
+      "parent": 2542,
+      "position": [
+        0,
+        0.3,
+        0
+      ],
+      "scale": [
+        0.01,
+        0.01,
+        0.01
+      ],
+      "kind": "cube",
+      "color": "#4a2a1c",
+      "visible": false
+    },
+    {
+      "id": 3319,
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "name": "FillGrain0_9",
+      "parent": 2542,
+      "position": [
+        0,
+        0.3,
+        0
+      ],
+      "scale": [
+        0.01,
+        0.01,
+        0.01
+      ],
+      "kind": "cube",
+      "color": "#4a2a1c",
+      "visible": false
+    },
+    {
+      "id": 3320,
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "name": "FillGrain0_10",
+      "parent": 2542,
+      "position": [
+        0,
+        0.3,
+        0
+      ],
+      "scale": [
+        0.01,
+        0.01,
+        0.01
+      ],
+      "kind": "cube",
+      "color": "#4a2a1c",
+      "visible": false
+    },
+    {
+      "id": 3321,
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "name": "FillGrain0_11",
+      "parent": 2542,
+      "position": [
+        0,
+        0.3,
+        0
+      ],
+      "scale": [
+        0.01,
+        0.01,
+        0.01
+      ],
+      "kind": "cube",
+      "color": "#4a2a1c",
+      "visible": false
+    },
+    {
+      "id": 3322,
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "name": "FillGrain0_12",
+      "parent": 2542,
+      "position": [
+        0,
+        0.3,
+        0
+      ],
+      "scale": [
+        0.01,
+        0.01,
+        0.01
+      ],
+      "kind": "cube",
+      "color": "#4a2a1c",
+      "visible": false
+    },
+    {
+      "id": 3323,
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "name": "FillGrain0_13",
+      "parent": 2542,
+      "position": [
+        0,
+        0.3,
+        0
+      ],
+      "scale": [
+        0.01,
+        0.01,
+        0.01
+      ],
+      "kind": "cube",
+      "color": "#4a2a1c",
+      "visible": false
+    },
+    {
+      "id": 3324,
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "name": "FillGrain0_14",
+      "parent": 2542,
+      "position": [
+        0,
+        0.3,
+        0
+      ],
+      "scale": [
+        0.01,
+        0.01,
+        0.01
+      ],
+      "kind": "cube",
+      "color": "#4a2a1c",
+      "visible": false
+    },
+    {
+      "id": 3325,
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "name": "FillGrain0_15",
+      "parent": 2542,
+      "position": [
+        0,
+        0.3,
+        0
+      ],
+      "scale": [
+        0.01,
+        0.01,
+        0.01
+      ],
+      "kind": "cube",
+      "color": "#4a2a1c",
+      "visible": false
+    },
+    {
+      "id": 3326,
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "name": "FillGrain0_16",
+      "parent": 2542,
+      "position": [
+        0,
+        0.3,
+        0
+      ],
+      "scale": [
+        0.01,
+        0.01,
+        0.01
+      ],
+      "kind": "cube",
+      "color": "#4a2a1c",
+      "visible": false
+    },
+    {
+      "id": 3327,
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "name": "FillGrain0_17",
+      "parent": 2542,
+      "position": [
+        0,
+        0.3,
+        0
+      ],
+      "scale": [
+        0.01,
+        0.01,
+        0.01
+      ],
+      "kind": "cube",
+      "color": "#4a2a1c",
+      "visible": false
+    },
+    {
+      "id": 3328,
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "name": "FillGrain0_18",
+      "parent": 2542,
+      "position": [
+        0,
+        0.3,
+        0
+      ],
+      "scale": [
+        0.01,
+        0.01,
+        0.01
+      ],
+      "kind": "cube",
+      "color": "#4a2a1c",
+      "visible": false
+    },
+    {
+      "id": 3329,
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "name": "FillGrain0_19",
+      "parent": 2542,
+      "position": [
+        0,
+        0.3,
+        0
+      ],
+      "scale": [
+        0.01,
+        0.01,
+        0.01
+      ],
+      "kind": "cube",
+      "color": "#4a2a1c",
+      "visible": false
+    },
+    {
+      "id": 3330,
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "name": "FillGrain0_20",
+      "parent": 2542,
+      "position": [
+        0,
+        0.3,
+        0
+      ],
+      "scale": [
+        0.01,
+        0.01,
+        0.01
+      ],
+      "kind": "cube",
+      "color": "#4a2a1c",
+      "visible": false
+    },
+    {
+      "id": 3331,
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "name": "FillGrain0_21",
+      "parent": 2542,
+      "position": [
+        0,
+        0.3,
+        0
+      ],
+      "scale": [
+        0.01,
+        0.01,
+        0.01
+      ],
+      "kind": "cube",
+      "color": "#4a2a1c",
+      "visible": false
+    },
+    {
+      "id": 3332,
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "name": "FillGrain0_22",
+      "parent": 2542,
+      "position": [
+        0,
+        0.3,
+        0
+      ],
+      "scale": [
+        0.01,
+        0.01,
+        0.01
+      ],
+      "kind": "cube",
+      "color": "#4a2a1c",
+      "visible": false
+    },
+    {
+      "id": 3333,
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "name": "FillGrain0_23",
+      "parent": 2542,
+      "position": [
+        0,
+        0.3,
+        0
+      ],
+      "scale": [
+        0.01,
+        0.01,
+        0.01
+      ],
+      "kind": "cube",
+      "color": "#4a2a1c",
+      "visible": false
+    },
+    {
+      "id": 3334,
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "name": "FillGrain1_0",
+      "parent": 2542,
+      "position": [
+        0,
+        0.3,
+        0
+      ],
+      "scale": [
+        0.01,
+        0.01,
+        0.01
+      ],
+      "kind": "cube",
+      "color": "#c98a3a",
+      "visible": false
+    },
+    {
+      "id": 3335,
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "name": "FillGrain1_1",
+      "parent": 2542,
+      "position": [
+        0,
+        0.3,
+        0
+      ],
+      "scale": [
+        0.01,
+        0.01,
+        0.01
+      ],
+      "kind": "cube",
+      "color": "#c98a3a",
+      "visible": false
+    },
+    {
+      "id": 3336,
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "name": "FillGrain1_2",
+      "parent": 2542,
+      "position": [
+        0,
+        0.3,
+        0
+      ],
+      "scale": [
+        0.01,
+        0.01,
+        0.01
+      ],
+      "kind": "cube",
+      "color": "#c98a3a",
+      "visible": false
+    },
+    {
+      "id": 3337,
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "name": "FillGrain1_3",
+      "parent": 2542,
+      "position": [
+        0,
+        0.3,
+        0
+      ],
+      "scale": [
+        0.01,
+        0.01,
+        0.01
+      ],
+      "kind": "cube",
+      "color": "#c98a3a",
+      "visible": false
+    },
+    {
+      "id": 3338,
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "name": "FillGrain1_4",
+      "parent": 2542,
+      "position": [
+        0,
+        0.3,
+        0
+      ],
+      "scale": [
+        0.01,
+        0.01,
+        0.01
+      ],
+      "kind": "cube",
+      "color": "#c98a3a",
+      "visible": false
+    },
+    {
+      "id": 3339,
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "name": "FillGrain1_5",
+      "parent": 2542,
+      "position": [
+        0,
+        0.3,
+        0
+      ],
+      "scale": [
+        0.01,
+        0.01,
+        0.01
+      ],
+      "kind": "cube",
+      "color": "#c98a3a",
+      "visible": false
+    },
+    {
+      "id": 3340,
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "name": "FillGrain1_6",
+      "parent": 2542,
+      "position": [
+        0,
+        0.3,
+        0
+      ],
+      "scale": [
+        0.01,
+        0.01,
+        0.01
+      ],
+      "kind": "cube",
+      "color": "#c98a3a",
+      "visible": false
+    },
+    {
+      "id": 3341,
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "name": "FillGrain1_7",
+      "parent": 2542,
+      "position": [
+        0,
+        0.3,
+        0
+      ],
+      "scale": [
+        0.01,
+        0.01,
+        0.01
+      ],
+      "kind": "cube",
+      "color": "#c98a3a",
+      "visible": false
+    },
+    {
+      "id": 3342,
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "name": "FillGrain1_8",
+      "parent": 2542,
+      "position": [
+        0,
+        0.3,
+        0
+      ],
+      "scale": [
+        0.01,
+        0.01,
+        0.01
+      ],
+      "kind": "cube",
+      "color": "#c98a3a",
+      "visible": false
+    },
+    {
+      "id": 3343,
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "name": "FillGrain1_9",
+      "parent": 2542,
+      "position": [
+        0,
+        0.3,
+        0
+      ],
+      "scale": [
+        0.01,
+        0.01,
+        0.01
+      ],
+      "kind": "cube",
+      "color": "#c98a3a",
+      "visible": false
+    },
+    {
+      "id": 3344,
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "name": "FillGrain1_10",
+      "parent": 2542,
+      "position": [
+        0,
+        0.3,
+        0
+      ],
+      "scale": [
+        0.01,
+        0.01,
+        0.01
+      ],
+      "kind": "cube",
+      "color": "#c98a3a",
+      "visible": false
+    },
+    {
+      "id": 3345,
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "name": "FillGrain1_11",
+      "parent": 2542,
+      "position": [
+        0,
+        0.3,
+        0
+      ],
+      "scale": [
+        0.01,
+        0.01,
+        0.01
+      ],
+      "kind": "cube",
+      "color": "#c98a3a",
+      "visible": false
+    },
+    {
+      "id": 3346,
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "name": "FillGrain1_12",
+      "parent": 2542,
+      "position": [
+        0,
+        0.3,
+        0
+      ],
+      "scale": [
+        0.01,
+        0.01,
+        0.01
+      ],
+      "kind": "cube",
+      "color": "#c98a3a",
+      "visible": false
+    },
+    {
+      "id": 3347,
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "name": "FillGrain1_13",
+      "parent": 2542,
+      "position": [
+        0,
+        0.3,
+        0
+      ],
+      "scale": [
+        0.01,
+        0.01,
+        0.01
+      ],
+      "kind": "cube",
+      "color": "#c98a3a",
+      "visible": false
+    },
+    {
+      "id": 3348,
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "name": "FillGrain1_14",
+      "parent": 2542,
+      "position": [
+        0,
+        0.3,
+        0
+      ],
+      "scale": [
+        0.01,
+        0.01,
+        0.01
+      ],
+      "kind": "cube",
+      "color": "#c98a3a",
+      "visible": false
+    },
+    {
+      "id": 3349,
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "name": "FillGrain1_15",
+      "parent": 2542,
+      "position": [
+        0,
+        0.3,
+        0
+      ],
+      "scale": [
+        0.01,
+        0.01,
+        0.01
+      ],
+      "kind": "cube",
+      "color": "#c98a3a",
+      "visible": false
+    },
+    {
+      "id": 3350,
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "name": "FillGrain1_16",
+      "parent": 2542,
+      "position": [
+        0,
+        0.3,
+        0
+      ],
+      "scale": [
+        0.01,
+        0.01,
+        0.01
+      ],
+      "kind": "cube",
+      "color": "#c98a3a",
+      "visible": false
+    },
+    {
+      "id": 3351,
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "name": "FillGrain1_17",
+      "parent": 2542,
+      "position": [
+        0,
+        0.3,
+        0
+      ],
+      "scale": [
+        0.01,
+        0.01,
+        0.01
+      ],
+      "kind": "cube",
+      "color": "#c98a3a",
+      "visible": false
+    },
+    {
+      "id": 3352,
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "name": "FillGrain1_18",
+      "parent": 2542,
+      "position": [
+        0,
+        0.3,
+        0
+      ],
+      "scale": [
+        0.01,
+        0.01,
+        0.01
+      ],
+      "kind": "cube",
+      "color": "#c98a3a",
+      "visible": false
+    },
+    {
+      "id": 3353,
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "name": "FillGrain1_19",
+      "parent": 2542,
+      "position": [
+        0,
+        0.3,
+        0
+      ],
+      "scale": [
+        0.01,
+        0.01,
+        0.01
+      ],
+      "kind": "cube",
+      "color": "#c98a3a",
+      "visible": false
+    },
+    {
+      "id": 3354,
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "name": "FillGrain1_20",
+      "parent": 2542,
+      "position": [
+        0,
+        0.3,
+        0
+      ],
+      "scale": [
+        0.01,
+        0.01,
+        0.01
+      ],
+      "kind": "cube",
+      "color": "#c98a3a",
+      "visible": false
+    },
+    {
+      "id": 3355,
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "name": "FillGrain1_21",
+      "parent": 2542,
+      "position": [
+        0,
+        0.3,
+        0
+      ],
+      "scale": [
+        0.01,
+        0.01,
+        0.01
+      ],
+      "kind": "cube",
+      "color": "#c98a3a",
+      "visible": false
+    },
+    {
+      "id": 3356,
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "name": "FillGrain1_22",
+      "parent": 2542,
+      "position": [
+        0,
+        0.3,
+        0
+      ],
+      "scale": [
+        0.01,
+        0.01,
+        0.01
+      ],
+      "kind": "cube",
+      "color": "#c98a3a",
+      "visible": false
+    },
+    {
+      "id": 3357,
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "name": "FillGrain1_23",
+      "parent": 2542,
+      "position": [
+        0,
+        0.3,
+        0
+      ],
+      "scale": [
+        0.01,
+        0.01,
+        0.01
+      ],
+      "kind": "cube",
+      "color": "#c98a3a",
+      "visible": false
+    },
+    {
+      "id": 3358,
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "name": "FillGrain2_0",
+      "parent": 2542,
+      "position": [
+        0,
+        0.3,
+        0
+      ],
+      "scale": [
+        0.01,
+        0.01,
+        0.01
+      ],
+      "kind": "cube",
+      "color": "#6f9a3a",
+      "visible": false
+    },
+    {
+      "id": 3359,
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "name": "FillGrain2_1",
+      "parent": 2542,
+      "position": [
+        0,
+        0.3,
+        0
+      ],
+      "scale": [
+        0.01,
+        0.01,
+        0.01
+      ],
+      "kind": "cube",
+      "color": "#6f9a3a",
+      "visible": false
+    },
+    {
+      "id": 3360,
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "name": "FillGrain2_2",
+      "parent": 2542,
+      "position": [
+        0,
+        0.3,
+        0
+      ],
+      "scale": [
+        0.01,
+        0.01,
+        0.01
+      ],
+      "kind": "cube",
+      "color": "#6f9a3a",
+      "visible": false
+    },
+    {
+      "id": 3361,
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "name": "FillGrain2_3",
+      "parent": 2542,
+      "position": [
+        0,
+        0.3,
+        0
+      ],
+      "scale": [
+        0.01,
+        0.01,
+        0.01
+      ],
+      "kind": "cube",
+      "color": "#6f9a3a",
+      "visible": false
+    },
+    {
+      "id": 3362,
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "name": "FillGrain2_4",
+      "parent": 2542,
+      "position": [
+        0,
+        0.3,
+        0
+      ],
+      "scale": [
+        0.01,
+        0.01,
+        0.01
+      ],
+      "kind": "cube",
+      "color": "#6f9a3a",
+      "visible": false
+    },
+    {
+      "id": 3363,
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "name": "FillGrain2_5",
+      "parent": 2542,
+      "position": [
+        0,
+        0.3,
+        0
+      ],
+      "scale": [
+        0.01,
+        0.01,
+        0.01
+      ],
+      "kind": "cube",
+      "color": "#6f9a3a",
+      "visible": false
+    },
+    {
+      "id": 3364,
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "name": "FillGrain2_6",
+      "parent": 2542,
+      "position": [
+        0,
+        0.3,
+        0
+      ],
+      "scale": [
+        0.01,
+        0.01,
+        0.01
+      ],
+      "kind": "cube",
+      "color": "#6f9a3a",
+      "visible": false
+    },
+    {
+      "id": 3365,
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "name": "FillGrain2_7",
+      "parent": 2542,
+      "position": [
+        0,
+        0.3,
+        0
+      ],
+      "scale": [
+        0.01,
+        0.01,
+        0.01
+      ],
+      "kind": "cube",
+      "color": "#6f9a3a",
+      "visible": false
+    },
+    {
+      "id": 3366,
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "name": "FillGrain2_8",
+      "parent": 2542,
+      "position": [
+        0,
+        0.3,
+        0
+      ],
+      "scale": [
+        0.01,
+        0.01,
+        0.01
+      ],
+      "kind": "cube",
+      "color": "#6f9a3a",
+      "visible": false
+    },
+    {
+      "id": 3367,
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "name": "FillGrain2_9",
+      "parent": 2542,
+      "position": [
+        0,
+        0.3,
+        0
+      ],
+      "scale": [
+        0.01,
+        0.01,
+        0.01
+      ],
+      "kind": "cube",
+      "color": "#6f9a3a",
+      "visible": false
+    },
+    {
+      "id": 3368,
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "name": "FillGrain2_10",
+      "parent": 2542,
+      "position": [
+        0,
+        0.3,
+        0
+      ],
+      "scale": [
+        0.01,
+        0.01,
+        0.01
+      ],
+      "kind": "cube",
+      "color": "#6f9a3a",
+      "visible": false
+    },
+    {
+      "id": 3369,
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "name": "FillGrain2_11",
+      "parent": 2542,
+      "position": [
+        0,
+        0.3,
+        0
+      ],
+      "scale": [
+        0.01,
+        0.01,
+        0.01
+      ],
+      "kind": "cube",
+      "color": "#6f9a3a",
+      "visible": false
+    },
+    {
+      "id": 3370,
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "name": "FillGrain2_12",
+      "parent": 2542,
+      "position": [
+        0,
+        0.3,
+        0
+      ],
+      "scale": [
+        0.01,
+        0.01,
+        0.01
+      ],
+      "kind": "cube",
+      "color": "#6f9a3a",
+      "visible": false
+    },
+    {
+      "id": 3371,
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "name": "FillGrain2_13",
+      "parent": 2542,
+      "position": [
+        0,
+        0.3,
+        0
+      ],
+      "scale": [
+        0.01,
+        0.01,
+        0.01
+      ],
+      "kind": "cube",
+      "color": "#6f9a3a",
+      "visible": false
+    },
+    {
+      "id": 3372,
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "name": "FillGrain2_14",
+      "parent": 2542,
+      "position": [
+        0,
+        0.3,
+        0
+      ],
+      "scale": [
+        0.01,
+        0.01,
+        0.01
+      ],
+      "kind": "cube",
+      "color": "#6f9a3a",
+      "visible": false
+    },
+    {
+      "id": 3373,
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "name": "FillGrain2_15",
+      "parent": 2542,
+      "position": [
+        0,
+        0.3,
+        0
+      ],
+      "scale": [
+        0.01,
+        0.01,
+        0.01
+      ],
+      "kind": "cube",
+      "color": "#6f9a3a",
+      "visible": false
+    },
+    {
+      "id": 3374,
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "name": "FillGrain2_16",
+      "parent": 2542,
+      "position": [
+        0,
+        0.3,
+        0
+      ],
+      "scale": [
+        0.01,
+        0.01,
+        0.01
+      ],
+      "kind": "cube",
+      "color": "#6f9a3a",
+      "visible": false
+    },
+    {
+      "id": 3375,
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "name": "FillGrain2_17",
+      "parent": 2542,
+      "position": [
+        0,
+        0.3,
+        0
+      ],
+      "scale": [
+        0.01,
+        0.01,
+        0.01
+      ],
+      "kind": "cube",
+      "color": "#6f9a3a",
+      "visible": false
+    },
+    {
+      "id": 3376,
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "name": "FillGrain2_18",
+      "parent": 2542,
+      "position": [
+        0,
+        0.3,
+        0
+      ],
+      "scale": [
+        0.01,
+        0.01,
+        0.01
+      ],
+      "kind": "cube",
+      "color": "#6f9a3a",
+      "visible": false
+    },
+    {
+      "id": 3377,
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "name": "FillGrain2_19",
+      "parent": 2542,
+      "position": [
+        0,
+        0.3,
+        0
+      ],
+      "scale": [
+        0.01,
+        0.01,
+        0.01
+      ],
+      "kind": "cube",
+      "color": "#6f9a3a",
+      "visible": false
+    },
+    {
+      "id": 3378,
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "name": "FillGrain2_20",
+      "parent": 2542,
+      "position": [
+        0,
+        0.3,
+        0
+      ],
+      "scale": [
+        0.01,
+        0.01,
+        0.01
+      ],
+      "kind": "cube",
+      "color": "#6f9a3a",
+      "visible": false
+    },
+    {
+      "id": 3379,
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "name": "FillGrain2_21",
+      "parent": 2542,
+      "position": [
+        0,
+        0.3,
+        0
+      ],
+      "scale": [
+        0.01,
+        0.01,
+        0.01
+      ],
+      "kind": "cube",
+      "color": "#6f9a3a",
+      "visible": false
+    },
+    {
+      "id": 3380,
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "name": "FillGrain2_22",
+      "parent": 2542,
+      "position": [
+        0,
+        0.3,
+        0
+      ],
+      "scale": [
+        0.01,
+        0.01,
+        0.01
+      ],
+      "kind": "cube",
+      "color": "#6f9a3a",
+      "visible": false
+    },
+    {
+      "id": 3381,
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "name": "FillGrain2_23",
+      "parent": 2542,
+      "position": [
+        0,
+        0.3,
+        0
+      ],
+      "scale": [
+        0.01,
+        0.01,
+        0.01
+      ],
+      "kind": "cube",
+      "color": "#6f9a3a",
+      "visible": false
+    },
+    {
+      "id": 3382,
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "name": "FillGrain3_0",
+      "parent": 2542,
+      "position": [
+        0,
+        0.3,
+        0
+      ],
+      "scale": [
+        0.01,
+        0.01,
+        0.01
+      ],
+      "kind": "cube",
+      "color": "#f6f1e6",
+      "visible": false
+    },
+    {
+      "id": 3383,
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "name": "FillGrain3_1",
+      "parent": 2542,
+      "position": [
+        0,
+        0.3,
+        0
+      ],
+      "scale": [
+        0.01,
+        0.01,
+        0.01
+      ],
+      "kind": "cube",
+      "color": "#f6f1e6",
+      "visible": false
+    },
+    {
+      "id": 3384,
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "name": "FillGrain3_2",
+      "parent": 2542,
+      "position": [
+        0,
+        0.3,
+        0
+      ],
+      "scale": [
+        0.01,
+        0.01,
+        0.01
+      ],
+      "kind": "cube",
+      "color": "#f6f1e6",
+      "visible": false
+    },
+    {
+      "id": 3385,
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "name": "FillGrain3_3",
+      "parent": 2542,
+      "position": [
+        0,
+        0.3,
+        0
+      ],
+      "scale": [
+        0.01,
+        0.01,
+        0.01
+      ],
+      "kind": "cube",
+      "color": "#f6f1e6",
+      "visible": false
+    },
+    {
+      "id": 3386,
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "name": "FillGrain3_4",
+      "parent": 2542,
+      "position": [
+        0,
+        0.3,
+        0
+      ],
+      "scale": [
+        0.01,
+        0.01,
+        0.01
+      ],
+      "kind": "cube",
+      "color": "#f6f1e6",
+      "visible": false
+    },
+    {
+      "id": 3387,
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "name": "FillGrain3_5",
+      "parent": 2542,
+      "position": [
+        0,
+        0.3,
+        0
+      ],
+      "scale": [
+        0.01,
+        0.01,
+        0.01
+      ],
+      "kind": "cube",
+      "color": "#f6f1e6",
+      "visible": false
+    },
+    {
+      "id": 3388,
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "name": "FillGrain3_6",
+      "parent": 2542,
+      "position": [
+        0,
+        0.3,
+        0
+      ],
+      "scale": [
+        0.01,
+        0.01,
+        0.01
+      ],
+      "kind": "cube",
+      "color": "#f6f1e6",
+      "visible": false
+    },
+    {
+      "id": 3389,
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "name": "FillGrain3_7",
+      "parent": 2542,
+      "position": [
+        0,
+        0.3,
+        0
+      ],
+      "scale": [
+        0.01,
+        0.01,
+        0.01
+      ],
+      "kind": "cube",
+      "color": "#f6f1e6",
+      "visible": false
+    },
+    {
+      "id": 3390,
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "name": "FillGrain3_8",
+      "parent": 2542,
+      "position": [
+        0,
+        0.3,
+        0
+      ],
+      "scale": [
+        0.01,
+        0.01,
+        0.01
+      ],
+      "kind": "cube",
+      "color": "#f6f1e6",
+      "visible": false
+    },
+    {
+      "id": 3391,
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "name": "FillGrain3_9",
+      "parent": 2542,
+      "position": [
+        0,
+        0.3,
+        0
+      ],
+      "scale": [
+        0.01,
+        0.01,
+        0.01
+      ],
+      "kind": "cube",
+      "color": "#f6f1e6",
+      "visible": false
+    },
+    {
+      "id": 3392,
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "name": "FillGrain3_10",
+      "parent": 2542,
+      "position": [
+        0,
+        0.3,
+        0
+      ],
+      "scale": [
+        0.01,
+        0.01,
+        0.01
+      ],
+      "kind": "cube",
+      "color": "#f6f1e6",
+      "visible": false
+    },
+    {
+      "id": 3393,
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "name": "FillGrain3_11",
+      "parent": 2542,
+      "position": [
+        0,
+        0.3,
+        0
+      ],
+      "scale": [
+        0.01,
+        0.01,
+        0.01
+      ],
+      "kind": "cube",
+      "color": "#f6f1e6",
+      "visible": false
+    },
+    {
+      "id": 3394,
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "name": "FillGrain3_12",
+      "parent": 2542,
+      "position": [
+        0,
+        0.3,
+        0
+      ],
+      "scale": [
+        0.01,
+        0.01,
+        0.01
+      ],
+      "kind": "cube",
+      "color": "#f6f1e6",
+      "visible": false
+    },
+    {
+      "id": 3395,
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "name": "FillGrain3_13",
+      "parent": 2542,
+      "position": [
+        0,
+        0.3,
+        0
+      ],
+      "scale": [
+        0.01,
+        0.01,
+        0.01
+      ],
+      "kind": "cube",
+      "color": "#f6f1e6",
+      "visible": false
+    },
+    {
+      "id": 3396,
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "name": "FillGrain3_14",
+      "parent": 2542,
+      "position": [
+        0,
+        0.3,
+        0
+      ],
+      "scale": [
+        0.01,
+        0.01,
+        0.01
+      ],
+      "kind": "cube",
+      "color": "#f6f1e6",
+      "visible": false
+    },
+    {
+      "id": 3397,
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "name": "FillGrain3_15",
+      "parent": 2542,
+      "position": [
+        0,
+        0.3,
+        0
+      ],
+      "scale": [
+        0.01,
+        0.01,
+        0.01
+      ],
+      "kind": "cube",
+      "color": "#f6f1e6",
+      "visible": false
+    },
+    {
+      "id": 3398,
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "name": "FillGrain3_16",
+      "parent": 2542,
+      "position": [
+        0,
+        0.3,
+        0
+      ],
+      "scale": [
+        0.01,
+        0.01,
+        0.01
+      ],
+      "kind": "cube",
+      "color": "#f6f1e6",
+      "visible": false
+    },
+    {
+      "id": 3399,
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "name": "FillGrain3_17",
+      "parent": 2542,
+      "position": [
+        0,
+        0.3,
+        0
+      ],
+      "scale": [
+        0.01,
+        0.01,
+        0.01
+      ],
+      "kind": "cube",
+      "color": "#f6f1e6",
+      "visible": false
+    },
+    {
+      "id": 3400,
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "name": "FillGrain3_18",
+      "parent": 2542,
+      "position": [
+        0,
+        0.3,
+        0
+      ],
+      "scale": [
+        0.01,
+        0.01,
+        0.01
+      ],
+      "kind": "cube",
+      "color": "#f6f1e6",
+      "visible": false
+    },
+    {
+      "id": 3401,
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "name": "FillGrain3_19",
+      "parent": 2542,
+      "position": [
+        0,
+        0.3,
+        0
+      ],
+      "scale": [
+        0.01,
+        0.01,
+        0.01
+      ],
+      "kind": "cube",
+      "color": "#f6f1e6",
+      "visible": false
+    },
+    {
+      "id": 3402,
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "name": "FillGrain3_20",
+      "parent": 2542,
+      "position": [
+        0,
+        0.3,
+        0
+      ],
+      "scale": [
+        0.01,
+        0.01,
+        0.01
+      ],
+      "kind": "cube",
+      "color": "#f6f1e6",
+      "visible": false
+    },
+    {
+      "id": 3403,
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "name": "FillGrain3_21",
+      "parent": 2542,
+      "position": [
+        0,
+        0.3,
+        0
+      ],
+      "scale": [
+        0.01,
+        0.01,
+        0.01
+      ],
+      "kind": "cube",
+      "color": "#f6f1e6",
+      "visible": false
+    },
+    {
+      "id": 3404,
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "name": "FillGrain3_22",
+      "parent": 2542,
+      "position": [
+        0,
+        0.3,
+        0
+      ],
+      "scale": [
+        0.01,
+        0.01,
+        0.01
+      ],
+      "kind": "cube",
+      "color": "#f6f1e6",
+      "visible": false
+    },
+    {
+      "id": 3405,
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "name": "FillGrain3_23",
+      "parent": 2542,
+      "position": [
+        0,
+        0.3,
+        0
+      ],
+      "scale": [
+        0.01,
+        0.01,
+        0.01
+      ],
+      "kind": "cube",
+      "color": "#f6f1e6",
+      "visible": false
+    },
+    {
+      "id": 3406,
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "name": "FillGrain4_0",
+      "parent": 2542,
+      "position": [
+        0,
+        0.3,
+        0
+      ],
+      "scale": [
+        0.01,
+        0.01,
+        0.01
+      ],
+      "kind": "cube",
+      "color": "#ee8fa0",
+      "visible": false
+    },
+    {
+      "id": 3407,
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "name": "FillGrain4_1",
+      "parent": 2542,
+      "position": [
+        0,
+        0.3,
+        0
+      ],
+      "scale": [
+        0.01,
+        0.01,
+        0.01
+      ],
+      "kind": "cube",
+      "color": "#ee8fa0",
+      "visible": false
+    },
+    {
+      "id": 3408,
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "name": "FillGrain4_2",
+      "parent": 2542,
+      "position": [
+        0,
+        0.3,
+        0
+      ],
+      "scale": [
+        0.01,
+        0.01,
+        0.01
+      ],
+      "kind": "cube",
+      "color": "#ee8fa0",
+      "visible": false
+    },
+    {
+      "id": 3409,
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "name": "FillGrain4_3",
+      "parent": 2542,
+      "position": [
+        0,
+        0.3,
+        0
+      ],
+      "scale": [
+        0.01,
+        0.01,
+        0.01
+      ],
+      "kind": "cube",
+      "color": "#ee8fa0",
+      "visible": false
+    },
+    {
+      "id": 3410,
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "name": "FillGrain4_4",
+      "parent": 2542,
+      "position": [
+        0,
+        0.3,
+        0
+      ],
+      "scale": [
+        0.01,
+        0.01,
+        0.01
+      ],
+      "kind": "cube",
+      "color": "#ee8fa0",
+      "visible": false
+    },
+    {
+      "id": 3411,
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "name": "FillGrain4_5",
+      "parent": 2542,
+      "position": [
+        0,
+        0.3,
+        0
+      ],
+      "scale": [
+        0.01,
+        0.01,
+        0.01
+      ],
+      "kind": "cube",
+      "color": "#ee8fa0",
+      "visible": false
+    },
+    {
+      "id": 3412,
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "name": "FillGrain4_6",
+      "parent": 2542,
+      "position": [
+        0,
+        0.3,
+        0
+      ],
+      "scale": [
+        0.01,
+        0.01,
+        0.01
+      ],
+      "kind": "cube",
+      "color": "#ee8fa0",
+      "visible": false
+    },
+    {
+      "id": 3413,
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "name": "FillGrain4_7",
+      "parent": 2542,
+      "position": [
+        0,
+        0.3,
+        0
+      ],
+      "scale": [
+        0.01,
+        0.01,
+        0.01
+      ],
+      "kind": "cube",
+      "color": "#ee8fa0",
+      "visible": false
+    },
+    {
+      "id": 3414,
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "name": "FillGrain4_8",
+      "parent": 2542,
+      "position": [
+        0,
+        0.3,
+        0
+      ],
+      "scale": [
+        0.01,
+        0.01,
+        0.01
+      ],
+      "kind": "cube",
+      "color": "#ee8fa0",
+      "visible": false
+    },
+    {
+      "id": 3415,
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "name": "FillGrain4_9",
+      "parent": 2542,
+      "position": [
+        0,
+        0.3,
+        0
+      ],
+      "scale": [
+        0.01,
+        0.01,
+        0.01
+      ],
+      "kind": "cube",
+      "color": "#ee8fa0",
+      "visible": false
+    },
+    {
+      "id": 3416,
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "name": "FillGrain4_10",
+      "parent": 2542,
+      "position": [
+        0,
+        0.3,
+        0
+      ],
+      "scale": [
+        0.01,
+        0.01,
+        0.01
+      ],
+      "kind": "cube",
+      "color": "#ee8fa0",
+      "visible": false
+    },
+    {
+      "id": 3417,
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "name": "FillGrain4_11",
+      "parent": 2542,
+      "position": [
+        0,
+        0.3,
+        0
+      ],
+      "scale": [
+        0.01,
+        0.01,
+        0.01
+      ],
+      "kind": "cube",
+      "color": "#ee8fa0",
+      "visible": false
+    },
+    {
+      "id": 3418,
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "name": "FillGrain4_12",
+      "parent": 2542,
+      "position": [
+        0,
+        0.3,
+        0
+      ],
+      "scale": [
+        0.01,
+        0.01,
+        0.01
+      ],
+      "kind": "cube",
+      "color": "#ee8fa0",
+      "visible": false
+    },
+    {
+      "id": 3419,
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "name": "FillGrain4_13",
+      "parent": 2542,
+      "position": [
+        0,
+        0.3,
+        0
+      ],
+      "scale": [
+        0.01,
+        0.01,
+        0.01
+      ],
+      "kind": "cube",
+      "color": "#ee8fa0",
+      "visible": false
+    },
+    {
+      "id": 3420,
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "name": "FillGrain4_14",
+      "parent": 2542,
+      "position": [
+        0,
+        0.3,
+        0
+      ],
+      "scale": [
+        0.01,
+        0.01,
+        0.01
+      ],
+      "kind": "cube",
+      "color": "#ee8fa0",
+      "visible": false
+    },
+    {
+      "id": 3421,
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "name": "FillGrain4_15",
+      "parent": 2542,
+      "position": [
+        0,
+        0.3,
+        0
+      ],
+      "scale": [
+        0.01,
+        0.01,
+        0.01
+      ],
+      "kind": "cube",
+      "color": "#ee8fa0",
+      "visible": false
+    },
+    {
+      "id": 3422,
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "name": "FillGrain4_16",
+      "parent": 2542,
+      "position": [
+        0,
+        0.3,
+        0
+      ],
+      "scale": [
+        0.01,
+        0.01,
+        0.01
+      ],
+      "kind": "cube",
+      "color": "#ee8fa0",
+      "visible": false
+    },
+    {
+      "id": 3423,
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "name": "FillGrain4_17",
+      "parent": 2542,
+      "position": [
+        0,
+        0.3,
+        0
+      ],
+      "scale": [
+        0.01,
+        0.01,
+        0.01
+      ],
+      "kind": "cube",
+      "color": "#ee8fa0",
+      "visible": false
+    },
+    {
+      "id": 3424,
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "name": "FillGrain4_18",
+      "parent": 2542,
+      "position": [
+        0,
+        0.3,
+        0
+      ],
+      "scale": [
+        0.01,
+        0.01,
+        0.01
+      ],
+      "kind": "cube",
+      "color": "#ee8fa0",
+      "visible": false
+    },
+    {
+      "id": 3425,
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "name": "FillGrain4_19",
+      "parent": 2542,
+      "position": [
+        0,
+        0.3,
+        0
+      ],
+      "scale": [
+        0.01,
+        0.01,
+        0.01
+      ],
+      "kind": "cube",
+      "color": "#ee8fa0",
+      "visible": false
+    },
+    {
+      "id": 3426,
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "name": "FillGrain4_20",
+      "parent": 2542,
+      "position": [
+        0,
+        0.3,
+        0
+      ],
+      "scale": [
+        0.01,
+        0.01,
+        0.01
+      ],
+      "kind": "cube",
+      "color": "#ee8fa0",
+      "visible": false
+    },
+    {
+      "id": 3427,
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "name": "FillGrain4_21",
+      "parent": 2542,
+      "position": [
+        0,
+        0.3,
+        0
+      ],
+      "scale": [
+        0.01,
+        0.01,
+        0.01
+      ],
+      "kind": "cube",
+      "color": "#ee8fa0",
+      "visible": false
+    },
+    {
+      "id": 3428,
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "name": "FillGrain4_22",
+      "parent": 2542,
+      "position": [
+        0,
+        0.3,
+        0
+      ],
+      "scale": [
+        0.01,
+        0.01,
+        0.01
+      ],
+      "kind": "cube",
+      "color": "#ee8fa0",
+      "visible": false
+    },
+    {
+      "id": 3429,
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "name": "FillGrain4_23",
+      "parent": 2542,
+      "position": [
+        0,
+        0.3,
+        0
+      ],
+      "scale": [
+        0.01,
+        0.01,
+        0.01
+      ],
+      "kind": "cube",
+      "color": "#ee8fa0",
+      "visible": false
+    },
+    {
+      "id": 3430,
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "name": "FillSlice0_0",
+      "parent": 2542,
+      "position": [
+        0,
+        0.3,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "kind": "empty",
+      "visible": false
+    },
+    {
+      "id": 3431,
+      "rotation": [
+        90,
+        0,
+        0
+      ],
+      "name": "BerryOut",
+      "parent": 3430,
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.036,
+        0.042,
+        0.007
+      ],
+      "kind": "cone",
+      "color": "#d3283b",
+      "detail": {
+        "segments": 16
+      }
+    },
+    {
+      "id": 3432,
+      "rotation": [
+        90,
+        0,
+        0
+      ],
+      "name": "BerryIn",
+      "parent": 3430,
+      "position": [
+        0,
+        0,
+        0.004
+      ],
+      "scale": [
+        0.022,
+        0.026,
+        0.009
+      ],
+      "kind": "cone",
+      "color": "#f7b1b4",
+      "detail": {
+        "segments": 16
+      }
+    },
+    {
+      "id": 3433,
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "name": "FillSlice1_0",
+      "parent": 2542,
+      "position": [
+        0,
+        0.3,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "kind": "empty",
+      "visible": false
+    },
+    {
+      "id": 3434,
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "name": "BananaRim",
+      "parent": 3433,
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.036,
+        0.006,
+        0.036
+      ],
+      "kind": "cylinder",
+      "color": "#e6c245",
+      "detail": {
+        "segments": 18
+      }
+    },
+    {
+      "id": 3435,
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "name": "BananaFlesh",
+      "parent": 3433,
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.03,
+        0.0075,
+        0.03
+      ],
+      "kind": "cylinder",
+      "color": "#f9efc6",
+      "detail": {
+        "segments": 18
+      }
+    },
+    {
+      "id": 3436,
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "name": "BananaCore",
+      "parent": 3433,
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.007,
+        0.0085,
+        0.007
+      ],
+      "kind": "cylinder",
+      "color": "#d9c07a",
+      "detail": {
+        "segments": 8
+      }
+    },
+    {
+      "id": 3437,
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "name": "FillSlice0_1",
+      "parent": 2542,
+      "position": [
+        0,
+        0.3,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "kind": "empty",
+      "visible": false
+    },
+    {
+      "id": 3438,
+      "rotation": [
+        90,
+        0,
+        0
+      ],
+      "name": "BerryOut",
+      "parent": 3437,
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.036,
+        0.042,
+        0.007
+      ],
+      "kind": "cone",
+      "color": "#d3283b",
+      "detail": {
+        "segments": 16
+      }
+    },
+    {
+      "id": 3439,
+      "rotation": [
+        90,
+        0,
+        0
+      ],
+      "name": "BerryIn",
+      "parent": 3437,
+      "position": [
+        0,
+        0,
+        0.004
+      ],
+      "scale": [
+        0.022,
+        0.026,
+        0.009
+      ],
+      "kind": "cone",
+      "color": "#f7b1b4",
+      "detail": {
+        "segments": 16
+      }
+    },
+    {
+      "id": 3440,
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "name": "FillSlice1_1",
+      "parent": 2542,
+      "position": [
+        0,
+        0.3,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "kind": "empty",
+      "visible": false
+    },
+    {
+      "id": 3441,
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "name": "BananaRim",
+      "parent": 3440,
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.036,
+        0.006,
+        0.036
+      ],
+      "kind": "cylinder",
+      "color": "#e6c245",
+      "detail": {
+        "segments": 18
+      }
+    },
+    {
+      "id": 3442,
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "name": "BananaFlesh",
+      "parent": 3440,
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.03,
+        0.0075,
+        0.03
+      ],
+      "kind": "cylinder",
+      "color": "#f9efc6",
+      "detail": {
+        "segments": 18
+      }
+    },
+    {
+      "id": 3443,
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "name": "BananaCore",
+      "parent": 3440,
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.007,
+        0.0085,
+        0.007
+      ],
+      "kind": "cylinder",
+      "color": "#d9c07a",
+      "detail": {
+        "segments": 8
+      }
+    },
+    {
+      "id": 3444,
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "name": "FillSlice0_2",
+      "parent": 2542,
+      "position": [
+        0,
+        0.3,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "kind": "empty",
+      "visible": false
+    },
+    {
+      "id": 3445,
+      "rotation": [
+        90,
+        0,
+        0
+      ],
+      "name": "BerryOut",
+      "parent": 3444,
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.036,
+        0.042,
+        0.007
+      ],
+      "kind": "cone",
+      "color": "#d3283b",
+      "detail": {
+        "segments": 16
+      }
+    },
+    {
+      "id": 3446,
+      "rotation": [
+        90,
+        0,
+        0
+      ],
+      "name": "BerryIn",
+      "parent": 3444,
+      "position": [
+        0,
+        0,
+        0.004
+      ],
+      "scale": [
+        0.022,
+        0.026,
+        0.009
+      ],
+      "kind": "cone",
+      "color": "#f7b1b4",
+      "detail": {
+        "segments": 16
+      }
+    },
+    {
+      "id": 3447,
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "name": "FillSlice1_2",
+      "parent": 2542,
+      "position": [
+        0,
+        0.3,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "kind": "empty",
+      "visible": false
+    },
+    {
+      "id": 3448,
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "name": "BananaRim",
+      "parent": 3447,
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.036,
+        0.006,
+        0.036
+      ],
+      "kind": "cylinder",
+      "color": "#e6c245",
+      "detail": {
+        "segments": 18
+      }
+    },
+    {
+      "id": 3449,
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "name": "BananaFlesh",
+      "parent": 3447,
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.03,
+        0.0075,
+        0.03
+      ],
+      "kind": "cylinder",
+      "color": "#f9efc6",
+      "detail": {
+        "segments": 18
+      }
+    },
+    {
+      "id": 3450,
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "name": "BananaCore",
+      "parent": 3447,
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.007,
+        0.0085,
+        0.007
+      ],
+      "kind": "cylinder",
+      "color": "#d9c07a",
+      "detail": {
+        "segments": 8
+      }
+    },
+    {
+      "id": 3451,
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "name": "FillSlice0_3",
+      "parent": 2542,
+      "position": [
+        0,
+        0.3,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "kind": "empty",
+      "visible": false
+    },
+    {
+      "id": 3452,
+      "rotation": [
+        90,
+        0,
+        0
+      ],
+      "name": "BerryOut",
+      "parent": 3451,
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.036,
+        0.042,
+        0.007
+      ],
+      "kind": "cone",
+      "color": "#d3283b",
+      "detail": {
+        "segments": 16
+      }
+    },
+    {
+      "id": 3453,
+      "rotation": [
+        90,
+        0,
+        0
+      ],
+      "name": "BerryIn",
+      "parent": 3451,
+      "position": [
+        0,
+        0,
+        0.004
+      ],
+      "scale": [
+        0.022,
+        0.026,
+        0.009
+      ],
+      "kind": "cone",
+      "color": "#f7b1b4",
+      "detail": {
+        "segments": 16
+      }
+    },
+    {
+      "id": 3454,
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "name": "FillSlice1_3",
+      "parent": 2542,
+      "position": [
+        0,
+        0.3,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "kind": "empty",
+      "visible": false
+    },
+    {
+      "id": 3455,
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "name": "BananaRim",
+      "parent": 3454,
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.036,
+        0.006,
+        0.036
+      ],
+      "kind": "cylinder",
+      "color": "#e6c245",
+      "detail": {
+        "segments": 18
+      }
+    },
+    {
+      "id": 3456,
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "name": "BananaFlesh",
+      "parent": 3454,
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.03,
+        0.0075,
+        0.03
+      ],
+      "kind": "cylinder",
+      "color": "#f9efc6",
+      "detail": {
+        "segments": 18
+      }
+    },
+    {
+      "id": 3457,
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "name": "BananaCore",
+      "parent": 3454,
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.007,
+        0.0085,
+        0.007
+      ],
+      "kind": "cylinder",
+      "color": "#d9c07a",
+      "detail": {
+        "segments": 8
+      }
+    },
+    {
+      "id": 3458,
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "name": "FillSlice0_4",
+      "parent": 2542,
+      "position": [
+        0,
+        0.3,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "kind": "empty",
+      "visible": false
+    },
+    {
+      "id": 3459,
+      "rotation": [
+        90,
+        0,
+        0
+      ],
+      "name": "BerryOut",
+      "parent": 3458,
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.036,
+        0.042,
+        0.007
+      ],
+      "kind": "cone",
+      "color": "#d3283b",
+      "detail": {
+        "segments": 16
+      }
+    },
+    {
+      "id": 3460,
+      "rotation": [
+        90,
+        0,
+        0
+      ],
+      "name": "BerryIn",
+      "parent": 3458,
+      "position": [
+        0,
+        0,
+        0.004
+      ],
+      "scale": [
+        0.022,
+        0.026,
+        0.009
+      ],
+      "kind": "cone",
+      "color": "#f7b1b4",
+      "detail": {
+        "segments": 16
+      }
+    },
+    {
+      "id": 3461,
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "name": "FillSlice1_4",
+      "parent": 2542,
+      "position": [
+        0,
+        0.3,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "kind": "empty",
+      "visible": false
+    },
+    {
+      "id": 3462,
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "name": "BananaRim",
+      "parent": 3461,
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.036,
+        0.006,
+        0.036
+      ],
+      "kind": "cylinder",
+      "color": "#e6c245",
+      "detail": {
+        "segments": 18
+      }
+    },
+    {
+      "id": 3463,
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "name": "BananaFlesh",
+      "parent": 3461,
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.03,
+        0.0075,
+        0.03
+      ],
+      "kind": "cylinder",
+      "color": "#f9efc6",
+      "detail": {
+        "segments": 18
+      }
+    },
+    {
+      "id": 3464,
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "name": "BananaCore",
+      "parent": 3461,
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.007,
+        0.0085,
+        0.007
+      ],
+      "kind": "cylinder",
+      "color": "#d9c07a",
+      "detail": {
+        "segments": 8
+      }
     }
   ]
 }
