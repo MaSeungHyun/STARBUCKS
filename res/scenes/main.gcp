@@ -3187,6 +3187,2483 @@
       "kind": "sphere",
       "color": "#ffc27a",
       "material": "materials/ghost_dome.mat"
+    },
+    {
+      "id": 3190,
+      "name": "MakeGlass",
+      "parent": 2542,
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "kind": "import",
+      "asset": "models/glass_cup.glb",
+      "visible": false
+    },
+    {
+      "id": 3191,
+      "name": "Fill0_0",
+      "parent": 2542,
+      "position": [
+        0,
+        0.05,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.16,
+        0.02,
+        0.16
+      ],
+      "kind": "cylinder",
+      "color": "#bfe6f5",
+      "material": "materials/fill_water.mat",
+      "visible": false,
+      "detail": {
+        "segments": 32
+      }
+    },
+    {
+      "id": 3194,
+      "name": "Fill1_0",
+      "parent": 2542,
+      "position": [
+        0,
+        0.05,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.16,
+        0.02,
+        0.16
+      ],
+      "kind": "cylinder",
+      "color": "#fbf6ea",
+      "material": "materials/fill_milk.mat",
+      "visible": false,
+      "detail": {
+        "segments": 32
+      }
+    },
+    {
+      "id": 3197,
+      "name": "Fill2_0",
+      "parent": 2542,
+      "position": [
+        0,
+        0.05,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.16,
+        0.02,
+        0.16
+      ],
+      "kind": "cylinder",
+      "color": "#3b2216",
+      "material": "materials/fill_coffee.mat",
+      "visible": false,
+      "detail": {
+        "segments": 32
+      }
+    },
+    {
+      "id": 3200,
+      "name": "Fill3_0",
+      "parent": 2542,
+      "position": [
+        0,
+        0.05,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.16,
+        0.02,
+        0.16
+      ],
+      "kind": "cylinder",
+      "color": "#9a5a2c",
+      "material": "materials/fill_tea.mat",
+      "visible": false,
+      "detail": {
+        "segments": 32
+      }
+    },
+    {
+      "id": 3203,
+      "name": "Fill4_0",
+      "parent": 2542,
+      "position": [
+        0,
+        0.05,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.16,
+        0.02,
+        0.16
+      ],
+      "kind": "cylinder",
+      "color": "#4a2a1c",
+      "material": "materials/fill_choco.mat",
+      "visible": false,
+      "detail": {
+        "segments": 32
+      }
+    },
+    {
+      "id": 3206,
+      "name": "Fill5_0",
+      "parent": 2542,
+      "position": [
+        0,
+        0.05,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.16,
+        0.02,
+        0.16
+      ],
+      "kind": "cylinder",
+      "color": "#d9952f",
+      "material": "materials/fill_caramel.mat",
+      "visible": false,
+      "detail": {
+        "segments": 32
+      }
+    },
+    {
+      "id": 3209,
+      "name": "Fill6_0",
+      "parent": 2542,
+      "position": [
+        0,
+        0.05,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.16,
+        0.02,
+        0.16
+      ],
+      "kind": "cylinder",
+      "color": "#7fae4a",
+      "material": "materials/fill_green.mat",
+      "visible": false,
+      "detail": {
+        "segments": 32
+      }
+    },
+    {
+      "id": 3212,
+      "name": "Fill7_0",
+      "parent": 2542,
+      "position": [
+        0,
+        0.05,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.16,
+        0.02,
+        0.16
+      ],
+      "kind": "cylinder",
+      "color": "#f08a9b",
+      "material": "materials/fill_pink.mat",
+      "visible": false,
+      "detail": {
+        "segments": 32
+      }
+    },
+    {
+      "id": 3215,
+      "name": "Fill8_0",
+      "parent": 2542,
+      "position": [
+        0,
+        0.05,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.16,
+        0.02,
+        0.16
+      ],
+      "kind": "cylinder",
+      "color": "#f6c443",
+      "material": "materials/fill_yellow.mat",
+      "visible": false,
+      "detail": {
+        "segments": 32
+      }
+    },
+    {
+      "id": 3218,
+      "name": "Fill9_0",
+      "parent": 2542,
+      "position": [
+        0,
+        0.05,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.16,
+        0.02,
+        0.16
+      ],
+      "kind": "cylinder",
+      "color": "#7b2f5e",
+      "material": "materials/fill_purple.mat",
+      "visible": false,
+      "detail": {
+        "segments": 32
+      }
+    },
+    {
+      "id": 3221,
+      "name": "Fill10_0",
+      "parent": 2542,
+      "position": [
+        0,
+        0.05,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.16,
+        0.02,
+        0.16
+      ],
+      "kind": "cylinder",
+      "color": "#f3e3c4",
+      "material": "materials/fill_foam.mat",
+      "visible": false,
+      "detail": {
+        "segments": 32
+      }
+    },
+    {
+      "id": 3222,
+      "name": "Fill10_1",
+      "parent": 2542,
+      "position": [
+        0,
+        0.05,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.16,
+        0.02,
+        0.16
+      ],
+      "kind": "cylinder",
+      "color": "#f3e3c4",
+      "material": "materials/fill_foam.mat",
+      "visible": false,
+      "detail": {
+        "segments": 32
+      }
+    },
+    {
+      "id": 3223,
+      "name": "Fill10_2",
+      "parent": 2542,
+      "position": [
+        0,
+        0.05,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.16,
+        0.02,
+        0.16
+      ],
+      "kind": "cylinder",
+      "color": "#f3e3c4",
+      "material": "materials/fill_foam.mat",
+      "visible": false,
+      "detail": {
+        "segments": 32
+      }
+    },
+    {
+      "id": 3224,
+      "name": "FillIce0",
+      "parent": 2542,
+      "position": [
+        0,
+        0.2,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.045,
+        0.045,
+        0.045
+      ],
+      "kind": "cube",
+      "color": "#d6f0ff",
+      "material": "materials/ice.mat",
+      "visible": false
+    },
+    {
+      "id": 3225,
+      "name": "FillIce1",
+      "parent": 2542,
+      "position": [
+        0,
+        0.2,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.045,
+        0.045,
+        0.045
+      ],
+      "kind": "cube",
+      "color": "#d6f0ff",
+      "material": "materials/ice.mat",
+      "visible": false
+    },
+    {
+      "id": 3226,
+      "name": "FillIce2",
+      "parent": 2542,
+      "position": [
+        0,
+        0.2,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.045,
+        0.045,
+        0.045
+      ],
+      "kind": "cube",
+      "color": "#d6f0ff",
+      "material": "materials/ice.mat",
+      "visible": false
+    },
+    {
+      "id": 3227,
+      "name": "FillIce3",
+      "parent": 2542,
+      "position": [
+        0,
+        0.2,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.045,
+        0.045,
+        0.045
+      ],
+      "kind": "cube",
+      "color": "#d6f0ff",
+      "material": "materials/ice.mat",
+      "visible": false
+    },
+    {
+      "id": 3228,
+      "name": "FillIce4",
+      "parent": 2542,
+      "position": [
+        0,
+        0.2,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.045,
+        0.045,
+        0.045
+      ],
+      "kind": "cube",
+      "color": "#d6f0ff",
+      "material": "materials/ice.mat",
+      "visible": false
+    },
+    {
+      "id": 3229,
+      "name": "FillIce5",
+      "parent": 2542,
+      "position": [
+        0,
+        0.2,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.045,
+        0.045,
+        0.045
+      ],
+      "kind": "cube",
+      "color": "#d6f0ff",
+      "material": "materials/ice.mat",
+      "visible": false
+    },
+    {
+      "id": 3230,
+      "name": "FillWhip",
+      "parent": 2542,
+      "position": [
+        0,
+        0.24,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.15,
+        0.09,
+        0.15
+      ],
+      "kind": "sphere",
+      "color": "#fffdf6",
+      "material": "materials/fill_whip.mat",
+      "visible": false
+    },
+    {
+      "id": 3231,
+      "name": "FillDot0_0",
+      "parent": 2542,
+      "position": [
+        0,
+        0.3,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.024,
+        0.02,
+        0.024
+      ],
+      "kind": "sphere",
+      "color": "#4a2a1c",
+      "material": "materials/fill_choco.mat",
+      "visible": false,
+      "detail": {
+        "segments": 12,
+        "rings": 6
+      }
+    },
+    {
+      "id": 3232,
+      "name": "FillDot0_1",
+      "parent": 2542,
+      "position": [
+        0,
+        0.3,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.024,
+        0.02,
+        0.024
+      ],
+      "kind": "sphere",
+      "color": "#4a2a1c",
+      "material": "materials/fill_choco.mat",
+      "visible": false,
+      "detail": {
+        "segments": 12,
+        "rings": 6
+      }
+    },
+    {
+      "id": 3233,
+      "name": "FillDot0_2",
+      "parent": 2542,
+      "position": [
+        0,
+        0.3,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.024,
+        0.02,
+        0.024
+      ],
+      "kind": "sphere",
+      "color": "#4a2a1c",
+      "material": "materials/fill_choco.mat",
+      "visible": false,
+      "detail": {
+        "segments": 12,
+        "rings": 6
+      }
+    },
+    {
+      "id": 3234,
+      "name": "FillDot0_3",
+      "parent": 2542,
+      "position": [
+        0,
+        0.3,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.024,
+        0.02,
+        0.024
+      ],
+      "kind": "sphere",
+      "color": "#4a2a1c",
+      "material": "materials/fill_choco.mat",
+      "visible": false,
+      "detail": {
+        "segments": 12,
+        "rings": 6
+      }
+    },
+    {
+      "id": 3235,
+      "name": "FillDot1_0",
+      "parent": 2542,
+      "position": [
+        0,
+        0.3,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.024,
+        0.02,
+        0.024
+      ],
+      "kind": "sphere",
+      "color": "#d9952f",
+      "material": "materials/fill_caramel.mat",
+      "visible": false,
+      "detail": {
+        "segments": 12,
+        "rings": 6
+      }
+    },
+    {
+      "id": 3236,
+      "name": "FillDot1_1",
+      "parent": 2542,
+      "position": [
+        0,
+        0.3,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.024,
+        0.02,
+        0.024
+      ],
+      "kind": "sphere",
+      "color": "#d9952f",
+      "material": "materials/fill_caramel.mat",
+      "visible": false,
+      "detail": {
+        "segments": 12,
+        "rings": 6
+      }
+    },
+    {
+      "id": 3237,
+      "name": "FillDot1_2",
+      "parent": 2542,
+      "position": [
+        0,
+        0.3,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.024,
+        0.02,
+        0.024
+      ],
+      "kind": "sphere",
+      "color": "#d9952f",
+      "material": "materials/fill_caramel.mat",
+      "visible": false,
+      "detail": {
+        "segments": 12,
+        "rings": 6
+      }
+    },
+    {
+      "id": 3238,
+      "name": "FillDot1_3",
+      "parent": 2542,
+      "position": [
+        0,
+        0.3,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.024,
+        0.02,
+        0.024
+      ],
+      "kind": "sphere",
+      "color": "#d9952f",
+      "material": "materials/fill_caramel.mat",
+      "visible": false,
+      "detail": {
+        "segments": 12,
+        "rings": 6
+      }
+    },
+    {
+      "id": 3239,
+      "name": "FillDot2_0",
+      "parent": 2542,
+      "position": [
+        0,
+        0.3,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.024,
+        0.02,
+        0.024
+      ],
+      "kind": "sphere",
+      "color": "#f08a9b",
+      "material": "materials/fill_pink.mat",
+      "visible": false,
+      "detail": {
+        "segments": 12,
+        "rings": 6
+      }
+    },
+    {
+      "id": 3240,
+      "name": "FillDot2_1",
+      "parent": 2542,
+      "position": [
+        0,
+        0.3,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.024,
+        0.02,
+        0.024
+      ],
+      "kind": "sphere",
+      "color": "#f08a9b",
+      "material": "materials/fill_pink.mat",
+      "visible": false,
+      "detail": {
+        "segments": 12,
+        "rings": 6
+      }
+    },
+    {
+      "id": 3241,
+      "name": "FillDot2_2",
+      "parent": 2542,
+      "position": [
+        0,
+        0.3,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.024,
+        0.02,
+        0.024
+      ],
+      "kind": "sphere",
+      "color": "#f08a9b",
+      "material": "materials/fill_pink.mat",
+      "visible": false,
+      "detail": {
+        "segments": 12,
+        "rings": 6
+      }
+    },
+    {
+      "id": 3242,
+      "name": "FillDot2_3",
+      "parent": 2542,
+      "position": [
+        0,
+        0.3,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.024,
+        0.02,
+        0.024
+      ],
+      "kind": "sphere",
+      "color": "#f08a9b",
+      "material": "materials/fill_pink.mat",
+      "visible": false,
+      "detail": {
+        "segments": 12,
+        "rings": 6
+      }
+    },
+    {
+      "id": 3243,
+      "name": "FillDot3_0",
+      "parent": 2542,
+      "position": [
+        0,
+        0.3,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.024,
+        0.02,
+        0.024
+      ],
+      "kind": "sphere",
+      "color": "#7fae4a",
+      "material": "materials/fill_green.mat",
+      "visible": false,
+      "detail": {
+        "segments": 12,
+        "rings": 6
+      }
+    },
+    {
+      "id": 3244,
+      "name": "FillDot3_1",
+      "parent": 2542,
+      "position": [
+        0,
+        0.3,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.024,
+        0.02,
+        0.024
+      ],
+      "kind": "sphere",
+      "color": "#7fae4a",
+      "material": "materials/fill_green.mat",
+      "visible": false,
+      "detail": {
+        "segments": 12,
+        "rings": 6
+      }
+    },
+    {
+      "id": 3245,
+      "name": "FillDot3_2",
+      "parent": 2542,
+      "position": [
+        0,
+        0.3,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.024,
+        0.02,
+        0.024
+      ],
+      "kind": "sphere",
+      "color": "#7fae4a",
+      "material": "materials/fill_green.mat",
+      "visible": false,
+      "detail": {
+        "segments": 12,
+        "rings": 6
+      }
+    },
+    {
+      "id": 3246,
+      "name": "FillDot3_3",
+      "parent": 2542,
+      "position": [
+        0,
+        0.3,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.024,
+        0.02,
+        0.024
+      ],
+      "kind": "sphere",
+      "color": "#7fae4a",
+      "material": "materials/fill_green.mat",
+      "visible": false,
+      "detail": {
+        "segments": 12,
+        "rings": 6
+      }
+    },
+    {
+      "id": 3247,
+      "name": "Mix0",
+      "parent": 2542,
+      "position": [
+        0,
+        0.05,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.16,
+        0.02,
+        0.16
+      ],
+      "kind": "cylinder",
+      "color": "#3c2316",
+      "material": "materials/mix_0.mat",
+      "visible": false,
+      "detail": {
+        "segments": 32
+      }
+    },
+    {
+      "id": 3248,
+      "name": "Mix1",
+      "parent": 2542,
+      "position": [
+        0,
+        0.05,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.16,
+        0.02,
+        0.16
+      ],
+      "kind": "cylinder",
+      "color": "#fbf6ea",
+      "material": "materials/mix_1.mat",
+      "visible": false,
+      "detail": {
+        "segments": 32
+      }
+    },
+    {
+      "id": 3249,
+      "name": "Mix2",
+      "parent": 2542,
+      "position": [
+        0,
+        0.05,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.16,
+        0.02,
+        0.16
+      ],
+      "kind": "cylinder",
+      "color": "#d99631",
+      "material": "materials/mix_2.mat",
+      "visible": false,
+      "detail": {
+        "segments": 32
+      }
+    },
+    {
+      "id": 3250,
+      "name": "Mix3",
+      "parent": 2542,
+      "position": [
+        0,
+        0.05,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.16,
+        0.02,
+        0.16
+      ],
+      "kind": "cylinder",
+      "color": "#8a989c",
+      "material": "materials/mix_3.mat",
+      "visible": false,
+      "detail": {
+        "segments": 32
+      }
+    },
+    {
+      "id": 3251,
+      "name": "Mix4",
+      "parent": 2542,
+      "position": [
+        0,
+        0.05,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.16,
+        0.02,
+        0.16
+      ],
+      "kind": "cylinder",
+      "color": "#ef8b9b",
+      "material": "materials/mix_4.mat",
+      "visible": false,
+      "detail": {
+        "segments": 32
+      }
+    },
+    {
+      "id": 3252,
+      "name": "Mix5",
+      "parent": 2542,
+      "position": [
+        0,
+        0.05,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.16,
+        0.02,
+        0.16
+      ],
+      "kind": "cylinder",
+      "color": "#735e50",
+      "material": "materials/mix_5.mat",
+      "visible": false,
+      "detail": {
+        "segments": 32
+      }
+    },
+    {
+      "id": 3253,
+      "name": "Mix6",
+      "parent": 2542,
+      "position": [
+        0,
+        0.05,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.16,
+        0.02,
+        0.16
+      ],
+      "kind": "cylinder",
+      "color": "#f7d276",
+      "material": "materials/mix_6.mat",
+      "visible": false,
+      "detail": {
+        "segments": 32
+      }
+    },
+    {
+      "id": 3254,
+      "name": "Mix7",
+      "parent": 2542,
+      "position": [
+        0,
+        0.05,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.16,
+        0.02,
+        0.16
+      ],
+      "kind": "cylinder",
+      "color": "#b7c7c8",
+      "material": "materials/mix_7.mat",
+      "visible": false,
+      "detail": {
+        "segments": 32
+      }
+    },
+    {
+      "id": 3255,
+      "name": "Mix8",
+      "parent": 2542,
+      "position": [
+        0,
+        0.05,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.16,
+        0.02,
+        0.16
+      ],
+      "kind": "cylinder",
+      "color": "#82ae4a",
+      "material": "materials/mix_8.mat",
+      "visible": false,
+      "detail": {
+        "segments": 32
+      }
+    },
+    {
+      "id": 3256,
+      "name": "Mix9",
+      "parent": 2542,
+      "position": [
+        0,
+        0.05,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.16,
+        0.02,
+        0.16
+      ],
+      "kind": "cylinder",
+      "color": "#c4a37b",
+      "material": "materials/mix_9.mat",
+      "visible": false,
+      "detail": {
+        "segments": 32
+      }
+    },
+    {
+      "id": 3257,
+      "name": "Mix10",
+      "parent": 2542,
+      "position": [
+        0,
+        0.05,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.16,
+        0.02,
+        0.16
+      ],
+      "kind": "cylinder",
+      "color": "#ab6541",
+      "material": "materials/mix_10.mat",
+      "visible": false,
+      "detail": {
+        "segments": 32
+      }
+    },
+    {
+      "id": 3258,
+      "name": "Mix11",
+      "parent": 2542,
+      "position": [
+        0,
+        0.05,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.16,
+        0.02,
+        0.16
+      ],
+      "kind": "cylinder",
+      "color": "#f5c3c0",
+      "material": "materials/mix_11.mat",
+      "visible": false,
+      "detail": {
+        "segments": 32
+      }
+    },
+    {
+      "id": 3259,
+      "name": "Mix12",
+      "parent": 2542,
+      "position": [
+        0,
+        0.05,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.16,
+        0.02,
+        0.16
+      ],
+      "kind": "cylinder",
+      "color": "#917e6f",
+      "material": "materials/mix_12.mat",
+      "visible": false,
+      "detail": {
+        "segments": 32
+      }
+    },
+    {
+      "id": 3260,
+      "name": "Mix13",
+      "parent": 2542,
+      "position": [
+        0,
+        0.05,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.16,
+        0.02,
+        0.16
+      ],
+      "kind": "cylinder",
+      "color": "#f5c343",
+      "material": "materials/mix_13.mat",
+      "visible": false,
+      "detail": {
+        "segments": 32
+      }
+    },
+    {
+      "id": 3261,
+      "name": "Mix14",
+      "parent": 2542,
+      "position": [
+        0,
+        0.05,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.16,
+        0.02,
+        0.16
+      ],
+      "kind": "cylinder",
+      "color": "#9ec99d",
+      "material": "materials/mix_14.mat",
+      "visible": false,
+      "detail": {
+        "segments": 32
+      }
+    },
+    {
+      "id": 3262,
+      "name": "Mix15",
+      "parent": 2542,
+      "position": [
+        0,
+        0.05,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.16,
+        0.02,
+        0.16
+      ],
+      "kind": "cylinder",
+      "color": "#bfe6f5",
+      "material": "materials/mix_15.mat",
+      "visible": false,
+      "detail": {
+        "segments": 32
+      }
+    },
+    {
+      "id": 3263,
+      "name": "Mix16",
+      "parent": 2542,
+      "position": [
+        0,
+        0.05,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.16,
+        0.02,
+        0.16
+      ],
+      "kind": "cylinder",
+      "color": "#bf979f",
+      "material": "materials/mix_16.mat",
+      "visible": false,
+      "detail": {
+        "segments": 32
+      }
+    },
+    {
+      "id": 3264,
+      "name": "Mix17",
+      "parent": 2542,
+      "position": [
+        0,
+        0.05,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.16,
+        0.02,
+        0.16
+      ],
+      "kind": "cylinder",
+      "color": "#7a4824",
+      "material": "materials/mix_17.mat",
+      "visible": false,
+      "detail": {
+        "segments": 32
+      }
+    },
+    {
+      "id": 3265,
+      "name": "Mix18",
+      "parent": 2542,
+      "position": [
+        0,
+        0.05,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.16,
+        0.02,
+        0.16
+      ],
+      "kind": "cylinder",
+      "color": "#d9cfa7",
+      "material": "materials/mix_18.mat",
+      "visible": false,
+      "detail": {
+        "segments": 32
+      }
+    },
+    {
+      "id": 3266,
+      "name": "Mix19",
+      "parent": 2542,
+      "position": [
+        0,
+        0.05,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.16,
+        0.02,
+        0.16
+      ],
+      "kind": "cylinder",
+      "color": "#7b2f5e",
+      "material": "materials/mix_19.mat",
+      "visible": false,
+      "detail": {
+        "segments": 32
+      }
+    },
+    {
+      "id": 3267,
+      "name": "Mix20",
+      "parent": 2542,
+      "position": [
+        0,
+        0.05,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.16,
+        0.02,
+        0.16
+      ],
+      "kind": "cylinder",
+      "color": "#c87564",
+      "material": "materials/mix_20.mat",
+      "visible": false,
+      "detail": {
+        "segments": 32
+      }
+    },
+    {
+      "id": 3268,
+      "name": "Mix21",
+      "parent": 2542,
+      "position": [
+        0,
+        0.05,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.16,
+        0.02,
+        0.16
+      ],
+      "kind": "cylinder",
+      "color": "#aeb647",
+      "material": "materials/mix_21.mat",
+      "visible": false,
+      "detail": {
+        "segments": 32
+      }
+    },
+    {
+      "id": 3269,
+      "name": "Mix22",
+      "parent": 2542,
+      "position": [
+        0,
+        0.05,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.16,
+        0.02,
+        0.16
+      ],
+      "kind": "cylinder",
+      "color": "#e2dfc8",
+      "material": "materials/mix_22.mat",
+      "visible": false,
+      "detail": {
+        "segments": 32
+      }
+    },
+    {
+      "id": 3270,
+      "name": "Mix23",
+      "parent": 2542,
+      "position": [
+        0,
+        0.05,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.16,
+        0.02,
+        0.16
+      ],
+      "kind": "cylinder",
+      "color": "#f0ac6d",
+      "material": "materials/mix_23.mat",
+      "visible": false,
+      "detail": {
+        "segments": 32
+      }
+    },
+    {
+      "id": 3271,
+      "name": "Mix24",
+      "parent": 2542,
+      "position": [
+        0,
+        0.05,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.16,
+        0.02,
+        0.16
+      ],
+      "kind": "cylinder",
+      "color": "#523c30",
+      "material": "materials/mix_24.mat",
+      "visible": false,
+      "detail": {
+        "segments": 32
+      }
+    },
+    {
+      "id": 3272,
+      "name": "Mix25",
+      "parent": 2542,
+      "position": [
+        0,
+        0.05,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.16,
+        0.02,
+        0.16
+      ],
+      "kind": "cylinder",
+      "color": "#9b5b2c",
+      "material": "materials/mix_25.mat",
+      "visible": false,
+      "detail": {
+        "segments": 32
+      }
+    },
+    {
+      "id": 3273,
+      "name": "Mix26",
+      "parent": 2542,
+      "position": [
+        0,
+        0.05,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.16,
+        0.02,
+        0.16
+      ],
+      "kind": "cylinder",
+      "color": "#e997a8",
+      "material": "materials/mix_26.mat",
+      "visible": false,
+      "detail": {
+        "segments": 32
+      }
+    },
+    {
+      "id": 3274,
+      "name": "Mix27",
+      "parent": 2542,
+      "position": [
+        0,
+        0.05,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.16,
+        0.02,
+        0.16
+      ],
+      "kind": "cylinder",
+      "color": "#a19082",
+      "material": "materials/mix_27.mat",
+      "visible": false,
+      "detail": {
+        "segments": 32
+      }
+    },
+    {
+      "id": 3275,
+      "name": "Mix28",
+      "parent": 2542,
+      "position": [
+        0,
+        0.05,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.16,
+        0.02,
+        0.16
+      ],
+      "kind": "cylinder",
+      "color": "#b9aea1",
+      "material": "materials/mix_28.mat",
+      "visible": false,
+      "detail": {
+        "segments": 32
+      }
+    },
+    {
+      "id": 3276,
+      "name": "Mix29",
+      "parent": 2542,
+      "position": [
+        0,
+        0.05,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.16,
+        0.02,
+        0.16
+      ],
+      "kind": "cylinder",
+      "color": "#4a2d1b",
+      "material": "materials/mix_29.mat",
+      "visible": false,
+      "detail": {
+        "segments": 32
+      }
+    },
+    {
+      "id": 3277,
+      "name": "Mix30",
+      "parent": 2542,
+      "position": [
+        0,
+        0.05,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.16,
+        0.02,
+        0.16
+      ],
+      "kind": "cylinder",
+      "color": "#d9cbc0",
+      "material": "materials/mix_30.mat",
+      "visible": false,
+      "detail": {
+        "segments": 32
+      }
+    },
+    {
+      "id": 3278,
+      "name": "Mix31",
+      "parent": 2542,
+      "position": [
+        0,
+        0.05,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.16,
+        0.02,
+        0.16
+      ],
+      "kind": "cylinder",
+      "color": "#96c286",
+      "material": "materials/mix_31.mat",
+      "visible": false,
+      "detail": {
+        "segments": 32
+      }
+    },
+    {
+      "id": 3279,
+      "name": "Mix32",
+      "parent": 2542,
+      "position": [
+        0,
+        0.05,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.16,
+        0.02,
+        0.16
+      ],
+      "kind": "cylinder",
+      "color": "#b47752",
+      "material": "materials/mix_32.mat",
+      "visible": false,
+      "detail": {
+        "segments": 32
+      }
+    },
+    {
+      "id": 3280,
+      "name": "Mix33",
+      "parent": 2542,
+      "position": [
+        0,
+        0.05,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.16,
+        0.02,
+        0.16
+      ],
+      "kind": "cylinder",
+      "color": "#747676",
+      "material": "materials/mix_33.mat",
+      "visible": false,
+      "detail": {
+        "segments": 32
+      }
+    },
+    {
+      "id": 3281,
+      "name": "Mix34",
+      "parent": 2542,
+      "position": [
+        0,
+        0.05,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.16,
+        0.02,
+        0.16
+      ],
+      "kind": "cylinder",
+      "color": "#eca68d",
+      "material": "materials/mix_34.mat",
+      "visible": false,
+      "detail": {
+        "segments": 32
+      }
+    },
+    {
+      "id": 3282,
+      "name": "Mix35",
+      "parent": 2542,
+      "position": [
+        0,
+        0.05,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.16,
+        0.02,
+        0.16
+      ],
+      "kind": "cylinder",
+      "color": "#cf8d84",
+      "material": "materials/mix_35.mat",
+      "visible": false,
+      "detail": {
+        "segments": 32
+      }
+    },
+    {
+      "id": 3283,
+      "name": "Mix36",
+      "parent": 2542,
+      "position": [
+        0,
+        0.05,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.16,
+        0.02,
+        0.16
+      ],
+      "kind": "cylinder",
+      "color": "#cda963",
+      "material": "materials/mix_36.mat",
+      "visible": false,
+      "detail": {
+        "segments": 32
+      }
+    },
+    {
+      "id": 3284,
+      "name": "Mix37",
+      "parent": 2542,
+      "position": [
+        0,
+        0.05,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.16,
+        0.02,
+        0.16
+      ],
+      "kind": "cylinder",
+      "color": "#f5e8d3",
+      "material": "materials/mix_37.mat",
+      "visible": false,
+      "detail": {
+        "segments": 32
+      }
+    },
+    {
+      "id": 3285,
+      "name": "Mix38",
+      "parent": 2542,
+      "position": [
+        0,
+        0.05,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.16,
+        0.02,
+        0.16
+      ],
+      "kind": "cylinder",
+      "color": "#f6d78c",
+      "material": "materials/mix_38.mat",
+      "visible": false,
+      "detail": {
+        "segments": 32
+      }
+    },
+    {
+      "id": 3286,
+      "name": "Mix39",
+      "parent": 2542,
+      "position": [
+        0,
+        0.05,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.16,
+        0.02,
+        0.16
+      ],
+      "kind": "cylinder",
+      "color": "#c38d6a",
+      "material": "materials/mix_39.mat",
+      "visible": false,
+      "detail": {
+        "segments": 32
+      }
+    },
+    {
+      "id": 3287,
+      "name": "Mix40",
+      "parent": 2542,
+      "position": [
+        0,
+        0.05,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.16,
+        0.02,
+        0.16
+      ],
+      "kind": "cylinder",
+      "color": "#eedbb7",
+      "material": "materials/mix_40.mat",
+      "visible": false,
+      "detail": {
+        "segments": 32
+      }
+    },
+    {
+      "id": 3288,
+      "name": "Mix41",
+      "parent": 2542,
+      "position": [
+        0,
+        0.05,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.16,
+        0.02,
+        0.16
+      ],
+      "kind": "cylinder",
+      "color": "#7f6b5e",
+      "material": "materials/mix_41.mat",
+      "visible": false,
+      "detail": {
+        "segments": 32
+      }
+    },
+    {
+      "id": 3289,
+      "name": "Mix42",
+      "parent": 2542,
+      "position": [
+        0,
+        0.05,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.16,
+        0.02,
+        0.16
+      ],
+      "kind": "cylinder",
+      "color": "#afa192",
+      "material": "materials/mix_42.mat",
+      "visible": false,
+      "detail": {
+        "segments": 32
+      }
+    },
+    {
+      "id": 3290,
+      "name": "Mix43",
+      "parent": 2542,
+      "position": [
+        0,
+        0.05,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.16,
+        0.02,
+        0.16
+      ],
+      "kind": "cylinder",
+      "color": "#86b45c",
+      "material": "materials/mix_43.mat",
+      "visible": false,
+      "detail": {
+        "segments": 32
+      }
+    },
+    {
+      "id": 3291,
+      "name": "Mix44",
+      "parent": 2542,
+      "position": [
+        0,
+        0.05,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.16,
+        0.02,
+        0.16
+      ],
+      "kind": "cylinder",
+      "color": "#f4bc54",
+      "material": "materials/mix_44.mat",
+      "visible": false,
+      "detail": {
+        "segments": 32
+      }
+    },
+    {
+      "id": 3292,
+      "name": "Mix45",
+      "parent": 2542,
+      "position": [
+        0,
+        0.05,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.16,
+        0.02,
+        0.16
+      ],
+      "kind": "cylinder",
+      "color": "#634f43",
+      "material": "materials/mix_45.mat",
+      "visible": false,
+      "detail": {
+        "segments": 32
+      }
+    },
+    {
+      "id": 3293,
+      "name": "Mix46",
+      "parent": 2542,
+      "position": [
+        0,
+        0.05,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.16,
+        0.02,
+        0.16
+      ],
+      "kind": "cylinder",
+      "color": "#cabeb1",
+      "material": "materials/mix_46.mat",
+      "visible": false,
+      "detail": {
+        "segments": 32
+      }
+    },
+    {
+      "id": 3294,
+      "name": "Mix47",
+      "parent": 2542,
+      "position": [
+        0,
+        0.05,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.16,
+        0.02,
+        0.16
+      ],
+      "kind": "cylinder",
+      "color": "#a9d3ba",
+      "material": "materials/mix_47.mat",
+      "visible": false,
+      "detail": {
+        "segments": 32
+      }
+    },
+    {
+      "id": 3295,
+      "parent": 2542,
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "visible": false,
+      "name": "FillPuff0",
+      "position": [
+        0,
+        0.3,
+        0
+      ],
+      "scale": [
+        0.03,
+        0.03,
+        0.03
+      ],
+      "kind": "sphere",
+      "color": "#ffffff",
+      "material": "materials/fill_puff.mat",
+      "detail": {
+        "segments": 12,
+        "rings": 8
+      }
+    },
+    {
+      "id": 3296,
+      "parent": 2542,
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "visible": false,
+      "name": "FillPuff1",
+      "position": [
+        0,
+        0.3,
+        0
+      ],
+      "scale": [
+        0.03,
+        0.03,
+        0.03
+      ],
+      "kind": "sphere",
+      "color": "#ffffff",
+      "material": "materials/fill_puff.mat",
+      "detail": {
+        "segments": 12,
+        "rings": 8
+      }
+    },
+    {
+      "id": 3297,
+      "parent": 2542,
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "visible": false,
+      "name": "FillPuff2",
+      "position": [
+        0,
+        0.3,
+        0
+      ],
+      "scale": [
+        0.03,
+        0.03,
+        0.03
+      ],
+      "kind": "sphere",
+      "color": "#ffffff",
+      "material": "materials/fill_puff.mat",
+      "detail": {
+        "segments": 12,
+        "rings": 8
+      }
+    },
+    {
+      "id": 3298,
+      "parent": 2542,
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "visible": false,
+      "name": "FillPuff3",
+      "position": [
+        0,
+        0.3,
+        0
+      ],
+      "scale": [
+        0.03,
+        0.03,
+        0.03
+      ],
+      "kind": "sphere",
+      "color": "#ffffff",
+      "material": "materials/fill_puff.mat",
+      "detail": {
+        "segments": 12,
+        "rings": 8
+      }
+    },
+    {
+      "id": 3299,
+      "parent": 2542,
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "visible": false,
+      "name": "FillPuff4",
+      "position": [
+        0,
+        0.3,
+        0
+      ],
+      "scale": [
+        0.03,
+        0.03,
+        0.03
+      ],
+      "kind": "sphere",
+      "color": "#ffffff",
+      "material": "materials/fill_puff.mat",
+      "detail": {
+        "segments": 12,
+        "rings": 8
+      }
+    },
+    {
+      "id": 3300,
+      "parent": 2542,
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "visible": false,
+      "name": "FillStick",
+      "position": [
+        0,
+        0.2,
+        0
+      ],
+      "scale": [
+        0.012,
+        0.3,
+        0.012
+      ],
+      "kind": "cylinder",
+      "color": "#cfd3d8",
+      "material": "materials/fill_steel.mat",
+      "detail": {
+        "segments": 10
+      }
+    },
+    {
+      "id": 3301,
+      "parent": 2542,
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "visible": false,
+      "name": "FillBag",
+      "position": [
+        0.03,
+        0.2,
+        0
+      ],
+      "scale": [
+        0.036,
+        0.046,
+        0.012
+      ],
+      "kind": "cube",
+      "color": "#b98a4e",
+      "material": "materials/fill_teabag.mat"
     }
   ]
 }
