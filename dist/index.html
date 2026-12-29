@@ -31,6 +31,49 @@
     <script>
       if ("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.register("/sw.js"));
     </script>
+    <style>
+      #loading { position: fixed; inset: 0; z-index: 9999; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px;
+        background: #1c120d; color: #f3e6d8; font: 600 16px system-ui, sans-serif; transition: opacity 0.35s; }
+      #loading img { width: 96px; height: 96px; border-radius: 24px; animation: loading-bob 1.2s ease-in-out infinite; }
+      #loading .bar { width: min(220px, 60vw); height: 8px; border-radius: 4px; background: rgba(255, 255, 255, 0.14); overflow: hidden; }
+      #loading .bar i { display: block; width: 4%; height: 100%; border-radius: 4px; background: #00a862; transition: width 0.3s; }
+      @keyframes loading-bob { 50% { transform: translateY(-8px); } }
+    </style>
+    <script>
+      (() => {
+        const el = document.createElement("div");
+        el.id = "loading";
+        el.innerHTML = '<img src="/icon-192.png" alt="" /><div>가게 문을 여는 중…</div><div class="bar"><i></i></div>';
+        const mount = () => document.body.appendChild(el);
+        if (document.body) mount();
+        else addEventListener("DOMContentLoaded", mount);
+        const seen = new Set();
+        let done = false;
+        const finish = () => {
+          if (done) return;
+          done = true;
+          el.querySelector("i").style.width = "100%";
+          setTimeout(() => {
+            el.style.opacity = "0";
+            setTimeout(() => el.remove(), 400);
+          }, 250);
+        };
+        const read = (list) => {
+          for (const entry of list.getEntries()) {
+            const name = entry.name.split("?")[0].split("/").pop();
+            if (name.endsWith(".glb")) seen.add(name);
+            if (name === "scripts.wasm") finish();
+          }
+          if (!done) el.querySelector("i").style.width = Math.min(95, 4 + (seen.size / 8) * 91) + "%";
+        };
+        try {
+          new PerformanceObserver(read).observe({ type: "resource", buffered: true });
+        } catch {
+          finish();
+        }
+        setTimeout(finish, 120000); // 무슨 일이 있어도 화면을 영영 덮어 두지는 않는다
+      })();
+    </script>
     <!-- pwa:end -->
   </head>
   <body>

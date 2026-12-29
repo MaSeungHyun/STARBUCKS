@@ -16,6 +16,56 @@ const dist = join(here, "..", "dist");
 const FILES = ["manifest.webmanifest", "sw.js", "icon-192.png", "icon-512.png", "icon-maskable-512.png", "og.png"];
 // 메신저와 SNS는 썸네일을 주소별로 오래 기억한다. 그림이 바뀌면 주소도 바뀌도록 파일 내용에서 뽑은 꼬리표를 붙인다.
 const OG_VERSION = createHash("sha1").update(await readFile(join(here, "og.png"))).digest("hex").slice(0, 8);
+// 로딩 화면: 엔진은 모델을 받는 대로 그려서, 스크립트가 손님을 숨기기 전까지 모델이 제자리가 아닌 곳에 보인다.
+// 스크립트(scripts.wasm)는 모델을 다 받은 뒤에 받으므로, 그것을 받을 때까지 화면을 덮고 받은 모델 수로 진행을 보여 준다.
+// 색은 게임이 시작할 때 덮는 어둠(main.cpp의 drawIntro)과 같아서 이어져 보인다.
+const player = JSON.parse(await readFile(join(dist, "player.json"), "utf8"));
+const scene = JSON.parse(await readFile(join(dist, "projects", player.project, player.scene), "utf8"));
+const MODELS = new Set(scene.entities.map((e) => (e.asset ?? "").split("?")[0].split("/").pop()).filter(Boolean)).size;
+const LOADING = `    <style>
+      #loading { position: fixed; inset: 0; z-index: 9999; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px;
+        background: #1c120d; color: #f3e6d8; font: 600 16px system-ui, sans-serif; transition: opacity 0.35s; }
+      #loading img { width: 96px; height: 96px; border-radius: 24px; animation: loading-bob 1.2s ease-in-out infinite; }
+      #loading .bar { width: min(220px, 60vw); height: 8px; border-radius: 4px; background: rgba(255, 255, 255, 0.14); overflow: hidden; }
+      #loading .bar i { display: block; width: 4%; height: 100%; border-radius: 4px; background: #00a862; transition: width 0.3s; }
+      @keyframes loading-bob { 50% { transform: translateY(-8px); } }
+    </style>
+    <script>
+      (() => {
+        const el = document.createElement("div");
+        el.id = "loading";
+        el.innerHTML = '<img src="/icon-192.png" alt="" /><div>가게 문을 여는 중…</div><div class="bar"><i></i></div>';
+        const mount = () => document.body.appendChild(el);
+        if (document.body) mount();
+        else addEventListener("DOMContentLoaded", mount);
+        const seen = new Set();
+        let done = false;
+        const finish = () => {
+          if (done) return;
+          done = true;
+          el.querySelector("i").style.width = "100%";
+          setTimeout(() => {
+            el.style.opacity = "0";
+            setTimeout(() => el.remove(), 400);
+          }, 250);
+        };
+        const read = (list) => {
+          for (const entry of list.getEntries()) {
+            const name = entry.name.split("?")[0].split("/").pop();
+            if (name.endsWith(".glb")) seen.add(name);
+            if (name === "scripts.wasm") finish();
+          }
+          if (!done) el.querySelector("i").style.width = Math.min(95, 4 + (seen.size / ${MODELS}) * 91) + "%";
+        };
+        try {
+          new PerformanceObserver(read).observe({ type: "resource", buffered: true });
+        } catch {
+          finish();
+        }
+        setTimeout(finish, 120000); // 무슨 일이 있어도 화면을 영영 덮어 두지는 않는다
+      })();
+    </script>
+`;
 const START = "    <!-- pwa:start -->\n";
 const END = "    <!-- pwa:end -->\n";
 const HEAD = `${START}    <link rel="icon" type="image/png" href="/icon-192.png" />
@@ -38,11 +88,11 @@ const HEAD = `${START}    <link rel="icon" type="image/png" href="/icon-192.png"
     <script>
       if ("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.register("/sw.js"));
     </script>
-${END}`;
+${LOADING}${END}`;
 
 for (const name of FILES) await copyFile(join(here, name), join(dist, name));
 const page = join(dist, "index.html");
-let html = await readFile(page, "utf8");
+let html = (await readFile(page, "utf8")).replace(/\r\n/g, "\n"); // git이 줄바꿈을 CRLF로 바꿔 놓았어도 표시를 찾는다
 // 앞서 넣은 것이 있으면 걷어 내고 다시 넣는다.
 const from = html.indexOf(START);
 const to = html.indexOf(END);
