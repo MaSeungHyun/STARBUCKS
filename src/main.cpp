@@ -9,8 +9,9 @@
 //   Usagi                 바리스타 (애니메이션 Idle / Jump)
 //   UsagiOutfit           바리스타의 앞치마·모자·이름표 (Usagi와 같은 자리에 맞춰 움직인다)
 //   CamRig > MainCamera   카운터 안쪽에서 손님 쪽을 보는 카메라
-//   Cust1 ~ Cust5         손님 (같은 우사기 모델, 애니메이션 Idle / Run)
-//   Cust1Cup ~ Cust5Cup   손님이 받아 가는 컵
+//   Cust1 ~ Cust14        손님 (1·3은 우사기, 2·4는 쿠리만쥬, 5·6은 노란 패딩 친구, 7·8은 치이카와, 9·10은 랏코, 11·12는 트리 우사기, 13·14는 유령 우사기 모델. 애니메이션 Idle / Run)
+//   GhostLight, GhostDome 유령 우사기가 나타날 때 들고 오는 조명과 그 빛의 반구 (평소에는 숨긴다)
+//   Cust1Cup ~ Cust14Cup  예전에 손님이 받아 가던 컵 (지금은 쓰지 않고 늘 숨긴다)
 //   MakeCup, MakeCupBand, MakeCupLid   만들고 있는 컵
 //   SfxArrive, SfxWrong, SfxLeave, SfxOver   효과음 (오디오 소스). 배경 음악은 Music이 스스로 튼다
 #include "hyreal.h"
@@ -34,6 +35,9 @@ const char* FONT = "system-ui, 'Malgun Gothic', sans-serif";
 // 카메라. start()에서 씬의 CamRig / MainCamera에 그대로 넣는다. 시야각만은 씬의 MainCamera(fov)와 맞춰 둔다.
 // 손님(키 1 m)이 카운터(1.08 m) 너머로 보이도록 높은 데서 내려다본다.
 const float CAM_X = -2.6f, CAM_Y = 3.5f, CAM_Z = -5.9f, CAM_PITCH = -34.0f, CAM_FOV = 55.0f;
+// 세로 화면은 좌우가 좁고 아래 절반을 패널이 덮는다. 더 뒤에서 덜 숙여 보아, 바리스타와 손님이 패널 위쪽에 함께 들어오게 한다
+// 높이는 가로와 같게 둔다: 3.8 m쯤에 낮은 천장이 있어, 더 올리면 카메라가 그 위로 들어가 화면이 가려진다
+const float PORT_CAM_X = -2.0f, PORT_CAM_Y = 3.5f, PORT_CAM_Z = -7.8f, PORT_CAM_PITCH = -28.5f;
 
 const float USAGI_X = -2.6f, USAGI_Y = 0.641f, USAGI_Z = -3.0f;  // 발판(0.35 m) 위. 0.291은 모델의 발 높이
 const float JUMP_TIME = 0.85f;
@@ -42,13 +46,14 @@ const float CUP_X = -1.95f, CUP_Z = -2.15f;                      // 만드는 �
 const float SERVE_Z = -1.6f;                                     // 손님에게 내주는 자리 (카운터 앞쪽 끝)
 const float NEXT_CUSTOMER = 3.0f;                                // 줄에 자리가 난 뒤 다음 손님이 들어오기까지 (초)
 const float LEAVE_SIDE = 0.5f;                                   // 나가는 손님이 들어오는 길에서 비켜 가는 정도 (m, 문 쪽으로)
-const float QUEUE_GAP = 1.2f;                                    // 줄 선 손님과 앞 손님 사이 (m). 걸어 들어오는 길 위에 선다
+const float QUEUE_GAP = 1.8f;                                    // 줄 선 손님과 앞 손님 사이 (m). 걸어 들어오는 길 위에 선다
 const int NSLOT = 3;
 const float SLOT_X[NSLOT] = {-2.5f, -3.6f, -1.4f};
 const float SLOT_Z = -0.45f;
 const float DOOR_X = 0.8f, DOOR_Z = 6.0f, AISLE_Z = -0.1f;       // 손님이 드나드는 길
-// 손님도 바리스타와 같은 우사기 모델, 같은 크기다
-const float CUST_SPEED = 2.3f, CUST_SCALE = 0.6f;
+// 손님은 우사기, 쿠리만쥬, 노란 패딩 친구, 치이카와, 랏코, 트리 우사기 모델이다. 모두 우사기와 같은 뼈대·클립 이름을 쓴다. kuri_rigged.glb와 friend_rigged.glb는
+// 크기, 발 높이, 바라보는 쪽까지 우사기에 맞췄고, chiikawa_rigged.glb, rakko_rigged.glb, tree_usagi_rigged.glb, ghost_usagi_rigged.glb는 원점만 발바닥에 두었다 (KIND_FEET)
+const float CUST_SPEED = 2.3f, CUST_SCALE = 0.9f;  // 바리스타(0.6)보다 조금 크다
 const float MODEL_FEET = 0.485f;  // 스케일 1일 때 모델의 발이 바닥에 닿는 높이 (0.291 / 0.6)
 const int MAX_HEARTS = 5;
 
@@ -84,11 +89,34 @@ struct Cust {
   float patience = 0, maxPatience = 1;
   float x = 0, z = 0, yaw = 180, phase = 0;
   bool happy = false;
+  bool show = false;    // 유령 우사기의 첫 등장: 불이 꺼지고 카운터 앞에 나타났다가 그 자리에서 사라진다
+  float ghostT = 0;     // 첫 등장 때만: 나타나기 시작한 뒤(st 0), 사라지기 시작한 뒤(st 2) 지난 시간 (초)
   bool queued = false;  // 앞 손님 뒤에 줄을 서 있다 (st 3: 줄에서 기다리는 중). 카운터가 비면 앞으로 나와 주문한다
 };
-const int NCUST = 5;
+const int NCUST = 14;
 Cust cust[NCUST];
+// Cust1~Cust14가 쓰는 모델 종류 (씬의 asset과 맞춘다): 0 우사기, 1 쿠리만쥬, 2 노란 패딩 친구, 3 치이카와, 4 랏코, 5 트리 옷을 입은 우사기, 6 유령 옷을 입은 우사기. 종류마다 두 명씩
+const int NKIND = 7;
+const int CUST_KIND[NCUST] = {0, 1, 0, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6};
+// 종류마다, 스케일 1일 때 모델의 원점에서 발바닥까지의 높이. 치이카와, 랏코, 트리 우사기, 유령 우사기는 원점이 발바닥(바닥)에 있다
+const float KIND_FEET[NKIND] = {MODEL_FEET, MODEL_FEET, MODEL_FEET, 0.0f, 0.0f, 0.0f, 0.0f};
 int slotOwner[NSLOT] = {-1, -1, -1};
+// 유령 우사기는 줄을 서지 않는다. 매장이 비었을 때만, 불이 꺼진 뒤 카운터 앞에 조명을 들고 나타났다가 그 자리에서 사라진다
+const int KIND_USAGI = 0;  // 기본 우사기는 바리스타와 같은 모습이라 손님으로는 오지 않는다 (Cust1, Cust3은 쓰지 않고 숨겨 둔다)
+const int KIND_GHOST = 6;
+const float GHOST_APPEAR = 1.5f, GHOST_FADE = 0.9f;  // 불이 깜빡이다 꺼지고 문 앞에 나타나기 시작할 때까지, 사라지는 데 걸리는 시간 (초)
+const float GHOST_FRONT_Z = 5.0f, GHOST_FRONT_FLY = 1.3f;  // 세로 화면에서는 문이 화면 밖이라, 카운터 정면 안쪽에서 테이블 위로 날아온다
+const float GHOST_FLY = 0.55f, GHOST_HOVER = 0.3f;   // 유령 우사기가 날아다닐 때와 서 있을 때 바닥에서 떠 있는 높이 (m)
+const float GHOST_FLICKER = 0.9f;                    // 그중 처음에 불이 깜빡이는 시간 (초)
+const int GHOST_BY = 2;                              // 손님이 이만큼 다녀갈 때까지 유령이 안 뽑혔으면 다음 차례는 유령이다 (연출을 꼭 한 번 보여 준다)
+bool ghostWait = false;                              // 유령 우사기가 뽑혔다. 매장이 빌 때까지 다른 손님을 받지 않고 기다린다
+bool ghostDone = false;                              // 불 꺼지는 연출은 한 판에 한 번, 유령 우사기가 처음 올 때만 한다. 그 뒤로는 다른 손님처럼 걸어와 줄을 선다
+const float SHOCK_TIME = 1.5f;                       // 불이 꺼질 때 바리스타 머리 위에 "!!!"가 떠 있는 시간 (초)
+float shockT = 0;                                    // 그 표시가 남은 시간
+float ghostLift = GHOST_FLY;                         // 연출 중인 유령이 지금 떠 있는 높이 (m)
+float dark = 0;                                      // 매장이 어두운 정도 (0 밝음 ~ 1 불 꺼짐)
+float darkX = 0, darkY = 0;                          // 어둠 속에서 밝게 남는 자리 (디자인 px)
+bool isGhost(int i) { return cust[i].show; }  // 지금 그 연출 중인 손님인가
 
 enum Stage { ST_MARK, ST_BUILD, ST_QTY, ST_NOTE, ST_DONE };
 const char* STAGE_NAME[4] = {"마킹", "제조순서", "수량", "유의사항"};
@@ -143,6 +171,11 @@ float flyT = -1, flyX = 0;
 int flyCust = -1;
 
 Entity player, outfit, outfitTilt, camRig, cam, makeCup, makeBand, makeLid, sfxArrive, sfxWrong, sfxLeave, sfxOver;
+// 유령 우사기가 들고 오는 조명(GhostLight)과 그 빛이 닿는 반구(GhostDome), 그리고 그때 꺼 두는 매장 조명
+const char* SHOP_LIGHTS[] = {"Sun", "SkyLight", "ShopLight1", "ShopLight2", "ShopLight3", "ShopLight4", "ShopLight5", "ShopLight6", "CounterLight", "BarLight"};
+const int NSHOP_LIGHT = int(sizeof(SHOP_LIGHTS) / sizeof(SHOP_LIGHTS[0]));
+Entity ghostLight, ghostDome, shopLight[NSHOP_LIGHT];
+bool shopLit = true;
 float faceYaw = 180, jumpT = 0;  // faceYaw: 바라보는 쪽 (도, +Z가 0)
 int anim = -1;                   // 0 Idle, 2 Jump
 
@@ -160,6 +193,7 @@ const float INTRO_CAM_Y = 1.6f, INTRO_CAM_PITCH = -6.0f;  // 카메라의 X, Z�
 const float INTRO_HOP = 0.35f, INTRO_BOW = 1.4f, INTRO_PULL = 3.0f, INTRO_END = 3.9f;  // 초
 const float BOW_DEG = 28.0f;
 float camY = CAM_Y, camPitch = CAM_PITCH;  // 지금 카메라의 높이와 숙인 각도 (project가 쓴다)
+float camX = CAM_X, camZ = CAM_Z;          // 지금 카메라의 자리 (세로 화면에서는 뒤로 물러난다)
 float introT = 0, bowDeg = 0;
 // 맨 처음: 씬의 "intro" 카메라로 매장을 바라보며 천천히 다가가다가, 어두워지는 사이에 직원 카메라(MainCamera)로 바꾼다
 const float OPEN_FADE = 2.4f, OPEN_END = 3.0f, OPEN_IN = 0.5f;  // 초: 어두워지기 시작 / 카메라를 바꾸는 때 / 다시 밝아지는 시간
@@ -182,6 +216,11 @@ float toastT = 0;
 // 화면. 길이는 디자인 px이고 S를 곱하면 뷰포트 px이다. 가로 화면은 높이 1080(낮은 화면은 760), 세로 화면은 너비 480이 기준이다
 float S = 1, W = 1920, H = 1080, mx = 0, my = 0;
 bool portrait = false;  // 폰을 세워 든 것처럼 좁고 긴 화면
+// 화면 방향에 맞는 카메라 자리
+float camGoalX() { return portrait ? PORT_CAM_X : CAM_X; }
+float camGoalY() { return portrait ? PORT_CAM_Y : CAM_Y; }
+float camGoalZ() { return portrait ? PORT_CAM_Z : CAM_Z; }
+float camGoalPitch() { return portrait ? PORT_CAM_PITCH : CAM_PITCH; }
 float panelTop = 700;   // 아래 패널의 윗변 (알림을 그 위에 띄운다)
 int menuPage = 0;
 bool clicked = false;
@@ -367,7 +406,7 @@ void say(const char* s) {
 /// 월드의 점이 화면(디자인 px)의 어디에 보이는가. 카메라는 +Z 쪽을 본다.
 bool project(Vec3 p, float& sx, float& sy) {
   const float pitch = camPitch * PI / 180.0f, sp = sinf(pitch), cp = cosf(pitch);
-  const float qx = p.x - CAM_X, qy = p.y - camY, qz = p.z - CAM_Z;
+  const float qx = p.x - camX, qy = p.y - camY, qz = p.z - camZ;
   const float depth = qy * sp + qz * cp;
   if (depth < 0.2f) return false;
   const float right = -qx, up = qy * cp - qz * sp;
@@ -423,9 +462,32 @@ void spawnCustomer() {
   // 카운터 앞에 한 명, 그 뒤에 줄 선 한 명까지만 받는다
   int id = -1, here = 0;
   for (int i = 0; i < NCUST; i++) here += cust[i].active && cust[i].st != 2;
-  for (int i = 0; i < NCUST && id < 0; i++)
-    if (!cust[i].active) id = i;
-  if (here >= 2 || id < 0) return;
+  if (here >= 2) return;
+  // 모델 종류(우사기·쿠리만쥬·노란 패딩 친구·치이카와·랏코·트리 우사기)를 먼저 같은 확률로 뽑고, 그 종류에서 쉬고 있는 손님을 고른다.
+  // 종류마다 두 명씩 있고 매장에는 많아야 세 명쯤 있으므로 여섯 종류가 같은 비율로 나온다. 쉬는 손님이 없는 종류는 이번에는 빠진다
+  int kinds[NKIND], nk = 0;
+  for (int k = 0; k < NKIND; k++) {
+    if (k == KIND_USAGI) continue;
+    bool free = false;
+    for (int i = 0; i < NCUST; i++) free = free || (CUST_KIND[i] == k && !cust[i].active);
+    if (free) kinds[nk++] = k;
+  }
+  if (nk == 0) return;
+  const int kind = ghostWait || (!ghostDone && arrivals >= GHOST_BY) ? KIND_GHOST : kinds[rndInt(nk)];
+  const bool show = kind == KIND_GHOST && !ghostDone;
+  if (show) {
+    // 유령 우사기는 매장에 아무도 없을 때만 나타난다. 누가 있으면 다 나갈 때까지 기다렸다가 온다 (runShop)
+    int busy = 0;
+    for (int i = 0; i < NCUST; i++) busy += cust[i].active;
+    ghostWait = busy > 0;
+    if (ghostWait) return;
+    ghostDone = true;
+    shockT = SHOCK_TIME;  // 불이 깜빡이기 시작하면 바리스타가 깜짝 놀라 펄쩍 뛴다
+    jumpT = JUMP_TIME;
+  }
+  for (int i = 0, idle = 0; i < NCUST; i++)
+    if (CUST_KIND[i] == kind && !cust[i].active && rndInt(++idle) == 0) id = i;
+  if (id < 0) return;
   const bool queued = slotOwner[0] >= 0;
 
   Cust& c = cust[id];
@@ -448,6 +510,13 @@ void spawnCustomer() {
   c.happy = false;
   c.anim = -1;
   c.cup.setVisible(false);
+  c.show = show;
+  c.ghostT = 0;  // 첫 등장이면 불이 꺼진 뒤 문 앞에 나타나 카운터까지 날아온다
+  if (show && portrait) {
+    c.x = SLOT_X[0];
+    c.z = GHOST_FRONT_Z;
+    c.leg = 1;  // 통로를 거치지 않고 곧장 온다
+  }
   if (!queued) slotOwner[0] = id;
 }
 
@@ -457,7 +526,8 @@ void leave(Cust& c, bool happy) {
   c.st = 2;
   c.leg = 0;
   c.happy = happy;
-  c.cup.setVisible(happy);
+  c.ghostT = 0;
+  c.cup.setVisible(false);  // 손님은 컵을 들고 나가지 않는다
 }
 
 /// 손님을 (tx, tz) 쪽으로 걷게 한다. 다 왔으면 true.
@@ -1039,6 +1109,9 @@ void newGame(bool practiceMode) {
     cust[i].cup.setVisible(false);
   }
   for (int i = 0; i < NSLOT; i++) slotOwner[i] = -1;
+  dark = 0;
+  ghostWait = ghostDone = false;
+  shockT = 0;
   for (int i = 0; i < MAXDRINK; i++) {
     cleared[i] = false;
     shown[i] = 0;
@@ -1100,8 +1173,16 @@ bool runShop(float dt) {
   }
   // 주문은 한 명씩 받고, 다음 손님은 뒤에서 기다린다
   int here = 0;
-  for (int i = 0; i < NCUST; i++) here += cust[i].active && cust[i].st != 2;
-  if (here < 2) {
+  bool ghostHere = false;  // 유령 우사기가 있는 동안에는 (사라지는 중에도) 다른 손님이 오지 않는다
+  for (int i = 0; i < NCUST; i++) {
+    here += cust[i].active && cust[i].st != 2;
+    ghostHere = ghostHere || (cust[i].active && isGhost(i));
+  }
+  if (ghostWait) {
+    // 유령 차례다. 있던 손님이 모두 나가면 곧바로 불이 꺼진다
+    spawnCustomer();
+    if (!ghostWait) spawnTimer = NEXT_CUSTOMER;
+  } else if (here < 2 && !ghostHere) {
     spawnTimer -= dt;
     if (spawnTimer <= 0) {
       spawnCustomer();
@@ -1113,7 +1194,18 @@ bool runShop(float dt) {
     Cust& c = cust[i];
     if (!c.active) continue;
     c.phase += dt;
-    if (c.st == 0) {
+    if (isGhost(i) && c.st != 1) {
+      c.ghostT += dt;
+      if (c.st == 0 && c.ghostT >= GHOST_APPEAR) {
+        // 캄캄해지면 문 앞에 나타나, 다른 손님이 걸어오는 길을 따라 날아온다
+        if (c.leg == 0) {
+          if (walk(c, DOOR_X, AISLE_Z, dt)) c.leg = 1;
+        } else if (walk(c, SLOT_X[0], SLOT_Z, dt)) {
+          c.st = 1;  // 카운터 앞에 닿으면 주문한다
+          sfxArrive.playSound();
+        }
+      } else if (c.st == 2 && c.ghostT >= GHOST_FADE) c.active = false;
+    } else if (c.st == 0) {
       // 줄은 걸어 들어오는 길(통로에서 카운터 앞 자리로 가는 선) 위에, 앞 손님 바로 뒤에 선다
       const float qx = DOOR_X - SLOT_X[0], qz = AISLE_Z - SLOT_Z, qd = sqrtf(qx * qx + qz * qz);
       const float tx = c.queued ? SLOT_X[0] + qx / qd * QUEUE_GAP : SLOT_X[0], tz = c.queued ? SLOT_Z + qz / qd * QUEUE_GAP : SLOT_Z;
@@ -1248,27 +1340,71 @@ void update3D(float dt) {
   outfitTilt.setPosition({0, outfitY, 0});
   outfitTilt.setRotation({outfitPitch, 0, 0});
 
+  // 유령 우사기가 있으면 매장 불을 끄고, 들고 온 조명과 그 빛의 반구만 남긴다
+  int ghost = -1;
+  for (int i = 0; i < NCUST; i++)
+    if (cust[i].active && isGhost(i) && (state == PLAY || state == OVER)) ghost = i;
+  float darkWant = ghost >= 0 && cust[ghost].st != 2 ? 1.0f : 0.0f, darkRate = 2.5f;
+  if (ghost >= 0 && cust[ghost].st == 0 && cust[ghost].ghostT < GHOST_FLICKER) {
+    // 꺼지기 전에 불이 몇 번 깜빡인다
+    darkWant = fmodf(cust[ghost].ghostT, 0.3f) < 0.17f ? 0.9f : 0.15f;
+    darkRate = 14;
+  }
+  dark += clampf(darkWant - dark, -dt * darkRate, dt * darkRate);
+  const bool lit = dark < 0.5f;
+  if (lit != shopLit) {
+    shopLit = lit;
+    for (int i = 0; i < NSHOP_LIGHT; i++) shopLight[i].setVisible(lit);
+  }
+  float ghostSize = 0;  // 0 안 보임 ~ 1 다 나타남
+  if (ghost >= 0) {
+    const Cust& g = cust[ghost];
+    if (g.st == 0) ghostSize = clampf((g.ghostT - GHOST_APPEAR) / 0.7f, 0, 1);  // 캄캄해지고 조금 뒤에 문 앞에서
+    else if (g.st == 2) ghostSize = clampf(1 - g.ghostT / GHOST_FADE, 0, 1);
+    else ghostSize = 1;
+    ghostLight.setPosition({g.x, 1.85f, g.z - 1.0f});
+    ghostDome.setPosition({g.x, 0.02f, g.z});
+    const float r = 3.7f * (0.15f + 0.85f * ghostSize) * (1 + 0.03f * sinf(clock_ * 2.2f));
+    ghostDome.setScale({r, r, r});
+    project({g.x, 1.1f, g.z}, darkX, darkY);
+  }
+  ghostLight.setVisible(ghostSize > 0.01f);
+  ghostDome.setVisible(ghostSize > 0.01f);
+
   for (int i = 0; i < NCUST; i++) {
     Cust& c = cust[i];
     const bool on = c.active && (state == PLAY || state == OVER);
+    if (on && isGhost(i)) {
+      // 걷지 않는다. 문 앞에서 커지며 나타나, 떠서 날아오고, 카운터 앞에서 둥실거리다가, 작아지며 사라진다
+      c.e.setVisible(ghostSize > 0.01f);
+      const float k = CUST_SCALE * (ghostSize < 0.02f ? 0.02f : ghostSize);
+      const float flyLift = c.x == SLOT_X[0] && c.z > SLOT_Z + 1.2f ? GHOST_FRONT_FLY : GHOST_FLY;  // 정면으로 올 때는 테이블보다 높이 난다
+      ghostLift += ((c.st == 0 ? flyLift : GHOST_HOVER) - ghostLift) * clampf(dt * 3, 0, 1);
+      c.e.setPosition({c.x + 0.04f * sinf(c.phase * 1.3f), ghostLift + 0.08f * sinf(c.phase * 2.2f) + (1 - ghostSize) * 0.5f, c.z});
+      c.e.setRotation({0, c.yaw + 180 + (1 - ghostSize) * 360 + 6 * sinf(c.phase * 1.7f), 4 * sinf(c.phase * 1.3f)});  // 빙글 돌며 나타나 좌우로 흔들린다
+      c.e.setScale({k, k, k});
+      if (c.anim != 0) {
+        c.anim = 0;
+        c.e.playAnimation("Idle", true);
+      }
+      continue;
+    }
     c.e.setVisible(on);
     if (!on) continue;
     float y = 0;
     if (c.st == 1 && !practice && c.patience < c.maxPatience * 0.25f) y = fabsf(sinf(c.phase * 12)) * 0.06f;  // 발을 동동
     if (c.st == 2 && c.happy) y = fabsf(sinf(c.phase * 6)) * 0.12f;
-    c.e.setPosition({c.x, MODEL_FEET * CUST_SCALE + y, c.z});
-    c.e.setRotation({0, c.yaw + 180, 0});  // 모델은 -Z를 바라보고 만들어졌다
+    // 유령 우사기는 연출이 아닐 때에도 뛰지 않고 떠서 날아다닌다
+    const bool floats = CUST_KIND[i] == KIND_GHOST;
+    const bool moving = c.st == 0 || c.st == 2;
+    if (floats) y += (moving ? GHOST_FLY : GHOST_HOVER) + 0.08f * sinf(c.phase * 2.2f);
+    c.e.setPosition({c.x, KIND_FEET[CUST_KIND[i]] * CUST_SCALE + y, c.z});
+    c.e.setRotation({0, c.yaw + 180 + (floats ? 6 * sinf(c.phase * 1.7f) : 0.0f), floats ? 4 * sinf(c.phase * 1.3f) : 0.0f});  // 모델은 -Z를 바라보고 만들어졌다
     c.e.setScale({CUST_SCALE, CUST_SCALE, CUST_SCALE});
-    const int wantAnim = c.st == 1 || c.st == 3 || state != PLAY ? 0 : 1;
+    const int wantAnim = c.st == 1 || c.st == 3 || state != PLAY || floats ? 0 : 1;
     if (wantAnim != c.anim) {
       c.anim = wantAnim;
       c.e.playAnimation(wantAnim ? "Run" : "Idle", true);
-    }
-    if (c.st == 2 && c.happy) {
-      // 받은 컵을 앞에 들고 간다
-      const float a = c.yaw * PI / 180;
-      c.cup.setPosition({c.x + sinf(a) * 0.3f + cosf(a) * 0.14f, 0.55f + y, c.z + cosf(a) * 0.3f - sinf(a) * 0.14f});
-      c.cup.setRotation({0, c.yaw, 0});
     }
   }
 
@@ -1293,9 +1429,38 @@ void update3D(float dt) {
 // 화면은 두 가지로 짠다. 가로(portrait == false): 아래에 넓은 패널, 왼쪽에 주문서. 세로(폰을 세워 든 것): 아래 절반 남짓이
 // 패널이고 주문서는 그 위의 한 줄이다. 어느 쪽이든 길이는 디자인 px(W × H)이고 update()가 화면에 맞춰 늘이고 줄인다.
 
+/// 불이 꺼진 매장: 유령 우사기 둘레만 밝게 남기고 화면을 어둡게 덮는다. HUD와 패널보다 먼저 그린다.
+void drawDark() {
+  if (dark <= 0.01f) return;
+  char edge[40];
+  snprintf(edge, sizeof(edge), "rgba(6,7,22,%.3f)", 0.92f * dark);
+  const float r = H * 0.26f;
+  ui::fillGradient(ui::radialGradient(darkX, darkY, r * 0.45f, darkX, darkY, r * 1.7f).stop(0, "rgba(6,7,22,0)").stop(1, edge));
+  ui::fillRect(0, 0, W, H);
+}
+
+/// 불이 꺼질 때 바리스타 머리 위에 튀어나오는 "!!!". 세로 화면에서는 바리스타가 패널에 가려지므로 패널 바로 위에 그린다.
+void drawShock(float dt) {
+  if (shockT <= 0) return;
+  shockT -= dt;
+  const float age = SHOCK_TIME - shockT;
+  const float pop = age < 0.18f ? age / 0.18f : 1.0f;                                  // 톡 튀어나온다
+  const float size = (portrait ? 64.0f : 96.0f) * (0.4f + 0.6f * pop) * (1 + 0.25f * (1 - pop));
+  float sx = W / 2, sy = H * 0.3f;
+  project({USAGI_X, 2.1f, USAGI_Z}, sx, sy);
+  if (sy > panelTop - size) sy = panelTop - size;
+  if (sy < size) sy = size;
+  sx = clampf(sx + sinf(age * 60) * 5 * clampf(1 - age / 0.6f, 0, 1), 90, W - 90);       // 잠깐 부르르 떤다
+  ui::alpha(clampf(shockT / 0.3f, 0, 1));
+  ui::shadow("rgba(0,0,0,.8)", 12);
+  text("!!!", sx, sy, 900, int(size), "#ffe14d", ui::Align::Center);
+  ui::noShadow();
+  ui::alpha(1);
+}
+
 void drawBubble(const Cust& c, bool active) {
   float sx, sy;
-  if (!project({c.x, 1.3f, c.z}, sx, sy)) return;
+  if (!project({c.x, 1.9f, c.z}, sx, sy)) return;
   const float ratio = practice ? 1.0f : clampf(c.patience / c.maxPatience, 0, 1);
   const bool hurry = ratio < 0.25f;
   const float w = portrait ? 150.0f : 190.0f, h = portrait ? 88.0f : 92.0f;
@@ -1959,13 +2124,24 @@ void intro(float dt) {
   bowDeg = -BOW_DEG * smooth((introT - INTRO_BOW) / 0.3f) * (1 - smooth((introT - INTRO_BOW - 0.75f) / 0.3f));
   if (introT >= INTRO_PULL) bowDeg = 0;
   const float k = smooth((introT - INTRO_PULL) / (INTRO_END - INTRO_PULL));
-  camY = INTRO_CAM_Y + (CAM_Y - INTRO_CAM_Y) * k;
-  camPitch = INTRO_CAM_PITCH + (CAM_PITCH - INTRO_CAM_PITCH) * k;
-  if (introT >= INTRO_END) {
-    camY = CAM_Y;
-    camPitch = CAM_PITCH;
-    state = TITLE;
-  }
+  camX = CAM_X + (camGoalX() - CAM_X) * k;
+  camZ = CAM_Z + (camGoalZ() - CAM_Z) * k;
+  camY = INTRO_CAM_Y + (camGoalY() - INTRO_CAM_Y) * k;
+  camPitch = INTRO_CAM_PITCH + (camGoalPitch() - INTRO_CAM_PITCH) * k;
+  if (introT >= INTRO_END) state = TITLE;
+  camRig.setPosition({camX, 0, camZ});
+  cam.setPosition({0, camY, 0});
+  cam.setRotation({camPitch, 0, 0});
+}
+
+/// 인사가 끝난 뒤의 카메라. 화면을 돌리면 그 방향의 자리로 부드럽게 옮겨 간다
+void aimCamera(float dt) {
+  const float k = clampf(dt * 5, 0, 1);
+  camX += (camGoalX() - camX) * k;
+  camY += (camGoalY() - camY) * k;
+  camZ += (camGoalZ() - camZ) * k;
+  camPitch += (camGoalPitch() - camPitch) * k;
+  camRig.setPosition({camX, 0, camZ});
   cam.setPosition({0, camY, 0});
   cam.setRotation({camPitch, 0, 0});
 }
@@ -2065,6 +2241,11 @@ void start() {
     cust[i].cup = scene::find(name);
     cust[i].cup.setVisible(false);
   }
+  ghostLight = scene::find("GhostLight");
+  ghostDome = scene::find("GhostDome");
+  ghostLight.setVisible(false);
+  ghostDome.setVisible(false);
+  for (int i = 0; i < NSHOP_LIGHT; i++) shopLight[i] = scene::find(SHOP_LIGHTS[i]);
   makeCup.setVisible(false);
   if (!player) hyreal::log("Usagi 오브젝트를 찾지 못했습니다");
 
@@ -2134,9 +2315,12 @@ void update(float dt) {
   ui::scale(S, S);
 
   if (state == INTRO) intro(dt);
+  else aimCamera(dt);
   if (state == PLAY) play(dt);
   update3D(dt);
 
+  if (state == PLAY || state == OVER) drawDark();
+  if (state == PLAY) drawShock(dt);
   if (state == PLAY) {
     for (int i = 0; i < NCUST; i++)
       if (cust[i].active && cust[i].st == 1) drawBubble(cust[i], work.on && work.cust == i);
